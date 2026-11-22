@@ -4,15 +4,6 @@
 // um: cliente no ar ou demonstração (negócio fictício, o próprio site avisa).
 const trabalhos = [
   {
-    nome: 'Gabo Garcia Gallery',
-    selo: 'No ar',
-    real: true,
-    d: 'Vitrine pro trabalho de um ilustrador. No ar e crescendo.',
-    url: 'https://gabogarciagallery.pages.dev/',
-    shot: '/img/proj-gabo.webp',
-    track: 'proj_gabo'
-  },
-  {
     nome: 'Cafuné, pet shop',
     selo: 'Demonstração',
     real: false,
@@ -31,7 +22,7 @@ const trabalhos = [
       <div>
         <header class="wk-head">
           <h2 class="sec-h2">Dá pra abrir e testar.</h2>
-          <p class="sec-lead">Um site de cliente no ar e uma demonstração de pet shop. Abra no celular, que é onde o seu cliente vai ver.</p>
+          <p class="sec-lead">Uma demonstração de pet shop, com negócio fictício. Abra no celular, que é onde o seu cliente vai ver.</p>
         </header>
 
         <ul class="wk-grid">
