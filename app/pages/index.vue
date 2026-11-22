@@ -161,6 +161,7 @@ onMounted(() => {
     <main>
       <LabIntro />
       <LabServices />
+      <LabWork />
       <LabProcess />
       <LabManifest />
       <LabContact />

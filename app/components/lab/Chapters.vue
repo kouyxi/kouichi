@@ -13,6 +13,7 @@
 const capitulos = [
   { id: 'topo', nome: 'Início', claro: true },
   { id: 'servicos', nome: 'Serviços' },
+  { id: 'trabalhos', nome: 'Trabalhos' },
   { id: 'processo', nome: 'Processo' },
   { id: 'sobre', nome: 'Sobre' },
   { id: 'contato', nome: 'Contato', claro: true }
