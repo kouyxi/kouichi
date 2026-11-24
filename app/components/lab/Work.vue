@@ -11,6 +11,15 @@ const trabalhos = [
     url: 'https://cafune-demo.pages.dev/',
     shot: '/img/proj-cafune.webp',
     track: 'proj_cafune'
+  },
+  {
+    nome: 'Pilar Odontologia, implantes',
+    selo: 'Demonstração',
+    real: false,
+    d: 'O implante se monta na tela conforme a pessoa rola, e o agendamento já sai com o tratamento e o período escolhidos.',
+    url: 'https://pilar-demo.pages.dev/',
+    shot: '/img/proj-pilar.webp',
+    track: 'proj_pilar'
   }
 ]
 </script>
@@ -22,7 +31,7 @@ const trabalhos = [
       <div>
         <header class="wk-head">
           <h2 class="sec-h2">Dá pra abrir e testar.</h2>
-          <p class="sec-lead">Uma demonstração de pet shop, com negócio fictício. Abra no celular, que é onde o seu cliente vai ver.</p>
+          <p class="sec-lead">Duas demonstrações, uma de pet shop e uma de clínica de implante, com negócios fictícios. Abra no celular, que é onde o seu cliente vai ver.</p>
         </header>
 
         <ul class="wk-grid">
