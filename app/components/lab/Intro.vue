@@ -225,7 +225,9 @@ onMounted(() => {
             <!-- Pet shop = o topo da toalha (toalha-demo.pages.dev) em miniatura,
                  com o nome digitado no lugar de "toalha" (28/11/2026). Antes era
                  o mesmo molde genérico dos outros ramos, e parecia a demo velha. -->
-            <template v-if="ramo.id === 'pet'">
+            <div v-if="ramo.id === 'pet'" class="tl-pagina">
+              <!-- a barra do site real: deixa claro que o exemplo é inventado -->
+              <span class="tl-aviso">Pet shop fictício. Site de demonstração do <u>Kouichi Studio</u>.</span>
               <div class="tl-nav">
                 <span class="tl-marca"><img src="/img/previa/toalha-avatar.webp" alt="" width="120" height="87" class="tl-cao" />{{ nomeMostrado }}</span>
                 <span class="tl-links" aria-hidden="true"><span>Como é o banho</span><span>Preços</span><span>Clientes</span><span>Onde fica</span></span>
@@ -241,7 +243,13 @@ onMounted(() => {
                 <span class="tl-btn">Agendar pelo WhatsApp</span>
               </div>
               <span class="tl-faixa" aria-hidden="true" />
-            </template>
+              <!-- a seção de baixo do site real: aparece quando a página rola -->
+              <span class="tl-seguinte" aria-hidden="true">
+                <span class="tl-rotulo">Como é o banho</span>
+                <span class="tl-titulo">Uma manhã de um cliente.</span>
+                <span class="tl-sub">Sem estufa de secagem, sem pressa e com foto no seu WhatsApp antes de ele voltar.</span>
+              </span>
+            </div>
             <template v-else>
             <div class="pv-tela-nav">
               <span class="pv-marca">{{ nomeMostrado }}</span>
@@ -306,6 +314,7 @@ onMounted(() => {
                 <small class="pv-notif-hora">agora</small>
               </div>
               <template v-if="ramo.id === 'pet'">
+                <span class="tl-aviso tl-aviso-cel">Pet shop fictício · demonstração</span>
                 <span class="tl-marca tl-marca-cel"><img src="/img/previa/toalha-avatar.webp" alt="" width="120" height="87" class="tl-cao" />{{ nomeMostrado }}</span>
                 <span class="tl-frase tl-cel-frase">Chega sujo.</span>
                 <span class="tl-disco tl-disco-cel"><img :src="ramo.foto" alt="" width="260" height="303" decoding="async" /></span>
@@ -648,7 +657,9 @@ onMounted(() => {
     --card: clamp(13rem, 16vw, 19rem);
     --cel: clamp(11rem, 13vw, 15rem);
     --sobra: 1.5rem; /* quanto cada cartão invade o navegador */
-    --pw: min(68rem, 100vw - 2 * var(--card) - 2 * var(--lab-edge) + 2 * var(--sobra));
+    /* 28/11/2026: o teto subiu de 68 para 80rem. Em 1920+ sobravam ~200 px
+       de papel vazio de cada lado; até ~1680 nada muda, a conta já limitava. */
+    --pw: min(80rem, 100vw - 2 * var(--card) - 2 * var(--lab-edge) + 2 * var(--sobra));
     --topo-nav: calc(var(--mk-w) * 0.86);
     perspective: 1800px;
     perspective-origin: 50% 30%;
@@ -665,12 +676,15 @@ onMounted(() => {
     --b: clamp(0, (var(--p) - 0.12) / 0.7, 1);
     --c: clamp(0, (var(--p) - 0.24) / 0.7, 1);
   }
+  .intro-in { max-width: none; } /* o palco passa da largura do resto da página */
   .intro .intro-base { display: none; } /* o rosto já está no cartão do WhatsApp */
   /* o navegador começa deitado e endireita */
   .pv-nav {
     transform-origin: 50% 0;
     will-change: transform;
-    transform: rotateX(calc((1 - var(--p)) * 12deg)) scale(calc(0.96 + var(--p) * 0.04));
+    /* sem escala (28/11/2026): mudar a escala faz o Chrome redesenhar a maior
+       camada do topo quando a animação termina; a inclinação basta */
+    transform: rotateX(calc((1 - var(--p)) * 12deg));
   }
 }
 .pv-card, .pv-cel { position: absolute; z-index: 4; overflow: hidden; backface-visibility: hidden; will-change: transform; }
@@ -827,7 +841,37 @@ onMounted(() => {
 /* ---------- Pet shop: o topo da toalha em miniatura ----------
    Medidas tiradas do topo real (toalha-demo.pages.dev, 1440 px) e reduzidas.
    Figtree 900 apertada é a letra da marca dela. */
-.tl-nav, .tl-corpo, .tl-marca, .tl-btn { font-family: 'Figtree', system-ui, sans-serif; }
+.tl-pagina, .tl-marca, .tl-frase, .tl-btn, .tl-aviso { font-family: 'Figtree', system-ui, sans-serif; }
+.pv-tela:has(.tl-pagina) { overflow: hidden; }
+/* a seção de baixo fica fora da altura (top: 100%): a janela mede só o topo,
+   e a rolagem sobe a página inteira para mostrar o começo dela */
+.tl-pagina { position: relative; display: block; }
+.tl-aviso {
+  display: block;
+  padding: 0.4rem 1rem;
+  background: #2A1D17;
+  color: #FBF1E2;
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+}
+.tl-aviso u { color: #F0A830; text-underline-offset: 0.15em; }
+.tl-seguinte {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  padding: 1.5rem 1rem 4rem;
+  background: #FBF1E2;
+  text-align: center;
+}
+.tl-rotulo { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #E4572E; }
+.tl-titulo { font-size: clamp(1.6rem, 3.2vw, 2.6rem); font-weight: 900; line-height: 0.95; letter-spacing: -0.045em; color: #2A1D17; }
+.tl-sub { max-width: 36ch; font-size: 0.85rem; line-height: 1.45; color: #6B5446; }
 .tl-nav {
   display: flex;
   align-items: flex-end;
@@ -873,6 +917,8 @@ onMounted(() => {
 .tl-disco img { position: absolute; left: 50%; bottom: 0; width: 74%; height: auto; transform: translateX(-50%); }
 .tl-faixa { display: block; height: 1.6rem; background: url('/img/previa/toalha-faixa.jpg') 0 0 / auto 100% repeat-x; }
 /* no celular desenhado */
+/* no celular a barra ocupa a faixa da ilha, como a barra de status */
+.tl-aviso-cel { flex: none; margin: -2.2rem -0.85rem 0; padding: 2.05rem 0.5rem 0.35rem; font-size: 0.55rem; }
 .tl-marca-cel { align-self: flex-start; max-width: 100%; padding-top: 0.85rem; font-size: 0.95rem; }
 .tl-marca-cel .tl-cao { width: 1.55rem; }
 .tl-cel-frase { align-self: center; font-size: 1.5rem; text-align: center; }
@@ -971,11 +1017,20 @@ onMounted(() => {
     .pv-cel::after { animation-range: 58px 394px; }
     .pv-rev::after { animation-range: 115px 451px; }
     .pv-notif { animation: rolaNotif linear both; animation-timeline: scroll(root); animation-range: 288px 432px; }
+    /* o site de exemplo rola um pouco junto com a página (28/11/2026) */
+    .tl-pagina { animation: rolaPagina linear both; animation-timeline: scroll(root); animation-range: 120px 560px; }
   }
 }
+/* sem rolagem no CSS (Firefox): o mesmo movimento pelo --p do JS */
+@supports not (animation-timeline: scroll()) {
+  @media (min-width: 1200px) and (prefers-reduced-motion: no-preference) {
+    .tl-pagina { transform: translateY(calc(clamp(0, (var(--p) - 0.25) / 0.75, 1) * -32%)); }
+  }
+}
+@keyframes rolaPagina { to { transform: translateY(-32%); } }
 @keyframes rolaNav {
-  from { transform: rotateX(12deg) scale(0.96); }
-  to { transform: rotateX(0deg) scale(1); }
+  from { transform: rotateX(12deg); }
+  to { transform: rotateX(0deg); }
 }
 @keyframes rolaWa {
   from { transform: translate3d(10%, 1.5rem, -110px) rotateY(29deg) rotateX(9deg) rotateZ(-1.5deg); }
