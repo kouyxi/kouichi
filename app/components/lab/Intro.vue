@@ -34,7 +34,7 @@ const ramos: Ramo[] = [
   {
     // 28/11/2026: a toalha, a demo de pet shop refeita (toalha-demo.pages.dev),
     // com o caramelo de capuz e as cores da marca dela
-    id: 'pet', label: 'Pet shop', exemplo: 'toalha', foto: '/img/previa/pet-toalha.webp', recorte: true,
+    id: 'pet', label: 'Pet shop', exemplo: 'toalha', foto: '/img/previa/toalha-cliente.webp', recorte: true,
     titulo: 'Chega sujo. Volta de toalha.',
     sub: 'Banho e tosa com busca em casa. Você marca pelo WhatsApp.',
     cta: 'Agendar banho', fundo: '#F7E3C9', tinta: '#2A1D17', destaque: '#E4572E'
@@ -222,6 +222,27 @@ onMounted(() => {
 
           <!-- O mini-site: o que a pessoa vai receber, com o nome dela. -->
           <div class="pv-tela" aria-live="polite" :style="{ background: ramo.fundo, color: ramo.tinta }">
+            <!-- Pet shop = o topo da toalha (toalha-demo.pages.dev) em miniatura,
+                 com o nome digitado no lugar de "toalha" (28/11/2026). Antes era
+                 o mesmo molde genérico dos outros ramos, e parecia a demo velha. -->
+            <template v-if="ramo.id === 'pet'">
+              <div class="tl-nav">
+                <span class="tl-marca"><img src="/img/previa/toalha-avatar.webp" alt="" width="120" height="87" class="tl-cao" />{{ nomeMostrado }}</span>
+                <span class="tl-links" aria-hidden="true"><span>Como é o banho</span><span>Preços</span><span>Clientes</span><span>Onde fica</span></span>
+                <span class="tl-btn tl-btn-p">Agendar pelo WhatsApp</span>
+              </div>
+              <div class="tl-corpo">
+                <span class="tl-servico">Banho e tosa para cachorro no Setor Bueno, Goiânia</span>
+                <span class="tl-palco">
+                  <span class="tl-frase tl-antes">Chega <br />sujo.</span>
+                  <span class="tl-disco"><img :src="ramo.foto" alt="" width="260" height="303" decoding="async" /></span>
+                  <span class="tl-frase tl-depois">Volta de <br />toalha.</span>
+                </span>
+                <span class="tl-btn">Agendar pelo WhatsApp</span>
+              </div>
+              <span class="tl-faixa" aria-hidden="true" />
+            </template>
+            <template v-else>
             <div class="pv-tela-nav">
               <span class="pv-marca">{{ nomeMostrado }}</span>
               <span class="pv-links" aria-hidden="true"><span>Serviços</span><span>Sobre</span><span>Contato</span></span>
@@ -243,6 +264,7 @@ onMounted(() => {
                 decoding="async"
               />
             </div>
+            </template>
           </div>
         </div>
 
@@ -283,10 +305,20 @@ onMounted(() => {
                 <span><strong>Seu site está no ar</strong><small>{{ slug }}.com.br</small></span>
                 <small class="pv-notif-hora">agora</small>
               </div>
+              <template v-if="ramo.id === 'pet'">
+                <span class="tl-marca tl-marca-cel"><img src="/img/previa/toalha-avatar.webp" alt="" width="120" height="87" class="tl-cao" />{{ nomeMostrado }}</span>
+                <span class="tl-frase tl-cel-frase">Chega sujo.</span>
+                <span class="tl-disco tl-disco-cel"><img :src="ramo.foto" alt="" width="260" height="303" decoding="async" /></span>
+                <span class="tl-frase tl-cel-frase">Volta de toalha.</span>
+                <span class="tl-btn tl-btn-cel">Agendar pelo WhatsApp</span>
+                <span class="tl-faixa tl-faixa-cel" aria-hidden="true" />
+              </template>
+              <template v-else>
               <span class="pv-cel-marca">{{ nomeMostrado }}</span>
               <span class="pv-cel-titulo">{{ ramo.titulo }}</span>
               <span class="pv-cel-botao" :style="{ background: ramo.destaque }">{{ ramo.cta }}</span>
               <img :key="ramo.id" :src="ramo.foto" alt="" class="pv-cel-foto" :class="{ 'is-recorte': ramo.recorte }" width="400" height="460" decoding="async" />
+              </template>
             </div>
           </div>
         </div>
@@ -791,6 +823,71 @@ onMounted(() => {
 .pv-cel-botao { align-self: flex-start; padding: 0.45rem 0.6rem; border-radius: 5px; color: #FFFFFF; font-size: 0.66rem; font-weight: 600; }
 .pv-cel-foto { flex: 1; min-height: 0; width: calc(100% + 1.7rem); margin-inline: -0.85rem; object-fit: cover; object-position: center 25%; }
 .pv-cel-foto.is-recorte { object-fit: contain; object-position: center bottom; }
+
+/* ---------- Pet shop: o topo da toalha em miniatura ----------
+   Medidas tiradas do topo real (toalha-demo.pages.dev, 1440 px) e reduzidas.
+   Figtree 900 apertada é a letra da marca dela. */
+.tl-nav, .tl-corpo, .tl-marca, .tl-btn { font-family: 'Figtree', system-ui, sans-serif; }
+.tl-nav {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(0.9rem, 2.2vw, 1.8rem);
+  padding: 0.55rem clamp(1rem, 3vw, 2.2rem) 0.75rem;
+}
+.tl-marca {
+  position: relative;
+  display: inline-block;
+  max-width: 13em;
+  padding-top: 1.15rem;
+  font-size: 1.3rem;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* o caramelo espia por cima da palavra, com as patas nas letras */
+.tl-cao { position: absolute; top: 0; left: 0.75em; width: 2.1rem; height: auto; }
+.tl-links { display: flex; gap: clamp(0.7rem, 1.6vw, 1.3rem); padding-bottom: 0.1rem; font-size: 0.78rem; font-weight: 800; color: #6B5446; white-space: nowrap; }
+.tl-btn {
+  align-self: center;
+  padding: 0.55rem 1.05rem;
+  border-radius: 999px;
+  background: #E4572E;
+  color: #FBF1E2;
+  font-size: 0.82rem;
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: 0 2px 0 #2A1D17;
+}
+.tl-btn-p { margin-left: auto; font-size: 0.74rem; padding: 0.45rem 0.9rem; }
+.tl-corpo { display: grid; justify-items: center; gap: 0.7rem; padding: 0.4rem 1rem 1.2rem; text-align: center; }
+.tl-servico { font-size: clamp(0.78rem, 1.1vw, 0.95rem); font-weight: 600; color: #6B5446; }
+.tl-palco { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: clamp(0.8rem, 1.8vw, 1.5rem); width: 100%; }
+.tl-frase { font-weight: 900; line-height: 0.92; letter-spacing: -0.045em; color: #2A1D17; }
+.tl-palco .tl-frase { font-size: clamp(1.9rem, 4.6vw, 3.6rem); }
+.tl-antes { text-align: right; }
+.tl-depois { text-align: left; }
+.tl-disco { position: relative; display: block; width: clamp(9rem, 15vw, 12.5rem); aspect-ratio: 1; border-radius: 50%; background: #F0A830; overflow: hidden; }
+.tl-disco img { position: absolute; left: 50%; bottom: 0; width: 74%; height: auto; transform: translateX(-50%); }
+.tl-faixa { display: block; height: 1.6rem; background: url('/img/previa/toalha-faixa.jpg') 0 0 / auto 100% repeat-x; }
+/* no celular desenhado */
+.tl-marca-cel { align-self: flex-start; max-width: 100%; padding-top: 0.85rem; font-size: 0.95rem; }
+.tl-marca-cel .tl-cao { width: 1.55rem; }
+.tl-cel-frase { align-self: center; font-size: 1.5rem; text-align: center; }
+/* o miolo (frase, disco, frase, botão) fica no meio da tela, entre a marca e a faixa */
+.tl-marca-cel + .tl-cel-frase { margin-top: auto; }
+.tl-disco-cel { flex: none; align-self: center; width: 74%; margin-block: 0.2rem; }
+.tl-btn-cel { align-self: stretch; margin: 0.35rem 0 auto; text-align: center; font-size: 0.62rem; padding: 0.5rem; }
+.tl-faixa-cel { flex: none; margin: 0 -0.85rem; height: 1.1rem; }
+@media (max-width: 900px) { .tl-links { display: none; } }
+@media (max-width: 640px) {
+  .tl-palco { grid-template-columns: 1fr; justify-items: center; gap: 0.5rem; }
+  .tl-palco .tl-frase { font-size: 2rem; text-align: center; }
+  .tl-palco .tl-frase br { display: none; }
+  .tl-btn-p { display: none; }
+}
 
 /* quem faz, acima do título (era a nota inventada até 28/11/2026) */
 .intro-nota {

@@ -36,6 +36,8 @@ export default defineNuxtConfig({
       // Só normal: o itálico era pré-carregado (31 KB) e nenhuma página usa.
       { name: 'Geist', provider: 'google', weights: [300, 400, 500], styles: ['normal'], preload: true },
       { name: 'Geist Mono', provider: 'google', weights: [400, 500] },
+      // A letra da toalha, só no exemplo Pet shop do topo (28/11/2026). Três pesos, sem pré-carga.
+      { name: 'Figtree', provider: 'google', weights: [600, 800, 900] },
       // Assinatura do Quem faz (27/11/2026). Só ali, abaixo da dobra, sem pré-carga.
       { name: 'Mrs Saint Delafield', provider: 'google', weights: [400] }
     ]
