@@ -113,6 +113,14 @@ const pixMetade = 'R$ 300,00'
 // distância), o que dá o amortecido sem biblioteca. Quem pediu menos
 // movimento recebe direto o estado final.
 const palco = ref<HTMLElement | null>(null)
+// Link de prospecção (28/11/2026): ?nome=Sorriso%20Leve já traz o nome do lead
+// digitado no exemplo e no botão do WhatsApp. Só no navegador: o HTML estático
+// não conhece a query.
+const rota = useRoute()
+onMounted(() => {
+  const q = rota.query.nome
+  if (typeof q === 'string' && q.trim()) nome.value = q.trim().slice(0, 40)
+})
 onMounted(() => {
   const el = palco.value
   if (!el) return

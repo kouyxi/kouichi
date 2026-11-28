@@ -13,7 +13,8 @@ export default defineNuxtConfig({
       crawlLinks: true,
       // /lab não é linkado de lugar nenhum (é experimento, e está noindex),
       // então o crawler não acha sozinho — precisa ser listado na mão.
-      routes: ['/', '/lab'],
+      // /dentista e /clinica: o topo por nicho, para mandar ao lead ([ramo].vue)
+      routes: ['/', '/lab', '/dentista', '/clinica'],
       failOnError: true
     }
   },
