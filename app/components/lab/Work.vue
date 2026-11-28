@@ -4,7 +4,7 @@ import { waLink } from '~/data/contato'
 // Trabalhos v3 (27/11/2026): história na rolagem (escolha dele).
 //
 // A seção fica presa na tela enquanto a pessoa rola. Um notebook 3D feito
-// em CSS (no celular, um celular 3D) abre a tampa e o site do Cafuné rola
+// em CSS (no celular, um celular 3D) abre a tampa e o site da toalha rola
 // dentro da tela; o aparelho gira, mostra as costas com a mikan, e volta
 // com o Pilar. O nome da demo aparece em letra gigante atrás.
 //
@@ -27,17 +27,18 @@ const teclado = [
 
 const trabalhos = [
   {
-    nome: 'Cafuné, pet shop',
-    curto: 'Cafuné',
+    // demo refeita em 28/11 (~/Projects/demo-pet); substitui o Cafuné
+    nome: 'toalha, banho e tosa',
+    curto: 'toalha',
     selo: 'Demonstração',
-    ganho: 'O cliente escolhe serviço, porte e horário sozinho, e o pedido chega pronto no WhatsApp da loja. Ninguém precisa largar o balcão para atender telefone.',
-    url: 'https://cafune-demo.pages.dev/',
-    rola: '/img/proj-cafune-rola.webp',
-    rolaAlt: 3223,
-    cel: '/img/proj-cafune-cel-rola.webp',
-    barra: '#FFFFFF', // cor do topo da demo: a faixa da ilha continua o site
-    celAlt: 5692,
-    track: 'proj_cafune'
+    ganho: 'O cliente escolhe porte, serviço e dia, vê o preço na hora, e o pedido chega pronto no WhatsApp da loja. Ninguém precisa largar o balcão para atender telefone.',
+    url: 'https://toalha-demo.pages.dev/',
+    rola: '/img/proj-toalha-rola.webp',
+    rolaAlt: 5223,
+    cel: '/img/proj-toalha-cel-rola.webp',
+    barra: '#2A1D17', // cor do topo da demo: a faixa da ilha continua o site
+    celAlt: 5697,
+    track: 'proj_toalha'
   },
   {
     nome: 'Pilar Odontologia, implantes',
@@ -56,7 +57,7 @@ const trabalhos = [
   }
 ].map((t) => ({
   ...t,
-  wa: waLink(`Oi, Kouichi! Vi a demonstração ${t.curto === 'Pilar' ? 'da Pilar Odontologia' : 'do Cafuné'} e queria um site assim. Meu negócio é `)
+  wa: waLink(`Oi, Kouichi! Vi a demonstração ${t.curto === 'Pilar' ? 'da Pilar Odontologia' : 'do pet shop toalha'} e queria um site assim. Meu negócio é `)
 }))
 </script>
 
@@ -569,7 +570,7 @@ const trabalhos = [
 
     /* ---------- a linha do tempo (0 a 100% da seção presa) ----------
        0–14  a tampa abre (o celular vira para a frente)
-       15–40 o site do Cafuné rola na tela
+       15–40 o site da toalha rola na tela
        40–50 o aparelho gira e mostra as costas; troca para o Pilar
        50–60 termina o giro já com o Pilar
        60–92 o site do Pilar rola */

@@ -32,10 +32,12 @@ type Ramo = {
 // Kouichi: mostram que cada negócio sai com a cara dele.
 const ramos: Ramo[] = [
   {
-    id: 'pet', label: 'Pet shop', exemplo: 'Pet Shop Bom Pelo', foto: '/img/previa/pet.webp', recorte: true,
-    titulo: 'Banho e tosa com hora marcada.',
-    sub: 'Escolha o horário e o porte do seu cachorro. A gente confirma pelo WhatsApp.',
-    cta: 'Agendar banho', fundo: '#FBF0E2', tinta: '#2A1C10', destaque: '#A8431A'
+    // 28/11/2026: a toalha, a demo de pet shop refeita (toalha-demo.pages.dev),
+    // com o caramelo de capuz e as cores da marca dela
+    id: 'pet', label: 'Pet shop', exemplo: 'toalha', foto: '/img/previa/pet.webp', recorte: true,
+    titulo: 'Chega sujo. Volta de toalha.',
+    sub: 'Banho e tosa com busca em casa. Você marca pelo WhatsApp.',
+    cta: 'Agendar banho', fundo: '#F7E3C9', tinta: '#2A1D17', destaque: '#E4572E'
   },
   {
     id: 'dentista', label: 'Dentista', exemplo: 'Clínica Sorriso Leve', foto: '/img/previa/dentista.webp',
