@@ -1,6 +1,11 @@
 /* ---------- reset ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
+/* Tela larga (28/11/2026): o site inteiro cresce com a tela, como um zoom.
+   Até 1440 px fica em 16 px (1,1111vw = 16 px em 1440); acima disso a letra
+   base sobe e leva junto tudo o que é medido em rem, até 22 px (137,5%) por
+   volta de 1980 px. Antes, em 2000 px, sobravam ~400 px de papel de cada lado. */
+html { font-size: clamp(100%, 1.1111vw, 137.5%); }
 
 /* ---------- lenis smooth scroll ---------- */
 html.lenis, html.lenis body { height: auto; }
