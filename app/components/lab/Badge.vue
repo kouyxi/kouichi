@@ -1,14 +1,17 @@
 <script setup lang="ts">
-import { waLink, disponibilidade } from '~/data/contato'
+import { waLink } from '~/data/contato'
 
-// Selo giratório. É ornamento, mas não só: carrega escassez real ("2 vagas")
-// no ponto de decisão. Perda pesa mais que ganho equivalente, então o
-// contador de vagas trabalha mais que qualquer adjetivo aqui.
-const whatsapp = waLink('Oi, Kouichi! Vi que tem vaga esse mês. Meu negócio é ')
+// Selo giratório. Carrega a escassez que é real e verificável: o preço de
+// começo vale até o 5º cliente (Serviços e Dúvidas dizem o mesmo). Até
+// 27/11/2026 dizia "Aberto para 2 projetos este mês", frase fixa que nunca
+// diminuía: escassez que não muda é o padrão falso que a skill de vieses
+// condena.
+const frase = 'Preço de começo até o 5º cliente'
+const whatsapp = waLink('Oi, Kouichi! Vi o preço de começo. Meu negócio é ')
 
 // Sem o "FALE COMIGO" que existia aqui: 48 letras não cabiam na volta e as
 // largas se sobrepunham. O ícone de WhatsApp no miolo já diz isso.
-const texto = `${disponibilidade.toUpperCase()} • `
+const texto = `${frase.toUpperCase()} • `
 const letras = texto.split('')
 const passo = 360 / letras.length
 </script>
@@ -20,7 +23,7 @@ const passo = 360 / letras.length
     rel="noopener"
     data-track="wa_selo"
     class="selo"
-    :aria-label="`${disponibilidade}. Falar no WhatsApp`"
+    :aria-label="`${frase}. Falar no WhatsApp`"
   >
     <span class="selo-anel" aria-hidden="true">
       <span

@@ -16,7 +16,7 @@ const capitulos = [
   { id: 'trabalhos', nome: 'Trabalhos' },
   { id: 'processo', nome: 'Processo' },
   { id: 'sobre', nome: 'Sobre' },
-  { id: 'contato', nome: 'Contato', claro: true }
+  { id: 'contato', nome: 'Contato', claro: true } // papel, como o topo (27/11/2026)
 ]
 
 // Geometria dos gomos. Fatia de 60° a partir do topo, com 5° de folga de cada

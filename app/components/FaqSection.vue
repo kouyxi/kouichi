@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { faqs } from '~/data/faqs'
+import { faqs, faqTexto } from '~/data/faqs'
 import { waLink } from '~/data/contato'
 
 const whatsapp = waLink('Oi, Kouichi! Fiquei com uma dúvida sobre o site.')
@@ -28,7 +28,7 @@ const whatsapp = waLink('Oi, Kouichi! Fiquei com uma dúvida sobre o site.')
             <span class="q-text">{{ f.q }}</span>
             <span class="q-mark" aria-hidden="true" />
           </summary>
-          <p class="q-answer">{{ f.a }}</p>
+          <p class="q-answer">{{ faqTexto(f) }}</p>
         </details>
       </div>
     </div>

@@ -30,7 +30,14 @@ export default defineNuxtConfig({
       { name: 'Young Serif', provider: 'google', weights: [400], preload: true },
       // Fraunces fica só pelo /lab, que é a versão de controle.
       { name: 'Fraunces', provider: 'google', weights: [400, 500, 600, 700, 900], styles: ['normal', 'italic'] },
-      { name: 'Space Grotesk', provider: 'google', weights: [400, 500, 600, 700], preload: true }
+      // Só o /lab usa. Sem pré-carga (27/11/2026): a home baixava 22 KB dela à toa.
+      { name: 'Space Grotesk', provider: 'google', weights: [400, 500, 600, 700] },
+      // Topo v1 (27/11/2026): Geist no texto e na interface do topo, a Mono nos rótulos; título em Young Serif.
+      // Só normal: o itálico era pré-carregado (31 KB) e nenhuma página usa.
+      { name: 'Geist', provider: 'google', weights: [300, 400, 500], styles: ['normal'], preload: true },
+      { name: 'Geist Mono', provider: 'google', weights: [400, 500] },
+      // Assinatura do Quem faz (27/11/2026). Só ali, abaixo da dobra, sem pré-carga.
+      { name: 'Mrs Saint Delafield', provider: 'google', weights: [400] }
     ]
   },
 

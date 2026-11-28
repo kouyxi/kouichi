@@ -14,7 +14,7 @@
   <svg viewBox="0 0 64 64" class="mikan" aria-hidden="true">
     <path d="M32 18C46.9 18 56 25.8 56 38.5S46.9 59 32 59 8 51.2 8 38.5 17.1 18 32 18Z" fill="var(--clay, #E8631F)" />
     <path d="M28 19.6C28.6 15.9 35.4 15.9 36 19.6Z" fill="currentColor" />
-    <path d="M33.5 17C35.5 10 43 5 51 5.5 49 12.5 42 17.5 33.5 17Z" fill="currentColor" />
+    <path d="M33.5 17C35.5 10 43 5 51 5.5 49 12.5 42 17.5 33.5 17Z" fill="var(--folha, #3F8A57)" />
   </svg>
 </template>
 
