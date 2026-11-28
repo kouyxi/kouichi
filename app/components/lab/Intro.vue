@@ -97,20 +97,13 @@ const ctaHref = computed(() => (mexeu.value ? waPrevia.value : whatsapp))
 // MOCKUP (27/11/2026): prova social de mentira só para desenhar o lugar dela.
 // Trocar por avaliação real (Google, com link) antes de publicar. Lista de
 // todos os mockups na nota do vault "Design do site — Pesquisa".
-const provaMockup = {
-  nota: '5,0',
-  total: 12,
-  rostos: [
-    { ini: 'AP', cor: '#84354D' },
-    { ini: 'MR', cor: '#1D5A72' },
-    { ini: 'JL', cor: '#3F8A57' }
-  ],
-  texto: 'Mandei o nome da clínica de manhã e à tarde já estava vendo o site. Fechei no mesmo dia.',
-  autor: 'Ana Paula',
-  selo: 'Local Guide · 23 avaliações',
-  quando: 'há 2 semanas',
-  resposta: 'Obrigado, Ana! Foi um prazer.'
-}
+// 28/11/2026: saiu a prova inventada ("5,0 de 12 negócios" e a avaliação da
+// "Ana Paula"). Sem cliente ainda, a prova é a pessoa (foto e nome no topo) e
+// a garantia (o Pix só depois de aprovar, no cartão do exemplo). Quando
+// houver 3 avaliações reais no Perfil de Empresa, a nota volta, com os números
+// de verdade.
+// O Pix é a metade do preço de começo (R$ 600). Depois do 5º cliente: R$ 450.
+const pixMetade = 'R$ 300,00'
 
 // v6: o palco reage à rolagem. --p vai de 0 (topo da página) a 1 (rolou
 // ~480 px): o navegador endireita, os cartões assentam e o sol gira um pouco.
@@ -150,15 +143,9 @@ onMounted(() => {
         <!-- Uma linha por bloco, cada uma sobe de trás de uma máscara, uma vez.
              Duas linhas no computador, três no celular; o que não vale na
              largura atual some com display:none, e o leitor de tela não ouve. -->
-        <!-- MOCKUP: nota e total inventados, trocar pela avaliação real. -->
-        <p class="intro-nota intro-fade" data-mockup>
-          <span class="intro-rostos" aria-hidden="true">
-            <i v-for="f in provaMockup.rostos" :key="f.ini" :style="{ background: f.cor }">{{ f.ini }}</i>
-          </span>
-          <span class="intro-estrelas" aria-hidden="true">★★★★★</span>
-          <strong>{{ provaMockup.nota }}</strong>
-          <span class="intro-nota-de">de {{ provaMockup.total }} negócios de Goiânia</span>
-          <LabGoogleG :size="14" />
+        <p class="intro-nota intro-fade">
+          <img src="/img/kouichi-rosto.webp" alt="" width="24" height="24" />
+          <span>Feito por <strong>Victor Kouichi</strong>, em Goiânia</span>
         </p>
         <h1 id="intro-h1" class="intro-title">
           <!-- cada palavra aparece uma vez só (27/11/2026): antes as linhas do
@@ -272,16 +259,17 @@ onMounted(() => {
             </div>
           </div>
 
-          <!-- MOCKUP: avaliação inventada, trocar por uma real do Google. -->
-          <div class="pv-card pv-rev" data-mockup>
-            <div class="pv-rev-cab"><LabGoogleG :size="15" /><span>Avaliações do Google</span></div>
-            <div class="pv-rev-autor">
-              <i>{{ provaMockup.rostos[0]!.ini }}</i>
-              <span><strong>{{ provaMockup.autor }}</strong><small>{{ provaMockup.selo }}</small></span>
+          <!-- o passo do meio da história: aprovou a prévia, paga metade. Fica na
+               posição e no movimento do antigo cartão de avaliação (.pv-rev). -->
+          <div class="pv-card pv-rev pv-pix">
+            <div class="pv-rev-cab">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#3F8A57" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="m7.5 12.3 3 3 6-6.3" /></svg>
+              <span>Prévia aprovada</span>
             </div>
-            <div class="pv-rev-linha"><span class="pv-rev-estrelas">★★★★★</span><small>{{ provaMockup.quando }}</small></div>
-            <p>{{ provaMockup.texto }}</p>
-            <div class="pv-rev-resp"><strong>Resposta do proprietário</strong>{{ provaMockup.resposta }}</div>
+            <small class="pv-pix-rot">Pix enviado · metade</small>
+            <strong class="pv-pix-valor">{{ pixMetade }}</strong>
+            <small class="pv-pix-para">para Victor Kouichi</small>
+            <p class="pv-pix-nota">A outra metade só antes de publicar.</p>
           </div>
 
           <div class="pv-cel">
@@ -719,7 +707,7 @@ onMounted(() => {
 .pv-msg-eu { margin-left: auto; background: #D9FDD3; border-top-right-radius: 2px; }
 .pv-msg-ele { background: #FFFFFF; border-top-left-radius: 2px; }
 
-/* avaliação (MOCKUP): à esquerda, embaixo, chega por último */
+/* Pix da prévia aprovada: à esquerda, embaixo, chega por último */
 .pv-rev {
   --k: var(--c);
   left: calc(var(--sobra) - var(--card) - 0.5rem);
@@ -732,19 +720,12 @@ onMounted(() => {
     rotateX(calc(-2deg + (1 - var(--c)) * 8deg))
     rotateZ(1deg);
 }
-.pv-rev-cab { display: flex; align-items: center; gap: 0.45rem; padding-bottom: 0.65rem; margin-bottom: 0.7rem; border-bottom: 1px solid rgba(18, 18, 18, 0.07); font-size: 0.72rem; font-weight: 500; color: #4A4A45; }
-.pv-rev-autor { display: flex; align-items: center; gap: 0.55rem; }
-.pv-rev-autor i { display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: #84354D; color: #FFFFFF; font-style: normal; font-size: 0.72rem; font-weight: 600; }
-.pv-rev-autor span { display: grid; line-height: 1.25; }
-.pv-rev-autor strong { font-size: 0.84rem; font-weight: 600; }
-.pv-rev-autor small { font-size: 0.68rem; color: #70757A; }
-.pv-rev-linha { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.55rem; }
-.pv-rev-linha small { font-size: 0.68rem; color: #70757A; }
-.pv-rev-estrelas, .intro-estrelas { color: #FBBC04; letter-spacing: 0.06em; }
-.pv-rev-estrelas { font-size: 0.86rem; }
-.pv-rev p { margin: 0.35rem 0 0.7rem; font-size: 0.84rem; line-height: 1.45; }
-.pv-rev-resp { padding: 0.55rem 0.65rem; border-left: 2px solid #E8631F; border-radius: 4px; background: #F6F6F4; font-size: 0.74rem; line-height: 1.4; color: #4A4A45; }
-.pv-rev-resp strong { display: block; margin-bottom: 0.1rem; font-size: 0.68rem; font-weight: 600; color: #121212; }
+.pv-rev-cab { display: flex; align-items: center; gap: 0.45rem; padding-bottom: 0.65rem; margin-bottom: 0.7rem; border-bottom: 1px solid rgba(18, 18, 18, 0.07); font-size: 0.72rem; font-weight: 600; color: #14291E; }
+.pv-pix { display: grid; justify-items: start; }
+.pv-pix-rot { font-size: 0.68rem; color: #70757A; }
+.pv-pix-valor { margin-top: 0.1rem; font-size: 1.45rem; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: #121212; }
+.pv-pix-para { font-size: 0.72rem; color: #4A4A45; }
+.pv-pix-nota { margin: 0.7rem 0 0; padding: 0.5rem 0.6rem; width: 100%; border-left: 2px solid #E8631F; border-radius: 4px; background: #F6F6F4; font-size: 0.72rem; line-height: 1.4; color: #4A4A45; }
 
 /* celular: à direita, com espessura e ilha; a notificação cai com a rolagem */
 .pv-cel {
@@ -809,7 +790,7 @@ onMounted(() => {
 .pv-cel-foto { flex: 1; min-height: 0; width: calc(100% + 1.7rem); margin-inline: -0.85rem; object-fit: cover; object-position: center 25%; }
 .pv-cel-foto.is-recorte { object-fit: contain; object-position: center bottom; }
 
-/* nota (MOCKUP) acima do título */
+/* quem faz, acima do título (era a nota inventada até 28/11/2026) */
 .intro-nota {
   display: inline-flex;
   align-items: center;
@@ -823,23 +804,7 @@ onMounted(() => {
   color: var(--lab-dim);
 }
 .intro-nota strong { color: var(--lab-fg); font-weight: 600; }
-.intro-rostos { display: flex; margin-right: 0.15rem; }
-.intro-rostos i {
-  display: grid;
-  place-items: center;
-  width: 1.35rem;
-  height: 1.35rem;
-  margin-left: -0.4rem;
-  border: 2px solid #FFFFFF;
-  border-radius: 50%;
-  color: #FFFFFF;
-  font-style: normal;
-  font-size: 0.5rem;
-  font-weight: 600;
-}
-.intro-rostos i:first-child { margin-left: 0; }
-@media (max-width: 420px) { .intro-nota-de { display: none; } }
-.intro-estrelas { font-size: 0.82rem; }
+.intro-nota img { width: 1.5rem; height: 1.5rem; margin-left: -0.45rem; border-radius: 50%; object-fit: cover; }
 
 /* ---------- base: o rosto, já sobre o sol ---------- */
 .intro-base { position: relative; z-index: 1; display: flex; justify-content: center; margin-top: -1.25rem; }
