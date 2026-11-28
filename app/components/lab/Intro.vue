@@ -34,7 +34,7 @@ const ramos: Ramo[] = [
   {
     // 28/11/2026: a toalha, a demo de pet shop refeita (toalha-demo.pages.dev),
     // com o caramelo de capuz e as cores da marca dela
-    id: 'pet', label: 'Pet shop', exemplo: 'toalha', foto: '/img/previa/pet.webp', recorte: true,
+    id: 'pet', label: 'Pet shop', exemplo: 'toalha', foto: '/img/previa/pet-toalha.webp', recorte: true,
     titulo: 'Chega sujo. Volta de toalha.',
     sub: 'Banho e tosa com busca em casa. Você marca pelo WhatsApp.',
     cta: 'Agendar banho', fundo: '#F7E3C9', tinta: '#2A1D17', destaque: '#E4572E'
