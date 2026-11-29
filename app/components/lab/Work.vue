@@ -6,7 +6,12 @@ import { waLink } from '~/data/contato'
 // A seção fica presa na tela enquanto a pessoa rola. Um notebook 3D feito
 // em CSS (no celular, um celular 3D) abre a tampa e o site da toalha rola
 // dentro da tela; o aparelho gira, mostra as costas com a mikan, e volta
-// com o Pilar. O nome da demo aparece em letra gigante atrás.
+// com a Matiz. O nome da demo aparece em letra gigante atrás.
+//
+// A Matiz (29/11/2026) anda de lado no computador, então no notebook o print
+// dela é uma tira horizontal (lado: true) que corre para a esquerda, com a
+// barra, a marca e a planta fixas por cima (moldura). No celular ela rola
+// em pé, como a toalha.
 //
 // Tudo anda com a rolagem pelo próprio navegador (animation-timeline), só
 // com transform e opacity, sem JavaScript. Sem suporte (Firefox), com
@@ -38,26 +43,31 @@ const trabalhos = [
     cel: '/img/proj-toalha-cel-rola.webp',
     barra: '#2A1D17', // cor do topo da demo: a faixa da ilha continua o site
     celAlt: 5697,
-    track: 'proj_toalha'
+    track: 'proj_toalha',
+    waNome: 'do pet shop toalha'
   },
   {
-    nome: 'Pilar Odontologia, implantes',
-    curto: 'Pilar',
+    // demo refeita em 29/11 (~/Projects/demo-dental); substitui a Pilar
+    nome: 'matiz, implante e estética dental',
+    curto: 'matiz',
     selo: 'Demonstração',
-    ganho: 'O paciente entende o implante rolando a página e pede a avaliação com o tratamento já escolhido.',
-    // ATENÇÃO (27/11): pilar-demo.pages.dev é de outra pessoa (Municipalidad
-    // de Pilar, Paraguai). A demo precisa ir ao ar em outro endereço.
-    url: 'https://pilar-demo.pages.dev/',
-    rola: '/img/proj-pilar-rola.webp',
-    rolaAlt: 3583,
-    cel: '/img/proj-pilar-cel-rola.webp',
-    barra: '#DCEAE7',
-    celAlt: 6462,
-    track: 'proj_pilar'
+    ganho: 'O paciente passeia pelas salas da clínica, entende o implante peça por peça e pede a avaliação pelo WhatsApp com o assunto já escolhido.',
+    url: 'https://matiz-demo.pages.dev/',
+    // as cinco primeiras salas, 1440 × 900 por tela, reduzidas a 750 de altura
+    rola: '/img/proj-matiz-lado.webp',
+    lado: true,
+    rolaLarg: 8988,
+    rolaAlt: 750,
+    moldura: '/img/proj-matiz-moldura.webp',
+    cel: '/img/proj-matiz-cel-rola.webp',
+    barra: '#1E2733',
+    celAlt: 9254,
+    track: 'proj_matiz',
+    waNome: 'da clínica Matiz'
   }
 ].map((t) => ({
   ...t,
-  wa: waLink(`Oi, Kouichi! Vi a demonstração ${t.curto === 'Pilar' ? 'da Pilar Odontologia' : 'do pet shop toalha'} e queria um site assim. Meu negócio é `)
+  wa: waLink(`Oi, Kouichi! Vi a demonstração ${t.waNome} e queria um site assim. Meu negócio é `)
 }))
 </script>
 
@@ -101,7 +111,8 @@ const trabalhos = [
                           <span class="lp-face">
                             <span class="lp-cam-web" />
                             <span class="lp-tela">
-                              <img class="wk-rola" :src="t.rola" alt="" width="1200" :height="t.rolaAlt" loading="lazy" decoding="async" />
+                              <img class="wk-rola" :class="{ 'wk-lado': t.lado }" :src="t.rola" alt="" :width="t.lado ? t.rolaLarg : 1200" :height="t.rolaAlt" loading="lazy" decoding="async" />
+                              <img v-if="t.moldura" class="wk-moldura" :src="t.moldura" alt="" width="1200" height="750" loading="lazy" decoding="async" />
                             </span>
                             <span class="lp-queixo">Kouichi</span>
                           </span>
@@ -262,6 +273,10 @@ const trabalhos = [
   pointer-events: none;
 }
 .wk-rola { display: block; width: 100%; height: auto; }
+/* print de site que anda de lado: ocupa a altura da tela e sobra para a direita */
+.lp-tela .wk-lado { width: auto; max-width: none; height: 100%; }
+/* o que fica parado na tela da demo enquanto as salas passam */
+.lp-tela .wk-moldura { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .lp-queixo {
   display: grid;
   place-items: center;
@@ -571,9 +586,9 @@ const trabalhos = [
     /* ---------- a linha do tempo (0 a 100% da seção presa) ----------
        0–14  a tampa abre (o celular vira para a frente)
        15–40 o site da toalha rola na tela
-       40–50 o aparelho gira e mostra as costas; troca para o Pilar
-       50–60 termina o giro já com o Pilar
-       60–92 o site do Pilar rola */
+       40–50 o aparelho gira e mostra as costas; troca para a Matiz
+       50–60 termina o giro já com a Matiz
+       60–92 o site da Matiz corre (de lado no notebook, em pé no celular) */
     .wk-giro, .lp-tampa, .wk-rola, .wk-texto, .wk-gigante, .wk-aparelho, .wk-barra b {
       animation-timeline: --wk;
       animation-range: contain 0% contain 100%;
@@ -586,6 +601,7 @@ const trabalhos = [
     .wk-n1 .lp-tampa { animation-name: wkAbre; }
     .wk-n1 .wk-rola { animation-name: wkRola1; }
     .wk-n2 .wk-rola { animation-name: wkRola2; }
+    .wk-n2 .lp-tela .wk-lado { animation-name: wkRolaLado2; }
     .wk-n1 .wk-aparelho { animation-name: wkVez1; }
     .wk-n2 .wk-aparelho { animation-name: wkVez2; }
     .wk-n1 .wk-texto { animation-name: wkTxt1; }
@@ -593,7 +609,7 @@ const trabalhos = [
     .wk-n1 .wk-gigante { animation-name: wkNome1; }
     .wk-n2 .wk-gigante { animation-name: wkNome2; }
     .wk-barra b { animation-name: wkBarra; }
-    .lp-tela { --fim: calc(-100% + 60.25em); }
+    .lp-tela { --fim: calc(-100% + 60.25em); --fim-lado: calc(-100% + 96.4em); }
     .cl-tela { --fim: calc(-100% + 194em); }
   }
 }
@@ -612,6 +628,7 @@ const trabalhos = [
 @keyframes wkAbre { 0%, 2% { transform: rotateX(-90deg); } 14%, 100% { transform: rotateX(10deg); } }
 @keyframes wkRola1 { 0%, 15% { transform: translateY(0); } 40%, 100% { transform: translateY(var(--fim)); } }
 @keyframes wkRola2 { 0%, 60% { transform: translateY(0); } 92%, 100% { transform: translateY(var(--fim)); } }
+@keyframes wkRolaLado2 { 0%, 60% { transform: translateX(0); } 92%, 100% { transform: translateX(var(--fim-lado)); } }
 @keyframes wkVez1 { 0%, 49.9% { visibility: visible; } 50%, 100% { visibility: hidden; } }
 @keyframes wkVez2 { 0%, 49.9% { visibility: hidden; } 50%, 100% { visibility: visible; } }
 @keyframes wkTxt1 {

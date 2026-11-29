@@ -40,10 +40,12 @@ const ramos: Ramo[] = [
     cta: 'Agendar banho', fundo: '#F7E3C9', tinta: '#2A1D17', destaque: '#E4572E'
   },
   {
-    id: 'dentista', label: 'Dentista', exemplo: 'Clínica Sorriso Leve', foto: '/img/previa/dentista.webp',
-    titulo: 'Tratamento com plano escrito antes de começar.',
-    sub: 'Primeira consulta com avaliação completa e orçamento no papel.',
-    cta: 'Marcar avaliação', fundo: '#EAF2F5', tinta: '#0E2530', destaque: '#1D5A72'
+    // 29/11/2026: a Matiz, a demo de clínica de implante (matiz-demo.pages.dev),
+    // com a cena do museu e as cores da marca dela
+    id: 'dentista', label: 'Dentista', exemplo: 'matiz', foto: '/img/previa/matiz-museu.webp',
+    titulo: 'Implante com calma e com plano.',
+    sub: 'Na primeira consulta você faz a tomografia e sai com o plano por escrito.',
+    cta: 'Agendar avaliação', fundo: '#E3D9D3', tinta: '#1E2733', destaque: '#D93A4A'
   },
   {
     id: 'clinica', label: 'Clínica', exemplo: 'Espaço Viver Bem', foto: '/img/previa/clinica.webp',
@@ -259,6 +261,36 @@ onMounted(() => {
                 <span class="tl-sub">Sem estufa de secagem, sem pressa e com foto no seu WhatsApp antes de ele voltar.</span>
               </span>
             </div>
+            <!-- Dentista = a entrada da Matiz (matiz-demo.pages.dev) em miniatura,
+                 com o nome digitado no lugar de "matiz" (29/11/2026). O site real
+                 anda de lado: aqui a cena também corre para a esquerda na rolagem,
+                 com a barra, a marca e a planta paradas. -->
+            <div v-else-if="ramo.id === 'dentista'" class="mz-pagina">
+              <span class="mz-aviso">Clínica fictícia. Site de demonstração do <u>Kouichi Studio</u>.</span>
+              <span class="mz-janela">
+                <span class="mz-trilho">
+                  <span class="mz-atrio">
+                    <img :src="ramo.foto" alt="" width="1672" height="941" decoding="async" class="mz-cena" />
+                    <span class="mz-vinil">
+                      <span class="mz-olho">Implante e estética dental<br />Setor Marista, Goiânia</span>
+                      <span class="mz-t">Implante <br />com calma <br />e com <br />plano.</span>
+                      <span class="mz-sub">Na primeira consulta você faz a tomografia e sai com o plano por escrito. A decisão você toma depois, em casa.</span>
+                    </span>
+                  </span>
+                  <!-- a sala seguinte do site real: aparece quando a página rola -->
+                  <span class="mz-sala" aria-hidden="true">
+                    <span class="mz-placa">Sala 1 · Primeira consulta</span>
+                    <span class="mz-mural">Primeiro o <br />plano. Depois <br />o implante.</span>
+                    <span class="mz-sala-sub">Ninguém marca cirurgia no mesmo dia. Você faz a tomografia, recebe por escrito as etapas e decide em casa.</span>
+                  </span>
+                </span>
+                <span class="mz-marca">{{ nomeMostrado }}</span>
+                <span class="mz-doca" aria-hidden="true">
+                  <span class="mz-planta"><i class="is-aqui" /><i /><i /><i /><i /><i /><i /></span>
+                  <span class="mz-btn">Agendar avaliação</span>
+                </span>
+              </span>
+            </div>
             <template v-else>
             <div class="pv-tela-nav">
               <span class="pv-marca">{{ nomeMostrado }}</span>
@@ -330,6 +362,14 @@ onMounted(() => {
                 <span class="tl-frase tl-cel-frase">Volta de toalha.</span>
                 <span class="tl-btn tl-btn-cel">Agendar pelo WhatsApp</span>
                 <span class="tl-faixa tl-faixa-cel" aria-hidden="true" />
+              </template>
+              <template v-else-if="ramo.id === 'dentista'">
+                <span class="mz-aviso mz-aviso-cel">Clínica fictícia · demonstração</span>
+                <span class="mz-marca-cel">{{ nomeMostrado }}</span>
+                <span class="mz-olho mz-olho-cel">Implante e estética dental</span>
+                <span class="mz-t mz-t-cel">Implante com calma e com plano.</span>
+                <img :src="ramo.foto" alt="" width="1672" height="941" decoding="async" class="mz-cena-cel" />
+                <span class="mz-btn mz-btn-cel">Agendar avaliação</span>
               </template>
               <template v-else>
               <span class="pv-cel-marca">{{ nomeMostrado }}</span>
@@ -937,6 +977,122 @@ onMounted(() => {
 .tl-btn-cel { align-self: stretch; margin: 0.35rem 0 auto; text-align: center; font-size: 0.62rem; padding: 0.5rem; }
 .tl-faixa-cel { flex: none; margin: 0 -0.85rem; height: 1.1rem; }
 @media (max-width: 900px) { .tl-links { display: none; } }
+
+/* ---------- Dentista: a entrada da Matiz em miniatura ----------
+   Medidas tiradas da entrada real (matiz-demo.pages.dev, 1440 × 900), onde
+   tudo é desenhado em u = 1% da altura da tela. Aqui a janela é 16:10 e
+   1u = 0,625cqw. General Sans 600 apertada é a letra da marca dela. */
+.mz-pagina, .mz-aviso, .mz-marca-cel, .mz-t, .mz-olho, .mz-btn { font-family: 'General Sans', system-ui, sans-serif; }
+.mz-pagina { display: block; }
+.mz-aviso {
+  display: block;
+  padding: 0.4rem 1rem;
+  background: #1E2733;
+  color: #FFFFFF;
+  font-size: 0.68rem;
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: center;
+}
+.mz-aviso u { text-underline-offset: 0.15em; }
+.mz-janela { position: relative; display: block; aspect-ratio: 16 / 9.6; overflow: hidden; container-type: inline-size; background: #E3D9D3; color: #1E2733; }
+.mz-trilho { position: absolute; inset: 0 auto 0 0; display: flex; width: max-content; }
+/* a cena é mais larga que a tela, como no site: 222u de 160 */
+.mz-atrio { position: relative; flex: none; width: 138.8cqw; overflow: hidden; }
+.mz-cena { position: absolute; left: 0; bottom: 0; width: auto; max-width: none; height: 125%; }
+.mz-vinil { position: absolute; left: 15.6cqw; top: 8.6cqw; display: grid; gap: 1.4cqw; width: 34cqw; justify-items: start; }
+.mz-olho { font-size: max(0.5rem, 1.1cqw); font-weight: 600; line-height: 1.3; }
+.mz-t { font-weight: 600; font-size: 6.35cqw; line-height: 0.93; letter-spacing: -0.045em; }
+.mz-sub { max-width: 21cqw; font-size: max(0.5rem, 1.28cqw); font-weight: 500; line-height: 1.38; }
+/* a Sala 1: parede em cima, chão embaixo */
+.mz-sala {
+  flex: none;
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 1.6cqw;
+  width: 62cqw;
+  padding: 10.6cqw 4cqw 0 8.1cqw;
+  background: linear-gradient(to bottom, #F4F1EC 79%, #E7E2DA 79%);
+  box-shadow: inset 1.5cqw 0 0 #FFFFFF;
+}
+.mz-placa { display: inline-flex; align-items: center; gap: 0.7em; font-size: max(0.5rem, 1.1cqw); font-weight: 600; }
+.mz-placa::before { content: ''; width: 2.2em; height: 1.5px; background: currentColor; }
+.mz-mural { font-size: 5.4cqw; font-weight: 600; line-height: 0.94; letter-spacing: -0.042em; }
+.mz-sala-sub { max-width: 30cqw; font-size: max(0.5rem, 1.35cqw); line-height: 1.45; color: #4D5866; }
+/* o que não anda: a marca e a planta com o botão */
+.mz-marca {
+  position: absolute;
+  left: 2.8cqw;
+  top: 1.6cqw;
+  max-width: 60cqw;
+  font-size: max(1rem, 2.9cqw);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mz-doca {
+  position: absolute;
+  left: 50%;
+  bottom: 2.2cqw;
+  display: flex;
+  align-items: center;
+  gap: 1.6cqw;
+  padding: 0.7cqw;
+  padding-left: 1.4cqw;
+  border-radius: 1.6cqw;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 0.6cqw 2cqw rgba(30, 39, 51, 0.16);
+  transform: translateX(-50%);
+}
+.mz-planta { display: flex; align-items: flex-end; gap: 0.25cqw; height: 2.6cqw; }
+.mz-planta i { width: 1.9cqw; height: 70%; border: 1.5px solid #1E2733; border-radius: 0.25cqw; }
+.mz-planta i:nth-child(1) { height: 100%; }
+.mz-planta i:nth-child(2), .mz-planta i:nth-child(4) { width: 2.8cqw; }
+.mz-planta i:nth-child(5) { height: 90%; }
+.mz-planta i.is-aqui { background: #A9BCD0; }
+.mz-btn { padding: 0.9cqw 1.9cqw; border-radius: 1.1cqw; background: #D93A4A; color: #FFFFFF; font-size: max(0.55rem, 1.25cqw); font-weight: 600; white-space: nowrap; }
+/* no celular desenhado: texto em cima, a cena embaixo sumindo na parede */
+.mz-aviso-cel { flex: none; margin: -2.2rem -0.85rem 0; padding: 2.05rem 0.5rem 0.35rem; font-size: 0.55rem; }
+.mz-marca-cel { max-width: 100%; font-size: 1.05rem; font-weight: 600; letter-spacing: -0.05em; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mz-olho-cel { margin-top: 0.3rem; font-size: 0.55rem; }
+.mz-t-cel { font-size: 1.55rem; }
+.mz-cena-cel {
+  flex: 1;
+  min-height: 0;
+  width: calc(100% + 1.7rem);
+  max-width: none;
+  margin: -1.2rem -0.85rem 0;
+  object-fit: cover;
+  object-position: 55% 100%;
+  -webkit-mask-image: linear-gradient(transparent 4%, #000 34%);
+  mask-image: linear-gradient(transparent 4%, #000 34%);
+}
+.mz-btn-cel { position: absolute; left: 0.85rem; right: 0.85rem; bottom: 0.8rem; padding: 0.5rem; border-radius: 0.6rem; font-size: 0.62rem; text-align: center; }
+/* tela estreita: a miniatura fica em pé, como o site no celular */
+@media (max-width: 640px) {
+  .mz-janela { aspect-ratio: 4 / 5; }
+  .mz-trilho { position: static; display: block; width: auto; height: 100%; }
+  .mz-atrio { display: block; width: auto; height: 100%; }
+  .mz-sala { display: none; }
+  .mz-cena {
+    left: 0; width: 100%; height: 62%; object-fit: cover; object-position: 55% 100%;
+    -webkit-mask-image: linear-gradient(transparent 6%, #000 36%);
+    mask-image: linear-gradient(transparent 6%, #000 36%);
+  }
+  .mz-vinil { position: relative; left: auto; top: auto; width: auto; gap: 0.5rem; padding: 3.4rem 1rem 0; }
+  .mz-olho { font-size: 0.72rem; }
+  .mz-t { font-size: 2.5rem; }
+  .mz-t br:nth-of-type(3) { display: none; }
+  .mz-sub { max-width: 30ch; font-size: 0.82rem; }
+  .mz-marca { left: 1rem; top: 0.8rem; font-size: 1.5rem; max-width: calc(100% - 2rem); }
+  .mz-doca { bottom: 0.8rem; gap: 0.5rem; padding: 0.3rem; border-radius: 0.8rem; }
+  .mz-planta { display: none; }
+  .mz-btn { padding: 0.55rem 1.4rem; border-radius: 0.6rem; font-size: 0.8rem; }
+}
 @media (max-width: 640px) {
   .tl-palco { grid-template-columns: 1fr; justify-items: center; gap: 0.5rem; }
   .tl-palco .tl-frase { font-size: 2rem; text-align: center; }
@@ -1028,15 +1184,19 @@ onMounted(() => {
     .pv-notif { animation: rolaNotif linear both; animation-timeline: scroll(root); animation-range: 288px 432px; }
     /* o site de exemplo rola um pouco junto com a página (28/11/2026) */
     .tl-pagina { animation: rolaPagina linear both; animation-timeline: scroll(root); animation-range: 120px 560px; }
+    /* a Matiz anda de lado, como o site dela (29/11/2026) */
+    .mz-trilho { animation: rolaLado linear both; animation-timeline: scroll(root); animation-range: 120px 560px; }
   }
 }
 /* sem rolagem no CSS (Firefox): o mesmo movimento pelo --p do JS */
 @supports not (animation-timeline: scroll()) {
   @media (min-width: 1200px) and (prefers-reduced-motion: no-preference) {
     .tl-pagina { transform: translateY(calc(clamp(0, (var(--p) - 0.25) / 0.75, 1) * -32%)); }
+    .mz-trilho { transform: translateX(calc(clamp(0, (var(--p) - 0.25) / 0.75, 1) * -80cqw)); }
   }
 }
 @keyframes rolaPagina { to { transform: translateY(-32%); } }
+@keyframes rolaLado { to { transform: translateX(-80cqw); } }
 @keyframes rolaNav {
   from { transform: rotateX(12deg); }
   to { transform: rotateX(0deg); }

@@ -39,6 +39,8 @@ export default defineNuxtConfig({
       { name: 'Geist Mono', provider: 'google', weights: [400, 500] },
       // A letra da toalha, só no exemplo Pet shop do topo (28/11/2026). Três pesos, sem pré-carga.
       { name: 'Figtree', provider: 'google', weights: [600, 800, 900] },
+      // A letra da Matiz, só no exemplo Dentista do topo (29/11/2026). Sem pré-carga.
+      { name: 'General Sans', provider: 'fontshare', weights: [500, 600] },
       // Assinatura do Quem faz (27/11/2026). Só ali, abaixo da dobra, sem pré-carga.
       { name: 'Mrs Saint Delafield', provider: 'google', weights: [400] }
     ]
