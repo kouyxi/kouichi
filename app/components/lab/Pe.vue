@@ -77,7 +77,16 @@ onMounted(() => {
   }, { threshold: 0.3 })
   io.observe(box)
 
-  onBeforeUnmount(() => { io.disconnect(); parar() })
+  // Começa a baixar a física uma tela e meia antes, para ela já estar aqui
+  // quando o rodapé aparecer (o import() é o mesmo, o segundo pega o cache).
+  const aquece = new IntersectionObserver(([e]) => {
+    if (!e?.isIntersecting) return
+    aquece.disconnect()
+    import('matter-js')
+  }, { rootMargin: '0px 0px 150% 0px' })
+  aquece.observe(box)
+
+  onBeforeUnmount(() => { io.disconnect(); aquece.disconnect(); parar() })
 })
 
 type Letra = { esq: number; dir: number; topo: number; redonda: boolean }

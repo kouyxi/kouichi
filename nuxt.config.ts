@@ -62,6 +62,27 @@ export default defineNuxtConfig({
     appManifest: false
   },
 
+  // CSS em arquivo, não embutido no HTML (28/11/2026). Embutido, a home
+  // levava os 83 KB de CSS dentro do HTML e o JS pedia o mesmo arquivo de
+  // novo na hidratação: ~17 KB comprimidos a mais por visita e o navegador
+  // reprocessando o estilo da página inteira. Em arquivo, vem uma vez e fica
+  // no cache por um ano (/_nuxt/* é immutable no _headers).
+  features: {
+    inlineStyles: false
+  },
+
+  hooks: {
+    // A física do rodapé (matter-js, 27 KB comprimidos) só deve baixar quando
+    // o rodapé chega perto (Pe.vue). O Nuxt punha um <link rel="prefetch">
+    // para ela em toda página, e ela vinha junto com as imagens do topo.
+    'build:manifest'(manifest) {
+      for (const id in manifest) {
+        // a chave é o nome do arquivo (_BuoE_Mqi.js); o pacote só aparece em name
+        if (manifest[id]!.name === 'matter') manifest[id]!.prefetch = false
+      }
+    }
+  },
+
   app: {
     head: {
       htmlAttrs: { lang: 'pt-BR' }
