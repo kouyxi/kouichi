@@ -254,12 +254,6 @@ onMounted(() => {
                 <span class="tl-btn">Agendar pelo WhatsApp</span>
               </div>
               <span class="tl-faixa" aria-hidden="true" />
-              <!-- a seção de baixo do site real: aparece quando a página rola -->
-              <span class="tl-seguinte" aria-hidden="true">
-                <span class="tl-rotulo">Como é o banho</span>
-                <span class="tl-titulo">Uma manhã de um cliente.</span>
-                <span class="tl-sub">Sem estufa de secagem, sem pressa e com foto no seu WhatsApp antes de ele voltar.</span>
-              </span>
             </div>
             <!-- Dentista = a entrada da Matiz (matiz-demo.pages.dev) em miniatura,
                  com o nome digitado no lugar de "matiz" (29/11/2026). O site real
@@ -276,12 +270,6 @@ onMounted(() => {
                       <span class="mz-t">Implante <br />com calma <br />e com <br />plano.</span>
                       <span class="mz-sub">Na primeira consulta você faz a tomografia e sai com o plano por escrito. A decisão você toma depois, em casa.</span>
                     </span>
-                  </span>
-                  <!-- a sala seguinte do site real: aparece quando a página rola -->
-                  <span class="mz-sala" aria-hidden="true">
-                    <span class="mz-placa">Sala 1 · Primeira consulta</span>
-                    <span class="mz-mural">Primeiro o <br />plano. Depois <br />o implante.</span>
-                    <span class="mz-sala-sub">Ninguém marca cirurgia no mesmo dia. Você faz a tomografia, recebe por escrito as etapas e decide em casa.</span>
                   </span>
                 </span>
                 <span class="mz-marca">{{ nomeMostrado }}</span>
@@ -892,8 +880,6 @@ onMounted(() => {
    Figtree 900 apertada é a letra da marca dela. */
 .tl-pagina, .tl-marca, .tl-frase, .tl-btn, .tl-aviso { font-family: 'Figtree', system-ui, sans-serif; }
 .pv-tela:has(.tl-pagina) { overflow: hidden; }
-/* a seção de baixo fica fora da altura (top: 100%): a janela mede só o topo,
-   e a rolagem sobe a página inteira para mostrar o começo dela */
 .tl-pagina { position: relative; display: block; }
 .tl-aviso {
   display: block;
@@ -906,21 +892,6 @@ onMounted(() => {
   text-align: center;
 }
 .tl-aviso u { color: #F0A830; text-underline-offset: 0.15em; }
-.tl-seguinte {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  right: 0;
-  display: grid;
-  justify-items: center;
-  gap: 0.5rem;
-  padding: 1.5rem 1rem 4rem;
-  background: #FBF1E2;
-  text-align: center;
-}
-.tl-rotulo { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #E4572E; }
-.tl-titulo { font-size: clamp(1.6rem, 3.2vw, 2.6rem); font-weight: 900; line-height: 0.95; letter-spacing: -0.045em; color: #2A1D17; }
-.tl-sub { max-width: 36ch; font-size: 0.85rem; line-height: 1.45; color: #6B5446; }
 .tl-nav {
   display: flex;
   align-items: flex-end;
@@ -1004,22 +975,6 @@ onMounted(() => {
 .mz-olho { font-size: max(0.5rem, 1.1cqw); font-weight: 600; line-height: 1.3; }
 .mz-t { font-weight: 600; font-size: 6.35cqw; line-height: 0.93; letter-spacing: -0.045em; }
 .mz-sub { max-width: 21cqw; font-size: max(0.5rem, 1.28cqw); font-weight: 500; line-height: 1.38; }
-/* a Sala 1: parede em cima, chão embaixo */
-.mz-sala {
-  flex: none;
-  display: grid;
-  align-content: start;
-  justify-items: start;
-  gap: 1.6cqw;
-  width: 62cqw;
-  padding: 10.6cqw 4cqw 0 8.1cqw;
-  background: linear-gradient(to bottom, #F4F1EC 79%, #E7E2DA 79%);
-  box-shadow: inset 1.5cqw 0 0 #FFFFFF;
-}
-.mz-placa { display: inline-flex; align-items: center; gap: 0.7em; font-size: max(0.5rem, 1.1cqw); font-weight: 600; }
-.mz-placa::before { content: ''; width: 2.2em; height: 1.5px; background: currentColor; }
-.mz-mural { font-size: 5.4cqw; font-weight: 600; line-height: 0.94; letter-spacing: -0.042em; }
-.mz-sala-sub { max-width: 30cqw; font-size: max(0.5rem, 1.35cqw); line-height: 1.45; color: #4D5866; }
 /* o que não anda: a marca e a planta com o botão */
 .mz-marca {
   position: absolute;
@@ -1077,7 +1032,6 @@ onMounted(() => {
   .mz-janela { aspect-ratio: 4 / 5; }
   .mz-trilho { position: static; display: block; width: auto; height: 100%; }
   .mz-atrio { display: block; width: auto; height: 100%; }
-  .mz-sala { display: none; }
   .mz-cena {
     left: 0; width: 100%; height: 62%; object-fit: cover; object-position: 55% 100%;
     -webkit-mask-image: linear-gradient(transparent 6%, #000 36%);
@@ -1182,21 +1136,10 @@ onMounted(() => {
     .pv-cel::after { animation-range: 58px 394px; }
     .pv-rev::after { animation-range: 115px 451px; }
     .pv-notif { animation: rolaNotif linear both; animation-timeline: scroll(root); animation-range: 288px 432px; }
-    /* o site de exemplo rola um pouco junto com a página (28/11/2026) */
-    .tl-pagina { animation: rolaPagina linear both; animation-timeline: scroll(root); animation-range: 120px 560px; }
-    /* a Matiz anda de lado, como o site dela (29/11/2026) */
-    .mz-trilho { animation: rolaLado linear both; animation-timeline: scroll(root); animation-range: 120px 560px; }
+    /* O site de exemplo não rola mais por dentro (29/11/2026, ele): parava no
+       meio do caminho e a página parecia cortada, feia. Fica parado no topo. */
   }
 }
-/* sem rolagem no CSS (Firefox): o mesmo movimento pelo --p do JS */
-@supports not (animation-timeline: scroll()) {
-  @media (min-width: 1200px) and (prefers-reduced-motion: no-preference) {
-    .tl-pagina { transform: translateY(calc(clamp(0, (var(--p) - 0.25) / 0.75, 1) * -32%)); }
-    .mz-trilho { transform: translateX(calc(clamp(0, (var(--p) - 0.25) / 0.75, 1) * -80cqw)); }
-  }
-}
-@keyframes rolaPagina { to { transform: translateY(-32%); } }
-@keyframes rolaLado { to { transform: translateX(-80cqw); } }
 @keyframes rolaNav {
   from { transform: rotateX(12deg); }
   to { transform: rotateX(0deg); }
