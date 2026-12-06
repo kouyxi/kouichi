@@ -69,6 +69,11 @@ const trabalhos = [
   ...t,
   wa: waLink(`Oi, Kouichi! Vi a demonstração ${t.waNome} e queria um site assim. Meu negócio é `)
 }))
+
+const tenda = {
+  url: 'https://tendaoriental.com.br/',
+  wa: waLink('Oi, Kouichi! Vi o site da Tenda Oriental e queria um assim. Meu negócio é ')
+}
 </script>
 
 <template>
@@ -78,7 +83,7 @@ const trabalhos = [
         <header class="wk-head">
           <p class="sec-rotulo">Trabalhos</p>
           <h2 class="sec-h2">Dá pra abrir e testar.</h2>
-          <p class="sec-lead wk-lead">Duas demonstrações com negócios fictícios: um pet shop e uma clínica de implante. Abra no celular, que é onde o seu cliente vai ver.</p>
+          <p class="sec-lead wk-lead">Duas demonstrações com negócios fictícios, um pet shop e uma clínica de implante, e um mercado de verdade no ar. Abra no celular, que é onde o seu cliente vai ver.</p>
         </header>
 
         <ul class="wk-lista">
@@ -167,6 +172,29 @@ const trabalhos = [
         <div class="wk-mikan"><LabMikan pose="digitando" preguicoso /></div>
       </div>
     </div>
+
+    <!-- o único trabalho real (06/12/2026). Fora do palco 3D, que é feito para
+         as duas demos. Decisão dele (18/11): a Tenda entra como trabalho, sem
+         dizer que ele é o gerente. Print: home em 1440 × 900, 06/12. -->
+    <article class="wk-real" aria-labelledby="wk-tenda">
+      <a :href="tenda.url" target="_blank" rel="noopener" data-track="proj_tenda" class="wk-real-img" tabindex="-1" aria-hidden="true">
+        <img src="/img/proj-tenda.webp" alt="" width="1200" height="750" loading="lazy" decoding="async" />
+      </a>
+      <div class="wk-real-txt">
+        <p class="wk-selo"><span class="wk-num">✓</span>No ar · loja de verdade</p>
+        <h3 id="wk-tenda" class="wk-nome">Tenda Oriental, mercado asiático em Goiânia</h3>
+        <p class="wk-real-ganho">O catálogo inteiro da loja, com busca e filtro por categoria. O cliente monta o pedido, manda pelo WhatsApp e retira pronto no Setor Oeste.</p>
+        <div class="wk-real-acoes">
+          <a :href="tenda.wa" target="_blank" rel="noopener" data-track="wa_proj_tenda" class="wk-cta">
+            <WaIcon :size="18" />
+            Quero um site assim
+          </a>
+          <a :href="tenda.url" target="_blank" rel="noopener" data-track="proj_tenda" class="wk-abrir">
+            Abrir o site <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </article>
   </section>
 </template>
 
@@ -493,6 +521,29 @@ const trabalhos = [
   text-decoration-thickness: 1px;
 }
 .wk-curta { display: none; }
+
+/* ---------- trabalho real (Tenda), fora do palco ----------
+   Classes próprias para o texto: as da demo (wk-texto, wk-ganho, wk-acoes)
+   mudam dentro da rolagem presa e escondiam o texto em tela baixa. */
+.wk-real {
+  max-width: var(--lab-wrap);
+  margin: var(--sp-5) auto 0;
+  display: grid;
+  gap: var(--sp-4);
+  align-items: center;
+}
+@media (min-width: 900px) { .wk-real { grid-template-columns: 7fr 5fr; gap: var(--sp-5); } }
+.wk-real-img {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--lab-line-2);
+  border-radius: 10px;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 16px 40px -16px rgb(0 0 0 / 0.22);
+}
+.wk-real-img img { display: block; width: 100%; height: auto; }
+.wk-real-txt { display: grid; justify-items: start; }
+.wk-real-ganho { margin-top: var(--sp-1); max-width: 30rem; font-size: 1rem; line-height: 1.55; color: var(--lab-dim); }
+.wk-real-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-3); margin-top: var(--sp-3); }
 .wk-abrir [aria-hidden] { transition: transform 0.2s ease-out; }
 .wk-abrir:hover [aria-hidden] { transform: translate(2px, -2px); }
 

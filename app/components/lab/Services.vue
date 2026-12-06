@@ -47,7 +47,7 @@ const inclui = [
   { f: 'No ar em 5 a 15 dias úteis', d: '' },
   { f: 'Feito para o celular,', d: 'com o WhatsApp sempre à vista' },
   { f: 'Até 5 páginas', d: 'e duas rodadas de ajuste' },
-  { f: 'Sem mensalidade.', d: 'Domínio próprio é à parte, se quiser' }
+  { f: 'Sem mensalidade obrigatória.', d: 'Domínio próprio é à parte, se quiser' }
 ]
 const limpezaInclui = [
   { f: 'Diagnóstico grátis,', d: 'sem acesso ao site' },

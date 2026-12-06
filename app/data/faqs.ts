@@ -48,7 +48,7 @@ export const faqs: Faq[] = [
     id: 'alteracao',
     grupo: 'novo',
     q: 'Depois de pronto, posso pedir alteração?',
-    a: 'Pode. Duas rodadas já estão inclusas. Depois disso, eu passo o valor antes de mexer. Nenhuma cobrança que a gente não combinou.'
+    a: 'Pode. Duas rodadas já estão inclusas: uma na página inicial, outra no resto. Em cada uma você me manda tudo de uma vez, em até 3 dias úteis. Depois disso, eu passo o valor antes de mexer. Nenhuma cobrança que a gente não combinou.'
   },
   {
     id: 'dominio',
