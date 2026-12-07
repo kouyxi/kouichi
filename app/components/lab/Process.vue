@@ -8,7 +8,7 @@ import { waLink } from '~/data/contato'
 // quando se paga nem em quantos dias fica pronto, e os cartões eram ~60%
 // vazios (1505 px de seção para três frases). Agora são três passos numa
 // linha que se desenha ao rolar, cada um com quando acontece e quanto se
-// paga nele. A mikan anda pela linha (só no computador).
+// paga nele.
 //
 // "Metade" em vez de "R$ 300" de propósito: depois do 5º cliente o preço
 // vira R$ 900 e o texto continua certo. O prazo da prévia não foi
@@ -54,17 +54,15 @@ const waPrevia = waLink('Oi, Kouichi! Queria a prévia do site do meu negócio. 
           <p class="pr-d">{{ p.d }}</p>
           <p class="pr-paga" :class="{ 'pr-gratis': i === 0 }"><span>Você paga</span><b>{{ p.paga }}</b></p>
         </li>
-        <li class="pr-andar" aria-hidden="true"><span class="pr-mikan"><LabMikan pose="pronto" preguicoso /></span></li>
       </ol>
 
       <div class="pr-fecho">
         <p class="pr-garantia">
-          <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M12 2.5 4 5.6v6.1c0 4.7 3.3 8.6 8 9.8 4.7-1.2 8-5.1 8-9.8V5.6z" fill="#14291E" /><path d="m8.3 12.2 2.5 2.5 5-5" fill="none" stroke="#F3F3F1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M12 2.5 4 5.6v6.1c0 4.7 3.3 8.6 8 9.8 4.7-1.2 8-5.1 8-9.8V5.6z" fill="#07080F" /><path d="m8.3 12.2 2.5 2.5 5-5" fill="none" stroke="#F3F0EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
           <span>Não gostou da prévia? Não paga. Encerramos ali.</span>
         </p>
         <a :href="waPrevia" target="_blank" rel="noopener" data-track="wa_processo" class="pr-cta">
-          <WaIcon :size="18" />
-          Pedir minha prévia
+          Ver minha prévia
         </a>
       </div>
     </div>
@@ -101,11 +99,11 @@ const waPrevia = waLink('Oi, Kouichi! Queria a prévia do site do meu negócio. 
   width: 1.1rem;
   height: 1.1rem;
   border: 2px solid var(--lab-line-2);
-  border-radius: 50%;
+  border-radius: 2px;
   background: var(--lab-bg);
 }
-.pr-p1 .pr-no, .pr-feito { border-color: #E8631F; background: #E8631F; }
-/* o trecho de linha até o próximo passo; o laranja enche por cima */
+.pr-p1 .pr-no, .pr-feito { border-color: var(--lab-fg); background: var(--lab-fg); }
+/* o trecho de linha até o próximo passo; a tinta enche por cima */
 .pr-seg {
   position: absolute;
   left: calc(0.55rem - 1px);
@@ -114,9 +112,9 @@ const waPrevia = waLink('Oi, Kouichi! Queria a prévia do site do meu negócio. 
   width: 2px;
   background: var(--lab-line);
 }
-.pr-seg::after { content: ''; position: absolute; inset: 0; background: #E8631F; transform-origin: 50% 0; }
+.pr-seg::after { content: ''; position: absolute; inset: 0; background: var(--lab-fg); transform-origin: 50% 0; }
 
-.pr-quando { grid-row: 1; font-size: var(--t-s); font-weight: 600; line-height: 1.5rem; color: var(--lab-dim); }
+.pr-quando { grid-row: 1; font-family: var(--font-mono); font-size: 0.8125rem; text-transform: lowercase; line-height: 1.5rem; color: var(--lab-dim); }
 .pr-t {
   margin-top: var(--sp-1);
   font-family: var(--font-display);
@@ -126,7 +124,7 @@ const waPrevia = waLink('Oi, Kouichi! Queria a prévia do site do meu negócio. 
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
-.pr-n { margin-right: 0.5rem; color: #C2501B; font-variant-numeric: tabular-nums; }
+.pr-n { margin-right: 0.5rem; color: var(--lab-dim); }
 .pr-d { margin-top: var(--sp-1); max-width: 26rem; font-size: 1rem; line-height: 1.55; color: var(--lab-dim); }
 .pr-paga {
   justify-self: start;
@@ -135,14 +133,13 @@ const waPrevia = waLink('Oi, Kouichi! Queria a prévia do site do meu negócio. 
   gap: 0.1rem;
   margin-top: var(--sp-2);
   padding: 0.55rem 0.9rem;
-  border-radius: 10px;
-  background: rgba(18, 18, 18, 0.06);
+  border-radius: 8px;
+  background: rgba(7, 8, 15, 0.05);
   color: var(--lab-fg);
 }
 .pr-paga span { font-size: var(--t-xs); font-weight: 500; opacity: 0.85; }
-.pr-paga b { font-size: 1rem; font-weight: 700; }
-.pr-gratis { background: #E6EFE8; color: #14291E; }
-.pr-andar { display: none; }
+.pr-paga b { font-size: 1rem; font-weight: 600; }
+.pr-gratis { background: #E8F2F7; color: #07080F; }
 
 /* ---------- computador: três colunas, a linha passa por cima ---------- */
 @media (min-width: 900px) {
@@ -172,20 +169,6 @@ const waPrevia = waLink('Oi, Kouichi! Queria a prévia do site do meu negócio. 
     height: 2px;
   }
   .pr-seg::after { transform-origin: 0 50%; }
-
-  /* a mikan fica em pé na linha; o trilho vai do 1º ao 3º passo e ela
-     anda nele com translateX(100%) da largura do trilho */
-  .pr-andar {
-    display: block;
-    position: absolute;
-    left: 0.55rem;
-    top: calc(0.55rem - 4.6rem);
-    width: calc((200% + 2 * var(--g)) / 3);
-    height: 4.6rem;
-    pointer-events: none;
-    transform: translateX(100%);
-  }
-  .pr-mikan { position: absolute; bottom: 0.1rem; left: -2.3rem; width: 4.6rem; }
 }
 
 /* ---------- fecho: garantia + botão ---------- */
@@ -215,23 +198,23 @@ const waPrevia = waLink('Oi, Kouichi! Queria a prévia do site do meu negócio. 
   align-items: center;
   gap: 0.6rem;
   min-height: 3rem;
-  padding: 0 1.3rem;
-  border-radius: 6px;
-  background: #C2501B;
-  color: #FFFFFF;
+  padding: 0 1.5rem;
+  border-radius: 8px;
+  background: var(--lab-act);
+  color: var(--lab-act-ink);
   font-weight: 500;
   transition: background-color 0.2s ease-out, transform 0.15s ease-out;
 }
-.pr-cta:hover { background: #A9441A; }
+.pr-cta:hover { background: var(--lab-act-hover); }
 .pr-cta:active { transform: translateY(1px); }
 
-/* ---------- movimento: a linha enche e a mikan anda com a rolagem ----------
+/* ---------- movimento: a linha enche com a rolagem ----------
    Uma linha do tempo só (a lista de passos entrando na tela), no
-   compositor. Sem suporte ou com menos movimento: linha cheia, mikan no fim. */
+   compositor. Sem suporte ou com menos movimento: linha cheia. */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .pr-passos { view-timeline: --pr block; }
-    .pr-seg::after, .pr-p2 .pr-no, .pr-p3 .pr-no, .pr-andar {
+    .pr-seg::after, .pr-p2 .pr-no, .pr-p3 .pr-no {
       animation-timeline: --pr;
       animation-range: entry 60% cover 55%;
       animation-fill-mode: both;
@@ -242,11 +225,9 @@ const waPrevia = waLink('Oi, Kouichi! Queria a prévia do site do meu negócio. 
     .pr-p2 .pr-seg::after { animation-name: prEnche2; }
     .pr-p2 .pr-no { animation-name: prAcende2; }
     .pr-p3 .pr-no { animation-name: prAcende3; }
-    .pr-andar { animation-name: prAnda; }
     @media (min-width: 900px) {
       .pr-p1 .pr-seg::after { animation-name: prEnche1x; }
       .pr-p2 .pr-seg::after { animation-name: prEnche2x; }
-      .pr-mikan { animation: prPula 0.5s ease-in-out infinite alternate; }
     }
   }
 }
@@ -254,8 +235,6 @@ const waPrevia = waLink('Oi, Kouichi! Queria a prévia do site do meu negócio. 
 @keyframes prEnche2 { 0%, 50% { transform: scaleY(0); } 100% { transform: scaleY(1); } }
 @keyframes prEnche1x { 0% { transform: scaleX(0); } 50%, 100% { transform: scaleX(1); } }
 @keyframes prEnche2x { 0%, 50% { transform: scaleX(0); } 100% { transform: scaleX(1); } }
-@keyframes prAcende2 { 0%, 49% { border-color: var(--lab-line-2); background: var(--lab-bg); } 50%, 100% { border-color: #E8631F; background: #E8631F; } }
-@keyframes prAcende3 { 0%, 98% { border-color: var(--lab-line-2); background: var(--lab-bg); } 99%, 100% { border-color: #E8631F; background: #E8631F; } }
-@keyframes prAnda { from { transform: translateX(0); } to { transform: translateX(100%); } }
-@keyframes prPula { to { translate: 0 -4px; } }
+@keyframes prAcende2 { 0%, 49% { border-color: var(--lab-line-2); background: var(--lab-bg); } 50%, 100% { border-color: var(--lab-fg); background: var(--lab-fg); } }
+@keyframes prAcende3 { 0%, 98% { border-color: var(--lab-line-2); background: var(--lab-bg); } 99%, 100% { border-color: var(--lab-fg); background: var(--lab-fg); } }
 </style>

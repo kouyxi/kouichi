@@ -48,26 +48,17 @@ onMounted(() => {
 // pequeno puxa o maior.
 const whatsapp = waLink('Oi, Kouichi! Quero a prévia do meu site. Meu negócio é ')
 
-// O botão nasce em contorno, para não brigar com o laranja do topo, e enche
+// O botão nasce em contorno, para não repetir o botão do topo, e enche
 // quando o botão do topo sai da tela: daí em diante ele é a única chamada à vista.
 const cheio = ref(false)
-// a mikan da logo dá um pulo quando a pessoa volta ao topo por ela
-const pulo = ref(false)
-function voltarTopo() {
-  pulo.value = false
-  requestAnimationFrame(() => { pulo.value = true })
-}
 </script>
 
 <template>
-  <header class="hd papel">
+  <header class="hd noite">
    <div class="hd-in">
-    <a href="#topo" class="hd-logo" aria-label="Kouichi, início" @click="voltarTopo">
-      <MikanMark class="hd-mark" :class="{ 'e-pulo': pulo }" @animationend="pulo = false" />
-      <span>Kouichi</span>
-      <!-- o nome em katakana: etiqueta, não tradução; fonte do sistema,
-           que já tem kana em qualquer celular -->
-      <span class="kana" lang="ja" aria-hidden="true">コウイチ</span>
+    <a href="#topo" class="hd-logo" aria-label="Kouichi, início">
+      <!-- manual v2: no site vai o nome, sempre o desenho, nunca digitado -->
+      <KNome class="hd-nome" aria-hidden="true" />
     </a>
 
     <nav class="hd-nav" aria-label="Seções">
@@ -90,16 +81,15 @@ function voltarTopo() {
         data-track="wa_header"
         class="hd-cta"
         :class="{ 'e-cheio': cheio }"
-        aria-label="Pedir minha prévia no WhatsApp"
+        aria-label="Ver minha prévia no WhatsApp"
       >
-        <WaIcon :size="18" />
-        <span class="so-desktop">Pedir minha prévia</span>
+        <span class="so-desktop">Ver minha prévia</span>
         <span class="so-cel">Prévia</span>
       </a>
     </div>
    </div>
-   <!-- quanto da página já foi lida: o índice de capítulos do celular, onde
-        a mikan não cabe -->
+   <!-- quanto da página já foi lida: uma linha fina no pé da barra,
+        no lugar do antigo índice de capítulos -->
    <span class="hd-prog" aria-hidden="true" />
   </header>
 </template>
@@ -116,7 +106,8 @@ function voltarTopo() {
   /* 27/11 (desempenho): sem desfoque. O blur refazia a cada quadro da
      rolagem a imagem de tudo que passava por baixo, inclusive os cartões 3D
      do topo. Papel quase opaco no lugar. */
-  background: rgba(243, 243, 241, 0.97);
+  /* manual v2: barra noite, a mesma cor do topo e da barra do navegador */
+  background: rgba(7, 8, 15, 0.97);
   color: var(--lab-fg);
   border-bottom: 1px solid var(--lab-line);
   font-family: var(--font-papel);
@@ -142,13 +133,13 @@ function voltarTopo() {
   letter-spacing: -0.02em;
   white-space: nowrap;
 }
-.hd-logo .kana { margin-left: 0.15rem; }
-.hd-mark { width: 1.9rem; height: 1.9rem; --clay: var(--lab-accent); }
+/* nome com pelo menos 56 px de largura (manual); aqui ~92 */
+.hd-nome { height: 1.25rem; width: auto; }
 
 .hd-nav { display: flex; gap: clamp(0.9rem, 2.5vw, 1.6rem); font-size: 0.92rem; }
 .hd-nav a { white-space: nowrap; color: var(--lab-dim); padding-block: 0.25rem; border-bottom: 1px solid transparent; transition: color 0.25s var(--ease), border-color 0.25s var(--ease); }
 .hd-nav a:hover { color: var(--lab-fg); border-color: currentColor; }
-/* a seção atual: tinta cheia e o filete laranja da marca */
+/* a seção atual: tinta cheia e o filete gelo */
 .hd-nav a.e-atual { color: var(--lab-fg); border-color: var(--lab-accent); }
 
 .hd-prog {
@@ -179,11 +170,11 @@ function voltarTopo() {
   min-height: 2.75rem;
   padding: 0.6rem 1rem;
   border: 1px solid var(--lab-fg);
-  border-radius: 6px;
+  border-radius: 8px;
   background: transparent;
   color: var(--lab-fg);
   font-weight: 500;
-  font-size: 0.9rem;
+  font-size: 0.9375rem;
   white-space: nowrap;
 }
 .hd-cta {
@@ -191,32 +182,12 @@ function voltarTopo() {
 }
 .hd-cta:hover { background: var(--lab-fg); color: var(--lab-bg); }
 /* cheio: o mesmo botão do topo, agora a única chamada na tela */
-.hd-cta.e-cheio { background: #C2501B; border-color: #C2501B; color: #FFFFFF; }
-.hd-cta.e-cheio:hover { background: #A9441A; border-color: #A9441A; color: #FFFFFF; }
+.hd-cta.e-cheio { background: var(--lab-act); border-color: var(--lab-act); color: var(--lab-act-ink); }
+.hd-cta.e-cheio:hover { background: var(--lab-act-hover); border-color: var(--lab-act-hover); color: var(--lab-act-ink); }
 
 .hd-acao { display: flex; align-items: center; gap: 1rem; }
 .hd-resp { display: none; font-size: 0.8rem; color: var(--lab-dim); white-space: nowrap; }
 @media (min-width: 1180px) { .hd-resp { display: inline; } }
-
-/* a mikan da logo: balança no hover, pula ao voltar ao topo */
-.hd-mark { transform-origin: 50% 85%; }
-@media (prefers-reduced-motion: no-preference) {
-  .hd-logo:hover .hd-mark { animation: hdBalanca 0.7s var(--ease); }
-  .hd-mark.e-pulo { animation: hdPulo 0.6s cubic-bezier(0.3, 0.7, 0.4, 1.4); }
-}
-@keyframes hdBalanca {
-  0%, 100% { transform: rotate(0); }
-  25% { transform: rotate(-12deg); }
-  55% { transform: rotate(9deg); }
-  80% { transform: rotate(-4deg); }
-}
-@keyframes hdPulo {
-  0% { transform: translateY(0) scale(1, 1); }
-  20% { transform: translateY(0) scale(1.12, 0.86); }
-  50% { transform: translateY(-7px) scale(0.94, 1.08); }
-  80% { transform: translateY(0) scale(1.06, 0.94); }
-  100% { transform: translateY(0) scale(1, 1); }
-}
 
 /* Até 960px ficam a marca, os dois serviços e o ícone (cabe em 360px). A
    barra completa, com os cinco links e o botão escrito, precisa de ~900px:
@@ -234,11 +205,6 @@ function voltarTopo() {
 /* para caber o rótulo, abaixo de 560px sai "Site novo": o topo já é ele, e
    "Site invadido" fica como a porta de quem chega com o site invadido */
 @media (max-width: 559px) { .so-largo { display: none; } }
-/* Celular em pé: com o katakana a linha só cabe a partir de 413px, e antes
-   ele quebrava em duas. Nessa largura ele fica só na etiqueta do rodapé. */
-@media (max-width: 479px) {
-  .hd-logo .kana { display: none; }
-}
 /* 360-400px: com "Site novo" (mais longo que o antigo "Sites") a linha
    passava 9px da borda; aperta os vãos, não a letra */
 @media (max-width: 400px) {

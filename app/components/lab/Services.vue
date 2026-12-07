@@ -55,17 +55,6 @@ const limpezaInclui = [
   { f: 'Voltou em até 90 dias?', d: 'Limpo de novo' }
 ]
 
-// O brilho que segue o ponteiro no cartão principal. Só onde há mouse; o
-// valor vai para duas variáveis do próprio cartão, e o brilho anda com
-// transform num pseudo-elemento, sem repintar o cartão.
-const oferta = ref<HTMLElement | null>(null)
-function mover(e: PointerEvent) {
-  const el = oferta.value
-  if (!el || e.pointerType !== 'mouse') return
-  const r = el.getBoundingClientRect()
-  el.style.setProperty('--mx', `${e.clientX - r.left}px`)
-  el.style.setProperty('--my', `${e.clientY - r.top}px`)
-}
 </script>
 
 <template>
@@ -79,24 +68,21 @@ function mover(e: PointerEvent) {
       <div class="sv-linha">
         <article
           id="site-novo"
-          ref="oferta"
           class="sv-card sv-oferta"
           aria-labelledby="sv-site-h"
-          @pointermove="mover"
         >
-          <span class="sv-brilho" aria-hidden="true"></span>
           <div class="sv-card-corpo">
             <h3 id="sv-site-h" class="sv-tag">Site novo</h3>
 
             <p class="sv-escassez">Preço de começo · até o 5º cliente</p>
             <p class="sv-preco">
-              <strong class="sv-valor">R$ 600</strong>
+              <strong class="sv-valor sv-marca">R$&nbsp;600</strong>
               <span class="sv-preco-sub">em 2× no Pix: metade quando aprova a prévia, metade antes de ir ao ar · depois do 5º cliente, a partir de <b>R$ 900</b></span>
             </p>
 
             <!-- a garantia logo abaixo do preço: é a segunda coisa que a pessoa lê -->
             <p class="sv-garantia">
-              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2.5 4 5.6v6.1c0 4.7 3.3 8.6 8 9.8 4.7-1.2 8-5.1 8-9.8V5.6z" fill="#14291E" /><path d="m8.3 12.2 2.5 2.5 5-5" fill="none" stroke="#F3F3F1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2.5 4 5.6v6.1c0 4.7 3.3 8.6 8 9.8 4.7-1.2 8-5.1 8-9.8V5.6z" fill="#07080F" /><path d="m8.3 12.2 2.5 2.5 5-5" fill="none" stroke="#F3F0EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
               <span><strong>Não gostou da prévia? Não paga.</strong> A prévia é grátis.</span>
             </p>
 
@@ -104,8 +90,6 @@ function mover(e: PointerEvent) {
               <li v-for="i in inclui" :key="i.f"><span><b>{{ i.f }}</b> {{ i.d }}</span></li>
             </ul>
           </div>
-
-          <div class="sv-of-mikan"><LabMikan pose="pronto" preguicoso /></div>
 
           <div class="sv-pe">
             <a
@@ -115,8 +99,7 @@ function mover(e: PointerEvent) {
               data-track="wa_plano_ate_5_paginas"
               class="sv-cta"
             >
-              <WaIcon :size="19" />
-              Pedir minha prévia
+              Ver minha prévia
             </a>
             <p class="sv-pe-nota">A prévia vem com o nome do seu negócio. Respondo no mesmo dia.</p>
             <p class="sv-pe-extra">
@@ -144,7 +127,7 @@ function mover(e: PointerEvent) {
             </button>
 
             <p class="sv-preco sv-preco-inv">
-              <strong class="sv-valor">R$ 300</strong>
+              <strong class="sv-valor">R$&nbsp;300</strong>
               <span class="sv-preco-sub">por site WordPress, até a 5ª limpeza · depois, <b>R$ 450</b></span>
             </p>
 
@@ -161,7 +144,6 @@ function mover(e: PointerEvent) {
               data-track="wa_invadido"
               class="sv-cta-inv"
             >
-              <WaIcon :size="18" />
               Pedir diagnóstico grátis
             </a>
             <p class="sv-pe-nota">Autorização por escrito antes de qualquer acesso.</p>
@@ -178,13 +160,6 @@ function mover(e: PointerEvent) {
 .sv .sv-titulo { max-width: 32ch; }
 .sv-corpo { display: grid; gap: var(--sp-4); min-width: 0; }
 
-/* Fundo da seção: papel liso (o grão é só do topo) com um brilho tangerina
-   parado atrás do cartão principal. Dá profundidade sem textura. */
-.lab .sv.sec {
-  background:
-    radial-gradient(ellipse 42% 55% at 30% 72%, rgba(232, 99, 31, 0.13), rgba(232, 99, 31, 0) 70%),
-    var(--lab-bg);
-}
 
 /* ---------- a grade dos dois cartões ----------
    Cada cartão ocupa duas linhas da grade (corpo e pé) com subgrid: o pé dos
@@ -200,58 +175,22 @@ function mover(e: PointerEvent) {
   grid-template-rows: subgrid;
   row-gap: var(--sp-4);
   padding: clamp(1.5rem, 3vw, 2.5rem);
-  border-radius: 20px;
+  border-radius: 12px;
 }
 .sv-card-corpo { min-width: 0; }
 .sv-pe { align-self: end; min-width: 0; }
 
-/* principal: branco, elevado, com a mikan saindo pela borda de cima */
+/* principal: superfície clara com a sombra única do manual (o que flutua) */
 .sv-oferta {
   grid-template-columns: minmax(0, 1fr);
   background: var(--lab-surface);
   border: 1px solid var(--lab-line);
-  box-shadow:
-    0 1px 2px rgba(18, 18, 18, 0.04),
-    0 30px 60px -30px rgba(120, 50, 10, 0.28),
-    0 12px 24px -16px rgba(18, 18, 18, 0.14);
-  isolation: isolate;
+  box-shadow: 0 1px 2px rgba(7, 8, 15, 0.04), 0 24px 48px -28px rgba(7, 8, 15, 0.22);
 }
-/* brilho que segue o mouse (só move com transform), recortado no cartão
-   por uma camada própria, para a mikan poder sair pela borda */
-.sv-brilho { position: absolute; inset: 0; z-index: -1; border-radius: inherit; overflow: hidden; pointer-events: none; }
-.sv-brilho::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 26rem;
-  height: 26rem;
-  margin: -13rem 0 0 -13rem;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(232, 99, 31, 0.10), rgba(232, 99, 31, 0) 65%);
-  transform: translate(var(--mx, 70%), var(--my, 30%));
-  opacity: 0;
-  transition: opacity 0.4s ease-out;
-  pointer-events: none;
-}
-@media (hover: hover) and (pointer: fine) {
-  .sv-oferta:hover .sv-brilho::before { opacity: 1; }
-}
-
-/* a mikan senta na borda de cima do cartão, metade para fora */
-.sv-of-mikan {
-  position: absolute;
-  top: clamp(-4.5rem, -5vw, -2.25rem);
-  right: clamp(0.25rem, 2vw, 1.75rem);
-  width: clamp(7rem, 9.5vw, 9.5rem);
-  aspect-ratio: 1;
-  pointer-events: none;
-}
-
 /* secundário: plano, no papel, só contorno */
 .sv-inv {
   border: 1px solid var(--lab-line-2);
-  background: rgba(255, 255, 255, 0.35);
+  background: transparent;
 }
 
 /* ---------- texto ---------- */
@@ -269,38 +208,44 @@ function mover(e: PointerEvent) {
    3. o resto (13 px, cinza): o depois do preço, as paradas do pagamento,
       as notas do pé. */
 .sv-escassez {
-  display: inline-block;
   margin-top: var(--sp-3);
-  padding: 0.3rem 0.7rem;
-  border-radius: 999px;
-  background: rgba(232, 99, 31, 0.1);
-  font-size: var(--t-xs);
-  font-weight: 600;
-  color: var(--lab-accent-txt);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  text-transform: lowercase;
+  color: var(--lab-dim);
 }
 .sv-preco { display: grid; gap: 0.4rem; margin-top: var(--sp-2); }
 .sv-valor {
   white-space: nowrap;
   font-family: var(--font-display);
-  font-weight: var(--w-display, 500);
+  /* número que vende: Mona larga (118, 520), como o nome */
+  font-weight: 520;
+  font-stretch: 118%;
   font-size: clamp(3.25rem, 5.4vw, 5.25rem);
   line-height: 0.95;
   letter-spacing: -0.035em;
+}
+/* citrino: marca-texto no claro, um por tela (manual v2) */
+.sv-marca {
+  justify-self: start;
+  padding: 0 0.12em;
+  margin-left: -0.12em;
+  background: linear-gradient(transparent 52%, #F6ED99 52%, #F6ED99 94%, transparent 94%);
 }
 /* 14 px (era 12,8): é a linha do pagamento, o que tira o medo de pagar */
 .sv-preco-sub { font-size: 0.875rem; line-height: 1.5; color: var(--lab-dim); }
 .sv-preco-sub b { font-weight: 600; color: var(--lab-fg); white-space: nowrap; }
 
-/* a garantia: faixa verde-clara, ícone de escudo, texto de 16 px */
+/* a garantia: faixa em papel gelo, ícone de escudo, texto de 16 px */
 .sv-garantia {
   display: flex;
   align-items: center;
   gap: 0.7rem;
   margin-top: var(--sp-3);
   padding: 0.8rem 1rem;
-  border-radius: 10px;
-  background: #E6EFE8;
-  color: #14291E;
+  border-radius: 8px;
+  background: #E8F2F7;
+  color: #07080F;
   font-size: 1rem;
   line-height: 1.4;
 }
@@ -317,13 +262,12 @@ function mover(e: PointerEvent) {
 .sv-inclui li::before {
   content: '';
   flex: none;
-  width: 0.45rem;
-  height: 0.45rem;
-  margin-top: 0.5em;
-  border-radius: 50%;
-  background: var(--lab-accent);
+  width: 0.375rem;
+  height: 0.375rem;
+  margin-top: 0.55em;
+  border-radius: 1px;
+  background: var(--lab-fg);
 }
-.sv-inclui-inv li::before { background: #3F8A57; }
 .sv-inclui-inv { margin-top: var(--sp-3); }
 
 /* a linha do pagamento: três paradas ligadas por um fio */
@@ -348,13 +292,13 @@ function mover(e: PointerEvent) {
   place-items: center;
   width: 1.5rem;
   height: 1.5rem;
-  border-radius: 50%;
-  background: #F3F3F1;
+  border-radius: 4px;
+  background: var(--lab-bg);
   border: 1px solid var(--lab-line-2);
   font-size: 0.75rem;
   font-weight: 600;
 }
-.sv-pago li:first-child::before { background: #14291E; border-color: #14291E; color: #F3F3F1; }
+.sv-pago li:first-child::before { background: #07080F; border-color: #07080F; color: #F3F0EE; }
 .sv-pago b { font-weight: 600; color: var(--lab-fg); }
 .sv-pago span { color: var(--lab-dim); }
 @media (max-width: 520px) {
@@ -379,18 +323,17 @@ function mover(e: PointerEvent) {
   gap: 0.65rem;
   margin-top: var(--sp-2);
   padding: 0.7rem 1rem;
-  border: 1px solid rgba(18, 18, 18, 0.12);
-  border-radius: 999px;
+  border: 1px solid var(--lab-line);
+  border-radius: 8px;
   background: #FFFFFF;
-  box-shadow: 0 1px 6px rgba(32, 33, 36, 0.12);
-  color: #4A4A45;
+  color: var(--lab-dim);
   width: 100%;
   font: inherit;
   text-align: left;
   cursor: pointer;
   transition: box-shadow 0.2s ease-out;
 }
-.sv-busca:hover { box-shadow: 0 2px 10px rgba(32, 33, 36, 0.18); }
+.sv-busca:hover { border-color: var(--lab-line-2); }
 /* celular estreito: o endereço inteiro numa linha, "aposta" desce sozinho */
 @media (max-width: 420px) {
   .sv-busca { gap: 0.5rem; padding: 0.65rem 0.75rem; }
@@ -400,18 +343,18 @@ function mover(e: PointerEvent) {
 .sv-copiar {
   flex: none;
   padding: 0.3rem 0.7rem;
-  border-radius: 999px;
-  background: rgba(194, 80, 27, 0.1);
-  color: #A9441A;
+  border-radius: 4px;
+  background: #E8F2F7;
+  color: #234D63;
   font-size: 0.8rem;
   font-weight: 600;
 }
 .sv-busca code {
   flex: 1;
   min-width: 0;
-  font-family: var(--font-body);
-  font-size: 0.92rem;
-  color: #121212;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: var(--lab-fg);
   overflow-wrap: break-word; /* quebra no espaço antes de partir o endereço */
 }
 .sv-preco-inv { margin-top: var(--sp-3); grid-auto-flow: column; justify-content: start; align-items: baseline; column-gap: 0.75rem; }
@@ -423,15 +366,15 @@ function mover(e: PointerEvent) {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  min-height: 3.25rem;
-  padding: 0 1.4rem;
-  border-radius: 6px;
+  min-height: 3rem;
+  padding: 0 1.5rem;
+  border-radius: 8px;
   font-weight: 500;
   font-size: 1rem;
   transition: background-color 0.2s ease-out, color 0.2s ease-out, transform 0.15s ease-out;
 }
-.sv-cta { background: #C2501B; color: #FFFFFF; }
-.sv-cta:hover { background: #A9441A; }
+.sv-cta { background: var(--lab-act); color: var(--lab-act-ink); }
+.sv-cta:hover { background: var(--lab-act-hover); }
 .sv-cta-inv { border: 1px solid var(--lab-line-2); }
 .sv-cta-inv:hover { background: var(--lab-fg); color: var(--lab-bg); }
 .sv-cta:active, .sv-cta-inv:active { transform: translateY(1px); }
@@ -449,16 +392,14 @@ function mover(e: PointerEvent) {
 /* ---------- movimento ----------
    Tudo preso à rolagem pelo próprio navegador (scroll-driven animations):
    roda fora da thread principal, sem JS. Os cartões sobem e endireitam ao
-   entrar, o selo gira enquanto a seção passa, a mikan flutua. Navegador sem
+   entrar. Navegador sem
    suporte ou quem pediu menos movimento vê tudo parado no lugar. */
 @media (prefers-reduced-motion: no-preference) {
-  .sv-of-mikan :deep(.mk) { animation: svFlutua 4.5s ease-in-out infinite; }
   @supports (animation-timeline: view()) {
     .sv-card { transform-origin: 50% 100%; animation: svEntra linear both; animation-timeline: view(); }
     .sv-oferta { animation-range: entry 0% entry 75%; }
     .sv-inv { animation-range: entry 12% entry 90%; }
   }
 }
-@keyframes svFlutua { 50% { translate: 0 -8px; } }
 @keyframes svEntra { from { opacity: 0; transform: translateY(70px) rotateX(9deg); } }
 </style>

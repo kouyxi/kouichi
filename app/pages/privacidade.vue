@@ -54,14 +54,14 @@ useHead({
   max-width: 40rem;
   margin: 0 auto;
   padding: clamp(2.5rem, 8vw, 5rem) 1.25rem 5rem;
-  font-family: 'Geist', system-ui, sans-serif;
-  color: #121212;
+  font-family: 'Mona Sans Variable', system-ui, sans-serif;
+  color: #07080F;
   line-height: 1.65;
 }
-.pv-volta { font-size: 0.9rem; color: #C2501B; }
+.pv-volta { font-size: 0.9rem; color: #234D63; }
 h1 {
   margin-top: 1.5rem;
-  font-family: 'Young Serif', Georgia, serif;
+  font-family: 'Mona Sans Variable', system-ui, sans-serif;
   font-weight: 400;
   font-size: clamp(2.4rem, 7vw, 3.5rem);
   line-height: 1.05;
@@ -70,7 +70,7 @@ h1 {
 .pv-data { margin-top: 0.4rem; font-size: 0.9rem; color: rgba(18, 18, 18, 0.65); }
 h2 {
   margin-top: 2.25rem;
-  font-family: 'Young Serif', Georgia, serif;
+  font-family: 'Mona Sans Variable', system-ui, sans-serif;
   font-weight: 400;
   font-size: 1.4rem;
   letter-spacing: -0.01em;
@@ -82,5 +82,5 @@ a { text-decoration: underline; text-underline-offset: 0.2em; }
 
 <style>
 /* o fundo do body vinha do main.css (creme do /lab); aqui é o papel da home */
-body:has(.pv) { background: #F3F3F1; font-family: 'Geist', system-ui, sans-serif; }
+body:has(.pv) { background: #F3F0EE; font-family: 'Mona Sans Variable', system-ui, sans-serif; }
 </style>

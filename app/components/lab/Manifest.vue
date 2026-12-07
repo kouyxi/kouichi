@@ -44,12 +44,10 @@ const waSobre = waLink('Oi, Kouichi! Vi o seu site e queria conversar sobre o me
           </p>
         </div>
 
-        <p class="mf-assina" aria-hidden="true">Victor Kouichi</p>
-
         <div class="mf-pe">
           <p class="mf-eu">Respondo eu mesmo, no WhatsApp.</p>
           <a :href="waSobre" target="_blank" rel="noopener" data-track="wa_sobre" class="mf-cta">
-            <WaIcon :size="18" />
+            <i class="mf-sinal" aria-hidden="true" />
             Falar comigo
           </a>
         </div>
@@ -76,11 +74,10 @@ const waSobre = waLink('Oi, Kouichi! Vi o seu site e queria conversar sobre o me
 .mf-foto {
   margin: 0;
   position: relative;
-  border-radius: 14px;
+  border-radius: 12px;
   overflow: hidden;
   aspect-ratio: 4 / 5;
-  background: #EF7A3C;
-  box-shadow: 0 1px 2px rgba(18, 18, 18, 0.12), 0 18px 40px -18px rgba(18, 18, 18, 0.45);
+  background: #DDD3EC;
 }
 .mf-foto img {
   display: block;
@@ -116,17 +113,6 @@ const waSobre = waLink('Oi, Kouichi! Vi o seu site e queria conversar sobre o me
 /* a abertura de cada parágrafo em negrito: dá para ler a carta só por elas */
 .mf-texto strong { font-weight: 600; }
 
-/* assinatura: fonte de mão só aqui; o nome já está escrito no título */
-.mf-assina {
-  margin-top: var(--sp-4);
-  font-family: 'Mrs Saint Delafield', cursive;
-  font-size: clamp(2.8rem, 4.4vw, 3.6rem);
-  line-height: 1;
-  color: #121212;
-  transform: rotate(-4deg);
-  transform-origin: 0 50%;
-}
-
 .mf-pe {
   display: flex;
   flex-wrap: wrap;
@@ -143,13 +129,15 @@ const waSobre = waLink('Oi, Kouichi! Vi o seu site e queria conversar sobre o me
   align-items: center;
   gap: 0.6rem;
   min-height: 3rem;
-  padding: 0 1.3rem;
-  border-radius: 6px;
-  background: #121212;
-  color: #F3F3F1;
+  padding: 0 1.5rem;
+  border-radius: 8px;
+  background: var(--lab-act);
+  color: var(--lab-act-ink);
   font-weight: 500;
   transition: background-color 0.2s ease-out, transform 0.15s ease-out;
 }
-.mf-cta:hover { background: #14291E; }
+.mf-cta:hover { background: var(--lab-act-hover); }
+/* secundário do manual: o quadrado menta diz que a conversa está aberta */
+.mf-sinal { width: 8px; height: 8px; border-radius: 1px; background: #8EE3C0; }
 .mf-cta:active { transform: translateY(1px); }
 </style>

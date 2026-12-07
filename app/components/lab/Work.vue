@@ -5,7 +5,7 @@ import { waLink } from '~/data/contato'
 //
 // A seção fica presa na tela enquanto a pessoa rola. Um notebook 3D feito
 // em CSS (no celular, um celular 3D) abre a tampa e o site da toalha rola
-// dentro da tela; o aparelho gira, mostra as costas com a mikan, e volta
+// dentro da tela; o aparelho gira, mostra as costas com o símbolo, e volta
 // com a Matiz. O nome da demo aparece em letra gigante atrás.
 //
 // A Matiz (29/11/2026) anda de lado no computador, então no notebook o print
@@ -121,7 +121,7 @@ const tenda = {
                             </span>
                             <span class="lp-queixo">Kouichi</span>
                           </span>
-                          <span class="lp-costas"><MikanMark class="lp-logo" /></span>
+                          <span class="lp-costas"><KSimbolo class="lp-logo" aria-hidden="true" /></span>
                         </span>
                       </span>
                     </span>
@@ -135,7 +135,7 @@ const tenda = {
                       <span v-for="k in 9" :key="k" class="cl-camada" :style="{ '--k': k }" />
                       <span class="cl-costas">
                         <span class="cl-camera" />
-                        <MikanMark class="cl-logo" />
+                        <KSimbolo class="cl-logo" aria-hidden="true" />
                       </span>
                       <span class="cl-face">
                         <span class="cl-ilha" />
@@ -154,7 +154,6 @@ const tenda = {
                 <p class="wk-ganho">{{ t.ganho }}</p>
                 <div class="wk-acoes">
                   <a :href="t.wa" target="_blank" rel="noopener" :data-track="`wa_${t.track}`" class="wk-cta">
-                    <WaIcon :size="18" />
                     Quero um site assim
                   </a>
                   <a :href="t.url" target="_blank" rel="noopener" :data-track="t.track" class="wk-abrir">
@@ -169,7 +168,6 @@ const tenda = {
         <div class="wk-barra" aria-hidden="true">
           <span>01</span><i><b /></i><span>02</span>
         </div>
-        <div class="wk-mikan"><LabMikan pose="digitando" preguicoso /></div>
       </div>
     </div>
 
@@ -186,7 +184,6 @@ const tenda = {
         <p class="wk-real-ganho">O catálogo inteiro da loja, com busca e filtro por categoria. O cliente monta o pedido, manda pelo WhatsApp e retira pronto no Setor Oeste.</p>
         <div class="wk-real-acoes">
           <a :href="tenda.wa" target="_blank" rel="noopener" data-track="wa_proj_tenda" class="wk-cta">
-            <WaIcon :size="18" />
             Quero um site assim
           </a>
           <a :href="tenda.url" target="_blank" rel="noopener" data-track="proj_tenda" class="wk-abrir">
@@ -208,7 +205,7 @@ const tenda = {
   .wk-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--sp-5); }
 }
 .wk-item { position: relative; display: grid; gap: var(--sp-4); }
-.wk-gigante, .wk-barra, .wk-mikan { display: none; }
+.wk-gigante, .wk-barra { display: none; }
 
 .wk-aparelho { position: relative; display: block; }
 .wk-note { display: none; container-type: inline-size; }
@@ -323,7 +320,7 @@ const tenda = {
   box-shadow: inset 0 0 0 0.3em rgba(255, 255, 255, 0.4);
   transform: translateZ(-0.8em) rotateY(180deg);
 }
-.lp-logo { width: 13em; height: 13em; }
+.lp-logo { width: 9em; height: 13.4em; color: #07080F; }
 
 /* base */
 .lp-topo, .lp-camada {
@@ -409,7 +406,7 @@ const tenda = {
 
 /* ---------- celular 3D ----------
    1em = 1/100 da largura do celular. 100 × 216 × 5,2 de espessura; as
-   costas são tangerina, com a mikan. */
+   costas são noite, com o símbolo em pérola. */
 .cl-cam {
   display: block;
   width: 100em;
@@ -431,11 +428,11 @@ const tenda = {
 .cl-costas {
   display: grid;
   place-items: center;
-  background: linear-gradient(150deg, #F07A3A, #E8631F 45%, #C2501B);
-  box-shadow: inset 0 0 0 0.9em rgba(255, 255, 255, 0.18);
+  background: linear-gradient(150deg, #1C2546, #07080F 60%);
+  box-shadow: inset 0 0 0 0.9em rgba(255, 255, 255, 0.08);
   transform: rotateY(180deg) translateZ(2.6em);
 }
-.cl-logo { width: 30em; height: 30em; --clay: #FFF4EC; color: #14291E; }
+.cl-logo { width: 22em; height: 33em; color: #F3F0EE; }
 .cl-camera {
   position: absolute;
   top: 7em;
@@ -451,7 +448,7 @@ const tenda = {
 .cl-camada {
   inset: 0;
   border-radius: 15em;
-  background: hsl(21 calc(62% + var(--k) * 1%) calc(38% + (5 - (var(--k) - 5) * (var(--k) - 5)) * 1.2%));
+  background: hsl(228 calc(30% + var(--k) * 1%) calc(10% + (5 - (var(--k) - 5) * (var(--k) - 5)) * 0.8%));
   transform: translateZ(calc(2.6em - var(--k) * 0.52em));
 }
 .cl-e { transform: rotateY(-90deg) translateZ(50em); }
@@ -468,22 +465,13 @@ const tenda = {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  padding: 0.3rem 0.8rem 0.3rem 0.35rem;
-  border: 1px solid var(--lab-line-2);
-  border-radius: 999px;
-  font-size: var(--t-xs);
-  font-weight: 600;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  text-transform: lowercase;
   color: var(--lab-dim);
 }
 .wk-num {
-  display: inline-grid;
-  place-items: center;
-  min-width: 1.7rem;
-  height: 1.7rem;
-  border-radius: 999px;
-  background: var(--lab-accent);
-  color: #121212; /* tinta no laranja: branco dava 3,4:1 (27/11/2026) */
-  font-variant-numeric: tabular-nums;
+  color: var(--lab-fg);
 }
 .wk-nome {
   margin-top: var(--sp-2);
@@ -500,14 +488,14 @@ const tenda = {
   align-items: center;
   gap: 0.6rem;
   min-height: 3rem;
-  padding: 0 1.3rem;
-  border-radius: 6px;
-  background: #C2501B;
-  color: #FFFFFF;
+  padding: 0 1.5rem;
+  border-radius: 8px;
+  background: var(--lab-act);
+  color: var(--lab-act-ink);
   font-weight: 500;
   transition: background-color 0.2s ease-out, transform 0.15s ease-out;
 }
-.wk-cta:hover { background: #A9441A; }
+.wk-cta:hover { background: var(--lab-act-hover); }
 .wk-cta:active { transform: translateY(1px); }
 .wk-abrir {
   display: inline-flex;
@@ -589,7 +577,7 @@ const tenda = {
       font-size: clamp(6rem, 30vw, 22rem);
       line-height: 0.8;
       letter-spacing: -0.04em;
-      color: rgba(243, 243, 241, 0.07);
+      color: rgba(243, 240, 238, 0.06);
       white-space: nowrap;
       pointer-events: none;
     }
@@ -606,7 +594,6 @@ const tenda = {
     .wk-barra i { position: relative; flex: 1; max-width: 12rem; height: 2px; background: var(--lab-line); overflow: hidden; }
     .wk-barra b { position: absolute; inset: 0; background: var(--lab-accent); transform-origin: 0 50%; }
 
-    .wk-mikan { display: block; position: absolute; z-index: 3; width: clamp(4.5rem, 9vw, 8rem); }
 
     /* celular: texto menor e sem a frase do ganho em tela baixa */
     @media (max-width: 899px) {
@@ -616,7 +603,6 @@ const tenda = {
       .wk-acoes { margin-top: var(--sp-2); column-gap: var(--sp-2); flex-wrap: nowrap; }
       .wk-larga { display: none; }
       .wk-curta { display: inline; }
-      .wk-mikan { grid-area: 2 / 1 / 3 / 2; right: 0; bottom: 0; width: 4.5rem; }
       @media (max-height: 779px) { .wk-ganho { display: none; } }
     }
 
@@ -631,7 +617,6 @@ const tenda = {
       .wk-texto { grid-area: 2 / 1; align-self: end; }
       .wk-barra { grid-area: 3 / 1; }
       .wk-gigante { grid-area: 1 / 1 / -1 / -1; align-self: end; justify-self: end; font-size: clamp(8rem, 19vw, 24rem); }
-      .wk-mikan { grid-area: 1 / 2 / -1 / 3; left: 0; bottom: 0; }
     }
 
     /* ---------- a linha do tempo (0 a 100% da seção presa) ----------

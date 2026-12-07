@@ -15,16 +15,16 @@ const title = 'Kouichi | Criação de sites em Goiânia, com prévia grátis'
 const description =
   'Site novo e limpeza de site invadido por páginas de aposta, pra clínica, escritório e prestador de serviço em Goiânia. Preço no site, conversa no WhatsApp.'
 // JPEG: é foto, e o WhatsApp costuma descartar imagem acima de ~300 KB.
-// O nome muda a cada imagem nova (og.png → og.jpg → og-v2.jpg, 27/11/2026):
+// O nome muda a cada imagem nova (og.png → og.jpg → og-v2.jpg → og-v3.jpg, 07/12/2026):
 // força WhatsApp e Facebook a buscarem a nova em vez do cache.
-const ogImage = `${siteUrl}/og-v2.jpg`
+const ogImage = `${siteUrl}/og-v3.jpg`
 
 useHead({
   title,
   meta: [
     { name: 'description', content: description },
-    // papel: é a cor do topo e da barra fixa desde o topo v1 (27/11/2026)
-    { name: 'theme-color', content: '#F3F3F1' },
+    // noite: a cor do topo desde o manual v2 (07/12/2026)
+    { name: 'theme-color', content: '#07080F' },
     { property: 'og:type', content: 'website' },
     { property: 'og:site_name', content: 'Kouichi' },
     { property: 'og:title', content: title },
@@ -35,7 +35,7 @@ useHead({
     // card, e o WhatsApp é justamente por onde o link vai circular.
     { property: 'og:image:width', content: '1200' },
     { property: 'og:image:height', content: '630' },
-    { property: 'og:image:alt', content: 'Victor Kouichi e a mikan ao lado do título: Veja o seu site pronto antes de pagar.' },
+    { property: 'og:image:alt', content: 'Fundo escuro com o símbolo da Kouichi em 3D e o título: Você vê o site pronto antes de pagar.' },
     { property: 'og:locale', content: 'pt_BR' },
     { name: 'twitter:card', content: 'summary_large_image' },
     { name: 'twitter:title', content: title },
@@ -155,7 +155,6 @@ onMounted(() => {
     <!-- só aparece no foco do teclado: pula os 7 itens do cabeçalho -->
     <a href="#conteudo" class="lab-pular">Pular para o conteúdo</a>
     <LabHeader />
-    <LabChapters />
 
     <a
       :href="whatsapp"
@@ -187,120 +186,102 @@ onMounted(() => {
    leem daqui. Ficam presos a .lab, então nada vaza pra outra rota.
    O nome "lab" vem de quando esta era a versão experimental. */
 .lab {
-  /* 27/11/2026: a página inteira no papel do topo v1. Os tokens escuros
-     antigos (#0E0B04, creme #F3EAD8) ficaram no histórico do git. */
-  --lab-bg: #F3F3F1;
-  /* grão de papel (27/11): dois SVG de ruído, ~1 KB cada. Só o topo usa:
-     ele pediu a troca de fundo como marca de seção nova (a versão com o
-     grão na página inteira foi reprovada). */
-  --lab-grao: url('/img/textura/papel.svg') 0 0 / 360px 360px, url('/img/textura/fibras.svg') 0 0 / 720px 720px;
-  --lab-surface: #FFFFFF;
-  --lab-fg: #121212;
-  --lab-dim: #55554F;
-  /* laranja da marca para fundo, borda e ícone; como texto pequeno no papel
-     ele não passa contraste (3:1), então texto usa o --lab-accent-txt */
-  --lab-accent: #E8631F;
-  --lab-accent-txt: #B8461A;
-  --lab-line: rgba(18, 18, 18, 0.12);
-  --lab-line-2: rgba(18, 18, 18, 0.24);
-  --font-papel: 'Geist', system-ui, sans-serif;
-  --font-mono: 'Geist Mono', ui-monospace, monospace;
+  /* Manual v2 (07/12/2026): base neutra, cor como luz. Pérola segura a
+     leitura, noite fica para o topo, os trabalhos e o rodapé, papel lilás
+     para o Quem faz. Os tokens não são escopados: os filhos leem daqui. */
+  --lab-bg: #F3F0EE;
+  --lab-grao: none;
+  --lab-surface: #FBFAF8;
+  --lab-fg: #07080F;
+  --lab-dim: #5D606B;
+  /* tinta da peça: link e detalhe no claro (gelo-t, 8:1 na pérola) */
+  --lab-accent: #234D63;
+  --lab-accent-txt: #234D63;
+  --lab-line: #DAD6D2;
+  --lab-line-2: #C4BFBA;
+  /* ação: no claro o botão é noite (gelo no claro some, 1,6:1) */
+  --lab-act: #07080F;
+  --lab-act-ink: #F3F0EE;
+  --lab-act-hover: #2A2E40;
+  /* status: menta só em quadrado; no claro, a versão escura dela */
+  --lab-sinal: #176A4E;
+  /* citrino: só marca-texto no claro e número no escuro, um por tela */
+  --lab-marca: #F6ED99;
+  --font-papel: 'Mona Sans Variable', 'Mona Sans', system-ui, sans-serif;
+  --font-mono: 'Monaspace Neon', ui-monospace, monospace;
   --font-body: var(--font-papel);
   font-family: var(--font-papel);
-  --lab-edge: clamp(1.15rem, 4vw, 3.5rem);
+  --lab-edge: clamp(1.25rem, 4.4vw, 4rem);
 
-  /* Young Serif: um peso só, gorda e arredondada como a mikan. Um degrau
-     abaixo da escala da Fraunces, porque ela ocupa mais caixa no mesmo corpo. */
-  --font-display: 'Young Serif', Georgia, serif;
+  /* Título: a mesma Mona, largura 100, peso 400. A larga (118, 520) fica
+     só no nome e nos números que vendem. */
+  --font-display: var(--font-papel);
   --w-display: 400;
 
   /* Sistema: uma largura, um ritmo de respiro e uma escala de tipo (1.25).
      Cada seção lê daqui, então nada é medido no olho. */
-  --lab-wrap: 76rem;
+  --lab-wrap: 75rem;
   --sec: clamp(4rem, 10vh, 7rem);
   --sp-1: 0.5rem;
   --sp-2: 1rem;
   --sp-3: 1.5rem;
   --sp-4: 2.5rem;
   --sp-5: 4rem;
-  --t-xs: 0.875rem; /* 14 px (era 12,8): condições de preço e garantia moram nele */
+  --t-xs: 0.875rem; /* 14 px: condições de preço e garantia moram nele */
   --t-s: 0.9rem;
   --t-1: 1.25rem;
   --t-h3: clamp(1.4rem, 2.2vw, 1.75rem);
-  --t-h2: clamp(1.75rem, 3vw, 2.6rem);
+  --t-h2: clamp(1.9rem, 3.4vw, 2.9rem);
 
   background: var(--lab-bg);
   color: var(--lab-fg);
   overflow-x: clip;
 }
 
-/* Cartão: topo e fecho em creme, miolo escuro. Um bloco com .claro inverte
-   os tokens e todo componente dentro dele continua lendo as mesmas
-   variáveis, então nenhum filho precisa saber em que lado está. */
-.lab .claro {
-  --lab-bg: #F3EAD8;
-  --lab-surface: #FBF6EC;
-  --lab-fg: #0E0B04;
-  --lab-dim: rgba(14, 11, 4, 0.68);
-  --lab-line: rgba(14, 11, 4, 0.16);
-  --lab-line-2: rgba(14, 11, 4, 0.32);
+/* Pérola: os blocos que eram .claro/.papel continuam funcionando, agora
+   com o mesmo jogo de tokens da página. */
+.lab :is(.claro, .papel) {
+  --lab-bg: #F3F0EE;
+  --lab-surface: #FBFAF8;
+  --lab-fg: #07080F;
+  --lab-dim: #5D606B;
+  --lab-line: #DAD6D2;
+  --lab-line-2: #C4BFBA;
 }
 
-/* Papel: o topo e a barra fixa do v1 (27/11/2026). Mesmo truque do .claro,
-   outro jogo de tokens: fundo cinza-papel, tinta quase preta, Geist. */
-.lab .papel {
-  --lab-bg: #F3F3F1;
-  --lab-surface: #FFFFFF;
-  --lab-fg: #121212;
-  --lab-dim: #55554F;
-  --lab-line: rgba(18, 18, 18, 0.12);
-  --lab-line-2: rgba(18, 18, 18, 0.24);
-  --font-papel: 'Geist', system-ui, sans-serif;
-  --font-mono: 'Geist Mono', ui-monospace, monospace;
-}
-
-/* Capítulos em cor (27/11/2026): as cores da própria mikan. Mesmo truque do
-   .papel: o bloco troca os tokens e tudo dentro continua lendo as mesmas
-   variáveis. No laranja o texto é tinta (6:1); branco no laranja dá 3:1. */
+/* Papel lilás (era o capítulo laranja): leitura, com a tinta lilás. */
 .lab .cap-laranja {
-  --lab-bg: #E8631F;
+  --lab-bg: #EBE2F7;
   --lab-grao: none;
-  --lab-surface: #EF7A3C;
-  --lab-fg: #121212;
-  --lab-dim: rgba(18, 18, 18, 0.88); /* 0.8 dava 4,3:1 no rótulo; 0.88 passa de 4,5 */
-  --lab-accent: #121212;
-  --lab-accent-txt: #121212;
-  --lab-line: rgba(18, 18, 18, 0.2);
-  --lab-line-2: rgba(18, 18, 18, 0.38);
+  --lab-surface: #F5F0FB;
+  --lab-fg: #07080F;
+  --lab-dim: #4F5260;
+  --lab-accent: #685282;
+  --lab-accent-txt: #685282;
+  --lab-line: rgba(7, 8, 15, 0.12);
+  --lab-line-2: rgba(7, 8, 15, 0.26);
 }
-.lab .cap-folha {
-  --lab-bg: #14291E;
+/* Noite (eram o verde-folha e a tinta): vitrine. Botão gelo, texto pérola. */
+.lab :is(.cap-folha, .cap-tinta, .noite) {
+  --lab-bg: #07080F;
   --lab-grao: none;
-  --lab-surface: #1C3A2A;
-  --lab-fg: #F3F3F1;
-  --lab-dim: rgba(243, 243, 241, 0.72);
-  --lab-accent: #E8631F;
-  --lab-accent-txt: #F28C50;
-  --lab-line: rgba(243, 243, 241, 0.14);
-  --lab-line-2: rgba(243, 243, 241, 0.3);
+  --lab-surface: #151826;
+  --lab-fg: #F3F0EE;
+  --lab-dim: #9DA1AE;
+  --lab-accent: #A9C8D8;
+  --lab-accent-txt: #A9C8D8;
+  --lab-line: #1E2130;
+  --lab-line-2: #2E3346;
+  --lab-act: #A9C8D8;
+  --lab-act-ink: #07080F;
+  --lab-act-hover: #BBD5E2;
+  --lab-sinal: #8EE3C0;
 }
-.lab .cap-tinta {
-  --lab-bg: #121212;
-  --lab-grao: none;
-  --lab-surface: #1E1E1C;
-  --lab-fg: #F3F3F1;
-  --lab-dim: rgba(243, 243, 241, 0.7);
-  --lab-accent: #E8631F;
-  --lab-accent-txt: #F28C50;
-  --lab-line: rgba(243, 243, 241, 0.14);
-  --lab-line-2: rgba(243, 243, 241, 0.3);
-}
-.lab .cap-laranja ::selection { background: #121212; color: #E8631F; }
 
 /* overscroll na cor do papel do topo (o creme #F3EAD8 aparecia ao puxar) */
 /* a fonte do body também: o anúncio de rota do Nuxt (invisível) puxava o
    Space Grotesk do main.css só para ele */
-body:has(.lab) { background: #F3F3F1; font-family: 'Geist', system-ui, sans-serif; }
+body:has(.lab) { background: #F3F0EE; font-family: 'Mona Sans Variable', system-ui, sans-serif; }
 
 /* Seção padrão: rótulo numa coluna estreita à esquerda, conteúdo à direita.
    É a mesma proporção do topo (foto 5, texto 7), então a margem esquerda
@@ -320,13 +301,15 @@ body:has(.lab) { background: #F3F3F1; font-family: 'Geist', system-ui, sans-seri
 /* 27/11/2026: o rótulo da seção é uma linha pequena em cima do título, em
    todas as seções. A coluna lateral (3/12 da largura só para ele) deixava a
    lateral vazia; decisão dele depois do Serviços v3. */
-.lab .sec-rotulo { font-size: var(--t-s); font-weight: 500; color: var(--lab-dim); }
+/* rótulo mono em caixa baixa, sem espaçamento extra (manual v2) */
+.lab .sec-rotulo { font-family: var(--font-mono); font-size: 0.8125rem; font-weight: 400; text-transform: lowercase; letter-spacing: 0; color: var(--lab-dim); }
 .lab .sec-in { gap: var(--sp-2); }
 .lab .sec-h2 {
   font-family: var(--font-display);
   font-weight: var(--w-display, 500);
   font-size: var(--t-h2);
   line-height: 1.05;
+  line-height: 1.04;
   letter-spacing: -0.03em;
   text-wrap: balance;
   max-width: 22ch;
@@ -351,33 +334,19 @@ body:has(.lab) { background: #F3F3F1; font-family: 'Geist', system-ui, sans-seri
 }
 .lab :is(.intro-cta, .hd-cta, .lab-float):hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 24px -10px rgba(232, 99, 31, 0.6);
+  box-shadow: 0 10px 24px -12px rgba(7, 8, 15, 0.45);
 }
 .lab :is(.intro-cta, .hd-cta, .lab-float):active { transform: translateY(0); box-shadow: none; }
 
-/* ponto pulsando: a vaga está aberta agora, não num texto antigo */
+/* status (manual v2): quadrado menta cheio, nunca bolinha */
 .lab .pulso {
-  position: relative;
   flex: none;
   width: 8px;
   height: 8px;
-  border-radius: 999px;
-  background: var(--lab-accent);
-}
-.lab .pulso::after {
-  content: '';
-  position: absolute;
-  inset: -4px;
-  border-radius: 999px;
-  border: 1.5px solid var(--lab-accent);
-  animation: labPulso 2.4s var(--ease) infinite;
-}
-@keyframes labPulso {
-  0% { transform: scale(0.6); opacity: 0.9; }
-  100% { transform: scale(1.6); opacity: 0; }
+  border-radius: 1px;
+  background: var(--lab-sinal);
 }
 @media (prefers-reduced-motion: reduce) {
-  .lab .pulso::after { animation: none; opacity: 0.5; }
   .lab :is(.intro-cta, .hd-cta, .lab-float):hover { transform: none; }
 }
 
@@ -408,29 +377,24 @@ body:has(.lab) { background: #F3F3F1; font-family: 'Geist', system-ui, sans-seri
   align-items: center;
   gap: 0.55rem;
   padding: 0.75rem 1.15rem;
-  border-radius: 999px;
+  border-radius: 8px;
   /* a cor do botão principal (27/11/2026): tangerina com papel dava 3,1:1
      e era um segundo laranja para a mesma ação */
-  background: #C2501B;
-  color: #FFFFFF;
-  font-weight: 600;
-  font-size: 0.88rem;
+  background: var(--lab-act);
+  color: var(--lab-act-ink);
+  font-weight: 500;
+  font-size: 0.9375rem;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
   transition: transform 0.35s var(--ease), opacity 0.35s var(--ease);
 }
 .lab-float:hover { transform: translateY(-3px); }
-.lab-float.is-tinta { background: #121212; color: #F3F3F1; }
+.lab-float.is-tinta { background: #07080F; color: #F3F0EE; }
 .lab-float.is-oculto {
   opacity: 0;
   transform: translateY(1rem) scale(0.9);
   pointer-events: none;
 }
 
-/* O índice de capítulos é fixo à direita e o selo do fecho fica embaixo
-   dele. Some no fecho. Regra sem escopo de propósito: precisa alcançar o
-   .ch, que mora no componente Chapters. */
-.lab .ch { transition: opacity 0.4s var(--ease); }
-.lab.no-fecho .ch { opacity: 0; pointer-events: none; }
 .lab-pular {
   position: fixed;
   z-index: 100;
@@ -438,8 +402,8 @@ body:has(.lab) { background: #F3F3F1; font-family: 'Geist', system-ui, sans-seri
   left: 0.6rem;
   padding: 0.7rem 1rem;
   border-radius: 6px;
-  background: #121212;
-  color: #F3F3F1;
+  background: #07080F;
+  color: #F3F0EE;
   font-weight: 500;
   transform: translateY(-200%);
 }

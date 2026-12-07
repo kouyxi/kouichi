@@ -66,8 +66,8 @@ onBeforeUnmount(() => {
   <section id="contato" class="ct">
     <div id="faq" class="ct-faq sec">
      <div class="sec-in ct-grade">
-      <!-- coluna da esquerda presa na tela: título, a saída para o WhatsApp e
-           a mikan pensando; a lista rola ao lado -->
+      <!-- coluna da esquerda presa na tela: título e a saída para o
+           WhatsApp; a lista rola ao lado -->
       <div class="ct-lado">
         <p class="sec-rotulo">Dúvidas</p>
         <h2 class="sec-h2">O que todo mundo pergunta.</h2>
@@ -75,7 +75,6 @@ onBeforeUnmount(() => {
           Não achou a sua?
           <a :href="waPergunta" target="_blank" rel="noopener" data-track="wa_faq">Me pergunta no WhatsApp <span aria-hidden="true">→</span></a>
         </p>
-        <div class="ct-mikan"><LabMikan pose="pensando" preguicoso /></div>
       </div>
 
       <div class="ct-grupos">
@@ -139,7 +138,6 @@ onBeforeUnmount(() => {
           <div class="ct-zap-topo">
             <img src="/img/kouichi-rosto.webp" alt="" width="40" height="40" loading="lazy" />
             <span><strong>Victor Kouichi</strong><small>responde no mesmo dia</small></span>
-            <div class="ct-mikan-fim" aria-hidden="true"><LabMikan pose="comemorando" preguicoso /></div>
           </div>
           <label class="ct-zap-rot" for="ct-msg">Sua mensagem</label>
           <textarea
@@ -152,8 +150,7 @@ onBeforeUnmount(() => {
             @input="editou = true"
           />
           <a :href="waFinal" target="_blank" rel="noopener" data-track="wa_final" class="ct-zap-enviar">
-            <WaIcon :size="18" />
-            Pedir minha prévia
+            Ver minha prévia
           </a>
           <ul class="ct-zap-risco">
             <li>Prévia grátis</li>
@@ -271,15 +268,14 @@ onBeforeUnmount(() => {
   display: grid;
   gap: 0.75rem;
   padding: 1.1rem;
-  border-radius: 18px;
+  border-radius: 12px;
   background: #FFFFFF;
-  box-shadow: 0 1px 2px rgba(18, 18, 18, 0.06), 0 24px 48px -24px rgba(18, 18, 18, 0.3);
+  box-shadow: 0 1px 2px rgba(7, 8, 15, 0.04), 0 24px 48px -28px rgba(7, 8, 15, 0.22);
 }
 .ct-zap-topo { display: flex; align-items: center; gap: 0.7rem; }
 .ct-zap-topo img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
 .ct-zap-topo span { display: grid; line-height: 1.25; font-size: var(--t-s); }
-.ct-zap-topo small { color: #2E7D4F; font-size: var(--t-xs); }
-.ct-mikan-fim { position: absolute; right: 0.4rem; top: -4.6rem; width: 6.5rem; aspect-ratio: 1; pointer-events: none; }
+.ct-zap-topo small { color: #176A4E; font-size: var(--t-xs); }
 .ct-zap-rot { font-size: var(--t-xs); font-weight: 500; color: var(--lab-dim); }
 .ct-zap-campo {
   width: 100%;
@@ -287,28 +283,28 @@ onBeforeUnmount(() => {
   resize: none; /* a alça de canto é ruído, e no celular nem funciona */
   padding: 0.8rem 0.95rem;
   border: 1px solid var(--lab-line-2);
-  border-radius: 12px 12px 12px 4px;
-  background: #F3F3F1;
+  border-radius: 8px;
+  background: #F3F0EE;
   color: var(--lab-fg);
   font: inherit;
   font-size: 1rem;
   line-height: 1.5;
 }
-.ct-zap-campo:focus-visible { outline: 2px solid #C2501B; outline-offset: 2px; }
+.ct-zap-campo:focus-visible { outline: 2px solid #234D63; outline-offset: 2px; }
 .ct-zap-enviar {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.6rem;
-  min-height: 3.25rem;
-  border-radius: 6px;
-  background: #C2501B;
-  color: #FFFFFF;
+  min-height: 3rem;
+  border-radius: 8px;
+  background: var(--lab-act);
+  color: var(--lab-act-ink);
   font-weight: 500;
   font-size: 1.0625rem;
   transition: background-color 0.2s ease-out, transform 0.15s ease-out;
 }
-.ct-zap-enviar:hover { background: #A9441A; }
+.ct-zap-enviar:hover { background: var(--lab-act-hover); }
 .ct-zap-enviar:active { transform: translateY(1px); }
 .ct-zap-risco {
   display: flex;
@@ -320,14 +316,12 @@ onBeforeUnmount(() => {
   font-size: var(--t-xs);
   color: var(--lab-dim);
 }
-.ct-zap-risco li::before { content: '✓'; margin-right: 0.3rem; color: #2E7D4F; font-weight: 700; }
+.ct-zap-risco li::before { content: '✓'; margin-right: 0.3rem; color: #176A4E; font-weight: 600; }
 
 .ct-fatos { display: grid; gap: 0.5rem; margin: var(--sp-3) 0 0; padding: 0; list-style: none; font-size: 1.0625rem; }
 .ct-fatos li { display: flex; align-items: center; gap: 0.6rem; }
-.ct-fatos li::before { content: ''; flex: none; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: #E8631F; }
+.ct-fatos li::before { content: ''; flex: none; width: 0.375rem; height: 0.375rem; border-radius: 1px; background: var(--lab-fg); }
 @media (max-width: 999px) { .ct-fatos { display: none; } }
-/* no celular a mikan, que fica em cima do cartão, encostava no fim do título */
-@media (max-width: 899px) { .ct .ct-zap { margin-top: 2.75rem; } }
 
 /* ---- Dúvidas v2 (27/11/2026): dois grupos, título preso à esquerda ---- */
 .ct .ct-grade { gap: var(--sp-4); }
@@ -349,13 +343,12 @@ onBeforeUnmount(() => {
   .ct-outra-lado { display: none; }
   .ct-outra-fim { display: block; margin: 0; }
 }
-/* no celular a mikan fica no canto, ao lado do rótulo */
-.ct-mikan { position: absolute; top: -1.2rem; right: 0; width: 5.5rem; aspect-ratio: 1; }
 .ct-grupos { display: grid; gap: var(--sp-4); }
 .ct-grupo-t {
-  font-size: var(--t-s);
-  font-weight: 600;
-  letter-spacing: 0.02em;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  text-transform: lowercase;
   color: var(--lab-dim);
 }
 .ct-grupo .ct-rows { margin-top: var(--sp-1); }
@@ -374,9 +367,9 @@ onBeforeUnmount(() => {
 .ct-a p.ct-nota {
   padding: 0.7rem 0.9rem;
   margin-bottom: var(--sp-3);
-  border-radius: 10px;
-  background: #E6EFE8;
-  color: #14291E;
+  border-radius: 8px;
+  background: #E8F2F7;
+  color: #07080F;
   font-size: var(--t-s);
 }
 @media (min-width: 900px) {
@@ -386,6 +379,5 @@ onBeforeUnmount(() => {
     align-items: start;
   }
   .ct-lado { position: sticky; top: 6rem; }
-  .ct-mikan { position: static; width: clamp(7rem, 11vw, 10rem); margin: var(--sp-2) 0 0 -0.75rem; }
 }
 </style>

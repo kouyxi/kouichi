@@ -1,12 +1,11 @@
 <script setup lang="ts">
 import { waLink } from '~/data/contato'
-import type { MikanPose } from '~/components/lab/Mikan.vue'
 
 // Topo v2 (27/11/2026, direção A): a prévia é o palco. Um navegador grande em
 // que as abas são os ramos e a pessoa digita o nome do negócio na própria
-// barra de endereço; a mikan senta na borda e aponta onde digitar.
-// v3 (27/11): o sol de mikan atrás do navegador dá a cor e a identidade, e a
-// escassez verdadeira (preço até o 5º cliente) foi para baixo do botão.
+// barra de endereço.
+// v5 (07/12, manual v2): topo noite com o 3D; a mikan e o sol saíram. O
+// preço de começo (R$ 600 até o 5º cliente) fica embaixo do botão.
 // v4 (27/11): cartões da história nas laterais (pede no WhatsApp, vê no
 // celular, entra no ar), todos com o nome que a pessoa digitar. Só a partir
 // de 1200 px; abaixo disso não há lateral para preencher.
@@ -59,7 +58,6 @@ const ramos: Ramo[] = [
 const nome = useState('lab-nome', () => '')
 const ramoId = useState('lab-ramo', () => 'pet')
 const escolheu = ref(false)
-const pose = ref<MikanPose>('oi')
 
 const ramo = computed(() => ramos.find((r) => r.id === ramoId.value) ?? ramos[0]!)
 const nomeMostrado = computed(() => nome.value.trim() || ramo.value.exemplo)
@@ -74,24 +72,10 @@ const waPrevia = computed(() =>
   waLink(`Oi, Kouichi! Quero ver a prévia do site de ${nomeMostrado.value} (${ramo.value.label.toLowerCase()}).`)
 )
 
-// A mikan: acena ao abrir, digita junto com a pessoa, comemora quando ela
-// escolhe o ramo e depois fica segurando o site pronto.
-let timer: ReturnType<typeof setTimeout> | undefined
-function depois(ms: number, p: MikanPose) {
-  clearTimeout(timer)
-  timer = setTimeout(() => { pose.value = p }, ms)
-}
-function aoDigitar() {
-  pose.value = 'digitando'
-  depois(1200, escolheu.value || nome.value.trim() ? 'pronto' : 'oi')
-}
 function escolher(id: string) {
   ramoId.value = id
   escolheu.value = true
-  pose.value = 'comemorando'
-  depois(1500, 'pronto')
 }
-onBeforeUnmount(() => clearTimeout(timer))
 
 // Um botão só no topo. Depois que a pessoa mexeu na prévia, ele leva a
 // mensagem com o nome e o ramo dela; antes disso, a mensagem genérica.
@@ -110,7 +94,7 @@ const ctaHref = computed(() => (mexeu.value ? waPrevia.value : whatsapp))
 const pixMetade = 'R$ 300,00'
 
 // v6: o palco reage à rolagem. --p vai de 0 (topo da página) a 1 (rolou
-// ~480 px): o navegador endireita, os cartões assentam e o sol gira um pouco.
+// ~480 px): o navegador endireita, os cartões assentam.
 // --p não pula para o valor da rolagem: persegue o alvo a cada quadro (14% da
 // distância), o que dá o amortecido sem biblioteca. Quem pediu menos
 // movimento recebe direto o estado final.
@@ -150,22 +134,21 @@ onMounted(() => {
 </script>
 
 <template>
-  <section id="topo" class="intro papel" aria-labelledby="intro-h1">
+  <section id="topo" class="intro noite" aria-labelledby="intro-h1">
+    <!-- Manual v2 (07/12/2026): o topo é noite com o 3D, que é a vitrine.
+         A cor vem da luz da cena; a página continua neutra. -->
+    <picture class="intro-3d" aria-hidden="true">
+      <source type="image/avif" srcset="/img/marca/topo-3d-900.avif 900w, /img/marca/topo-3d-1600.avif 1600w" sizes="(max-width: 700px) 100vw, 70vw" />
+      <img src="/img/marca/topo-3d-1600.webp" srcset="/img/marca/topo-3d-900.webp 900w, /img/marca/topo-3d-1600.webp 1600w" sizes="(max-width: 700px) 100vw, 70vw" alt="" width="1600" height="900" fetchpriority="high" />
+    </picture>
+
     <div class="intro-in">
       <div class="intro-txt">
-        <!-- Uma linha por bloco, cada uma sobe de trás de uma máscara, uma vez.
-             Duas linhas no computador, três no celular; o que não vale na
-             largura atual some com display:none, e o leitor de tela não ouve. -->
-        <p class="intro-nota intro-fade">
-          <img src="/img/kouichi-rosto.webp" alt="" width="24" height="24" />
-          <span>Feito por <strong>Victor Kouichi</strong>, em Goiânia</span>
-        </p>
+        <p class="intro-rot intro-fade"><span class="pulso" aria-hidden="true" />agenda aberta · goiânia</p>
         <h1 id="intro-h1" class="intro-title">
-          <!-- cada palavra aparece uma vez só (27/11/2026): antes as linhas do
-               celular repetiam "pronto" e "antes" escondidas, e o texto do
-               título lido pelo Google saía "prontopronto antesantes". As
-               quebras mudam com a largura; as palavras, não. -->
-          <span class="ln"><span style="--i: 0">Veja o seu site</span></span><br class="br-e" /> <span class="ln"><span style="--i: 1">pronto</span></span><br class="br-l" /> <span class="ln"><span style="--i: 2">antes</span></span><br class="br-e" /> <span class="ln"><span style="--i: 3">de pagar.</span></span>
+          <!-- cada palavra aparece uma vez só (27/11/2026): o Google lê o
+               título inteiro. As quebras mudam com a largura; as palavras, não. -->
+          <span class="ln"><span style="--i: 0">Você vê</span></span><br class="br-e" /> <span class="ln"><span style="--i: 1">o site pronto</span></span><br /> <span class="ln"><span style="--i: 2">antes de pagar.</span></span>
         </h1>
 
         <p class="intro-sub intro-fade">
@@ -174,28 +157,27 @@ onMounted(() => {
         </p>
 
         <div class="intro-acao intro-fade">
-          <a :href="ctaHref" target="_blank" rel="noopener" data-track="wa_hero" class="intro-cta">
-            <WaIcon :size="19" />
-            Pedir minha prévia
-          </a>
+          <a :href="ctaHref" target="_blank" rel="noopener" data-track="wa_hero" class="intro-cta">Ver minha prévia</a>
           <a href="#trabalhos" class="intro-link" data-track="hero_trabalhos">Ver os trabalhos</a>
         </div>
-        <!-- Escassez verdadeira, não a frase fixa de "projetos este mês". -->
+        <!-- Escassez verdadeira, não a frase fixa de "projetos este mês".
+             R$ 600 é o número que vende: citrino, Mona larga (manual v2). -->
         <p class="intro-selo intro-fade">
-          <span><strong>R$ 600</strong> até o 5º cliente</span>
-          <span><i aria-hidden="true">·</i> prévia sem custo</span>
+          <strong>R$&nbsp;600</strong>
+          <span>até o 5º cliente. A prévia não custa nada.</span>
         </p>
+        <!-- Quem faz, perto do botão: o rosto é a prova de que não é golpe -->
+        <div class="intro-quem intro-fade">
+          <img src="/img/kouichi-rosto.webp" alt="" width="48" height="48" />
+          <p>Quem faz: <strong>Victor Kouichi</strong></p>
+        </div>
         <!-- quem chega com o site invadido não se acha num título de site novo (27/11/2026) -->
-        <a href="#site-invadido" class="intro-inv intro-fade" data-track="hero_invadido">Site mostrando aposta no Google? Eu limpo →</a>
+        <a href="#site-invadido" class="intro-inv intro-fade" data-track="hero_invadido">Site mostrando aposta no Google? Eu limpo.</a>
       </div>
 
       <!-- O palco: um navegador de verdade, com o site da pessoa dentro. -->
       <div ref="palco" class="intro-palco" :class="{ 'tem-nome': !!nome.trim() }">
-        <!-- O sol de mikan: um disco tangerina atrás do navegador, cortado
-             pela base do topo. Fica longe da mikan, que só existe sobre papel. -->
-        <i class="intro-sol" aria-hidden="true" />
-        <div class="pv-mikan"><LabMikan :pose="pose" /></div>
-        <label for="pv-nome" class="pv-balao">Escreva o nome do seu negócio aqui</label>
+        <label for="pv-nome" class="pv-balao">escreva o nome do seu negócio na barra</label>
 
         <div class="pv-nav">
           <div class="pv-abas" role="group" aria-label="Tipo de negócio">
@@ -225,7 +207,6 @@ onMounted(() => {
                 autocomplete="organization"
                 maxlength="40"
                 :placeholder="`Ex.: ${ramo.exemplo}`"
-                @input="aoDigitar"
               />
               <span class="pv-dominio" aria-hidden="true">{{ slug }}.com.br</span>
             </div>
@@ -338,7 +319,7 @@ onMounted(() => {
             <div class="pv-cel-tela" :style="{ background: ramo.fundo, color: ramo.tinta }">
               <!-- a notificação cai quando a pessoa rola: o site entrou no ar -->
               <div class="pv-notif">
-                <MikanMark class="pv-notif-ic" />
+                <KSimboloPequeno class="pv-notif-ic" />
                 <span><strong>Seu site está no ar</strong><small>{{ slug }}.com.br</small></span>
                 <small class="pv-notif-hora">agora</small>
               </div>
@@ -375,12 +356,6 @@ onMounted(() => {
         </p>
       </div>
 
-      <div class="intro-base intro-fade">
-        <div class="intro-quem">
-          <img src="/img/kouichi-rosto.webp" alt="Victor Kouichi" width="56" height="56" loading="lazy" />
-          <p><strong>Victor Kouichi</strong><br />Quem desenha e programa o seu site.</p>
-        </div>
-      </div>
     </div>
   </section>
 </template>
@@ -388,38 +363,66 @@ onMounted(() => {
 <style scoped>
 .intro {
   position: relative;
-  overflow: clip; /* corta o sol na base */
-  /* papel: o grão da página inteira (--lab-grao, no index). A mikan é
-     recortada, então o papel passa por baixo dela sem deixar quadrado. */
-  background: var(--lab-grao), var(--lab-bg);
+  isolation: isolate;
+  overflow: clip;
+  background: var(--lab-bg);
   color: var(--lab-fg);
   font-family: var(--font-papel);
 }
 .intro-in {
+  position: relative;
   max-width: var(--lab-wrap);
   margin-inline: auto;
-  padding: clamp(2.5rem, 8vh, 5rem) var(--lab-edge) clamp(3rem, 7vh, 4.5rem);
+  padding: clamp(6rem, 18vh, 10rem) var(--lab-edge) clamp(3rem, 7vh, 4.5rem);
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: clamp(2.5rem, 6vh, 3.75rem);
+  align-items: stretch;
+  gap: clamp(3.5rem, 9vh, 6rem);
 }
+
+/* ---------- o 3D ---------- */
+/* A cena ocupa a direita da primeira tela e some no noite por baixo e pela
+   esquerda, sem borda: o texto fica sobre a parte escura dela. */
+.intro-3d {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  right: 0;
+  width: min(100%, 118rem);
+  height: min(100svh, 62rem);
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent), linear-gradient(to right, transparent, #000 34%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to bottom, #000 62%, transparent), linear-gradient(to right, transparent, #000 34%);
+  mask-composite: intersect;
+}
+.intro-3d img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 40%; }
 
 /* ---------- texto ---------- */
 .intro-txt {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+  max-width: 48rem;
+  min-height: min(calc(100svh - clamp(6rem, 18vh, 10rem) - 3rem), 44rem);
+  justify-content: center;
+}
+.intro-rot {
+  display: inline-flex;
   align-items: center;
-  gap: 1.4rem;
-  max-width: 56rem;
-  text-align: center;
+  gap: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  text-transform: lowercase;
+  color: var(--lab-dim);
 }
 .intro-title {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(2.35rem, 6vw, 5.4rem);
-  line-height: 1;
-  letter-spacing: -0.03em;
+  font-size: clamp(2.6rem, 4.9vw, 4.75rem);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
 }
 .ln { display: inline-block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; vertical-align: top; }
 .ln > span { display: inline-block; white-space: nowrap; }
@@ -428,148 +431,98 @@ onMounted(() => {
   .br-l { display: none; }
   .br-e { display: inline; }
 }
-.intro-sub { max-width: 46ch; font-size: 1.1rem; line-height: 1.55; color: var(--lab-dim); }
+.intro-sub { max-width: 44ch; font-size: 1.125rem; line-height: 1.55; color: var(--lab-dim); }
 
-.intro-acao { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.75rem 1.5rem; }
+.intro-acao { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.75rem; margin-top: 0.5rem; }
+/* botão do manual: retângulo de raio 8, gelo com texto noite, nunca pílula */
 .intro-cta {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
-  min-height: 3.25rem;
-  padding: 0 1.4rem;
-  border-radius: 6px;
-  background: #C2501B;
-  color: #FFFFFF;
+  min-height: 3rem;
+  padding: 0 1.5rem;
+  border-radius: 8px;
+  background: var(--lab-act);
+  color: var(--lab-act-ink);
   font-weight: 500;
   font-size: 1rem;
   transition: background-color 0.2s ease-out, transform 0.15s ease-out;
 }
-.intro-cta:hover { background: #A9441A; }
-.intro-cta:active { transform: translateY(1px); }
-.intro-cta svg { transition: transform 0.2s ease-out; }
-.intro-cta:hover svg { transform: translateX(3px); }
+.intro-cta:hover { background: var(--lab-act-hover); }
+.intro-cta:active { background: #94B6C8; transform: translateY(1px); }
 .intro-link {
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
   font-weight: 500;
   text-decoration: underline;
-  text-underline-offset: 5px;
+  text-decoration-color: var(--lab-line-2);
+  text-underline-offset: 6px;
   text-decoration-thickness: 1px;
+  transition: text-decoration-color 0.2s ease-out;
 }
+.intro-link:hover { text-decoration-color: var(--lab-fg); }
 .intro-selo {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   align-items: baseline;
-  gap: 0.2rem 0.45rem;
-  margin-top: -0.5rem;
-  font-size: 0.92rem;
+  gap: 0.25rem 0.75rem;
+  font-size: 0.95rem;
   color: var(--lab-dim);
 }
-.intro-selo span { white-space: nowrap; }
-.intro-selo strong { color: var(--lab-fg); font-weight: 600; }
-.intro-selo i { font-style: normal; color: #C2501B; font-weight: 700; }
+.intro-selo strong {
+  font-size: 1.6rem;
+  font-weight: 520;
+  font-stretch: 118%;
+  letter-spacing: -0.02em;
+  color: #F6ED99;
+}
+.intro-quem { display: flex; align-items: center; gap: 0.75rem; }
+.intro-quem img { width: 3rem; height: 3rem; border-radius: 50%; object-fit: cover; background: #151826; }
+.intro-quem p { font-size: 0.95rem; color: var(--lab-dim); }
+.intro-quem strong { color: var(--lab-fg); font-weight: 500; }
 .intro-inv {
-  align-self: center;
-  margin-top: -0.6rem;
   padding-block: 0.45rem;
   font-size: 0.92rem;
-  color: var(--lab-fg);
+  color: var(--lab-dim);
   text-decoration: underline;
-  text-decoration-color: rgba(18, 18, 18, 0.3);
+  text-decoration-color: var(--lab-line-2);
   text-underline-offset: 4px;
-  transition: text-decoration-color 0.2s ease-out;
+  transition: color 0.2s ease-out, text-decoration-color 0.2s ease-out;
 }
-.intro-inv:hover { text-decoration-color: #C2501B; }
+.intro-inv:hover { color: var(--lab-fg); text-decoration-color: var(--lab-fg); }
 
 /* ---------- palco ---------- */
 .intro-palco {
-  --mk-w: clamp(7.5rem, 14vw, 13rem);
-  --mk-dir: clamp(0.5rem, 5%, 3.5rem);
   position: relative;
+  align-self: center;
   width: 100%;
   --pw: min(100vw - 2 * var(--lab-edge), 68rem);
   max-width: var(--pw);
-  padding-top: calc(var(--mk-w) * 0.86);
-  /* o texto é estreito e centrado: a mikan sobe para o vazio à direita do
-     botão, e o navegador fica a um passo dele */
-  margin-top: calc(var(--mk-w) * -0.42);
-  /* o sol: 1,14x a largura do navegador; a coroa passa um pouco acima dele
-     no centro e desce atrás dele antes de chegar à mikan */
-  --sol: calc(var(--pw) * 1.14);
-  --sol-coroa: calc(var(--mk-w) * 0.32);
 }
-.intro-sol {
-  position: absolute;
-  z-index: 0;
-  left: 50%;
-  top: calc(var(--mk-w) * 0.86 - var(--sol-coroa));
-  width: var(--sol);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  /* amanhecer: uma luz que nasce atrás do navegador e some no papel, sem
-     borda dura (escolhido em 27/11 entre chapado, anéis, pálido com aro e
-     uma versão com núcleo e contorno). Parado: pinta uma vez. A versão com
-     gomos girando com a rolagem pesava e foi reprovada. */
-  background: radial-gradient(ellipse 64% 50% at 50% 22%, #E96A28 0%, rgba(236, 118, 56, 0.95) 38%, rgba(243, 172, 125, 0.62) 72%, rgba(243, 243, 241, 0) 100%);
-  transform: translateX(-50%);
-  /* a luz some antes do fim do topo: sem isso a seção seguinte a cortava
-     numa linha reta (a coroa fica a 630-700 px do fim do topo) */
-  -webkit-mask-image: linear-gradient(#000 0 300px, transparent 560px);
-  mask-image: linear-gradient(#000 0 300px, transparent 560px);
-  pointer-events: none;
-}
-.pv-mikan {
-  position: absolute;
-  top: 0;
-  right: var(--mk-dir);
-  width: var(--mk-w);
-  aspect-ratio: 1;
-  z-index: 1;
-  /* só os pés ficam atrás do navegador: ela senta na borda */
-  transform: translateY(8%);
-}
-/* a fala da mikan é o rótulo do campo: tocar nela foca a barra */
+/* o rótulo do campo: rótulo mono acima do navegador, tocar nele foca a barra */
 .pv-balao {
-  position: absolute;
-  z-index: 3;
-  top: calc(var(--mk-w) * 0.3);
-  right: calc(var(--mk-dir) + var(--mk-w) * 0.9);
-  width: max-content;
-  max-width: min(20rem, calc(100% - var(--mk-dir) - var(--mk-w) * 0.9));
-  padding: 0.6rem 0.95rem;
-  border: 1px solid var(--lab-line-2);
-  border-radius: 14px 14px 4px 14px;
-  background: #FFFFFF;
-  color: #121212;
-  font-size: 0.9rem;
-  font-weight: 500;
-  line-height: 1.3;
-  text-align: left;
+  display: block;
+  margin-bottom: 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  text-transform: lowercase;
+  color: var(--lab-dim);
   cursor: text;
-  box-shadow: 0 8px 20px -10px rgba(18, 18, 18, 0.25);
-  transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+  transition: opacity 0.3s ease-out;
 }
-.tem-nome .pv-balao { opacity: 0; transform: translateY(6px); pointer-events: none; }
+.tem-nome .pv-balao { opacity: 0.5; }
 
 .pv-nav {
   position: relative;
   z-index: 2;
   background: #E6E6E2;
-  border: 1px solid rgba(18, 18, 18, 0.12);
-  border-radius: 14px;
+  border: 1px solid #2E3346;
+  border-radius: 12px;
   overflow: hidden;
-  box-shadow:
-    0 1px 2px rgba(18, 18, 18, 0.05),
-    0 12px 24px -12px rgba(18, 18, 18, 0.12),
-    0 40px 80px -40px rgba(18, 18, 18, 0.35);
 }
 .pv-abas { display: flex; align-items: flex-end; gap: 0.2rem; padding: 0.5rem 0.6rem 0; }
 .pv-luzes { display: flex; gap: 0.4rem; align-self: center; margin: 0 0.75rem 0.3rem 0.35rem; }
-.pv-luzes i { width: 0.7rem; height: 0.7rem; border-radius: 50%; background: #E8631F; }
-.pv-luzes i:nth-child(2) { background: #F2A66E; }
-.pv-luzes i:nth-child(3) { background: #3F8A57; }
+.pv-luzes i { width: 0.7rem; height: 0.7rem; border-radius: 50%; background: #C9CDD6; }
 .pv-aba {
   display: inline-flex;
   align-items: center;
@@ -587,7 +540,7 @@ onMounted(() => {
 }
 .pv-aba:hover { background: rgba(250, 250, 248, 0.55); color: #121212; }
 .pv-aba[aria-pressed='true'] { background: #FAFAF8; color: #121212; }
-.pv-aba:focus-visible { outline: 2px solid #E8631F; outline-offset: -2px; }
+.pv-aba:focus-visible { outline: 2px solid #234D63; outline-offset: -2px; }
 .pv-fav { width: 0.7rem; height: 0.7rem; flex: none; border-radius: 3px; }
 
 .pv-barra { padding: 0.5rem 0.6rem 0.6rem; background: #FAFAF8; border-bottom: 1px solid rgba(18, 18, 18, 0.08); }
@@ -604,7 +557,7 @@ onMounted(() => {
   transition: background-color 0.2s ease-out, border-color 0.2s ease-out, box-shadow 0.2s ease-out;
 }
 .pv-omni:hover { background: #E8E8E4; }
-.pv-omni:focus-within { background: #FFFFFF; border-color: #E8631F; box-shadow: 0 0 0 3px rgba(232, 99, 31, 0.18); }
+.pv-omni:focus-within { background: #FFFFFF; border-color: #234D63; box-shadow: 0 0 0 3px rgba(169, 200, 216, 0.55); }
 .pv-omni input {
   flex: 1;
   min-width: 0;
@@ -671,7 +624,7 @@ onMounted(() => {
 .pv-foto { width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: center 25%; }
 .pv-foto.is-recorte { object-fit: contain; object-position: center bottom; padding-top: 1rem; }
 
-.pv-depois { position: relative; z-index: 2; margin-top: 1.1rem; text-align: center; font-size: 0.92rem; color: rgba(18, 18, 18, 0.82); }
+.pv-depois { position: relative; z-index: 2; margin-top: 1.1rem; text-align: center; font-size: 0.92rem; color: var(--lab-dim); }
 .pv-depois a {
   display: inline-block;
   padding-block: 0.6rem;
@@ -697,7 +650,6 @@ onMounted(() => {
     /* 28/11/2026: o teto subiu de 68 para 80rem. Em 1920+ sobravam ~200 px
        de papel vazio de cada lado; até ~1680 nada muda, a conta já limitava. */
     --pw: min(80rem, 100vw - 2 * var(--card) - 2 * var(--lab-edge) + 2 * var(--sobra));
-    --topo-nav: calc(var(--mk-w) * 0.86);
     perspective: 1800px;
     perspective-origin: 50% 30%;
   }
@@ -713,8 +665,8 @@ onMounted(() => {
     --b: clamp(0, (var(--p) - 0.12) / 0.7, 1);
     --c: clamp(0, (var(--p) - 0.24) / 0.7, 1);
   }
-  .intro-in { max-width: none; } /* o palco passa da largura do resto da página */
-  .intro .intro-base { display: none; } /* o rosto já está no cartão do WhatsApp */
+  /* o palco passa da largura do resto da página, centrado nela */
+  .intro-palco { width: var(--pw); }
   /* o navegador começa deitado e endireita */
   .pv-nav {
     transform-origin: 50% 0;
@@ -805,12 +757,12 @@ onMounted(() => {
     rotateX(calc(-2deg + (1 - var(--c)) * 8deg))
     rotateZ(1deg);
 }
-.pv-rev-cab { display: flex; align-items: center; gap: 0.45rem; padding-bottom: 0.65rem; margin-bottom: 0.7rem; border-bottom: 1px solid rgba(18, 18, 18, 0.07); font-size: 0.72rem; font-weight: 600; color: #14291E; }
+.pv-rev-cab { display: flex; align-items: center; gap: 0.45rem; padding-bottom: 0.65rem; margin-bottom: 0.7rem; border-bottom: 1px solid rgba(18, 18, 18, 0.07); font-size: 0.72rem; font-weight: 600; color: #07080F; }
 .pv-pix { display: grid; justify-items: start; }
 .pv-pix-rot { font-size: 0.68rem; color: #70757A; }
 .pv-pix-valor { margin-top: 0.1rem; font-size: 1.45rem; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: #121212; }
 .pv-pix-para { font-size: 0.72rem; color: #4A4A45; }
-.pv-pix-nota { margin: 0.7rem 0 0; padding: 0.5rem 0.6rem; width: 100%; border-left: 2px solid #E8631F; border-radius: 4px; background: #F6F6F4; font-size: 0.72rem; line-height: 1.4; color: #4A4A45; }
+.pv-pix-nota { margin: 0.7rem 0 0; padding: 0.5rem 0.6rem; width: 100%; border-left: 2px solid #8EE3C0; border-radius: 4px; background: #F6F6F4; font-size: 0.72rem; line-height: 1.4; color: #4A4A45; }
 
 /* celular: à direita, com espessura e ilha; a notificação cai com a rolagem */
 .pv-cel {
@@ -864,7 +816,7 @@ onMounted(() => {
   opacity: var(--n);
   transform: translateY(calc((1 - var(--n)) * -130%)) scale(calc(0.9 + var(--n) * 0.1));
 }
-.pv-notif-ic { flex: none; width: 1.35rem; height: 1.35rem; padding: 0.15rem; border-radius: 0.35rem; background: #F3F3F1; --clay: #E8631F; }
+.pv-notif-ic { flex: none; width: 1.35rem; height: 1.35rem; padding: 0.15rem; border-radius: 0.35rem; background: #07080F; color: #F3F0EE; }
 .pv-notif span { flex: 1; min-width: 0; display: grid; line-height: 1.2; }
 .pv-notif strong { font-size: 0.62rem; font-weight: 600; }
 .pv-notif span small { font-size: 0.56rem; color: #4A4A45; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -1054,29 +1006,6 @@ onMounted(() => {
   .tl-btn-p { display: none; }
 }
 
-/* quem faz, acima do título (era a nota inventada até 28/11/2026) */
-.intro-nota {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  margin-bottom: -0.4rem;
-  padding: 0.35rem 0.8rem;
-  border: 1px solid var(--lab-line-2);
-  border-radius: 999px;
-  background: #FFFFFF;
-  font-size: 0.84rem;
-  color: var(--lab-dim);
-}
-.intro-nota strong { color: var(--lab-fg); font-weight: 600; }
-.intro-nota img { width: 1.5rem; height: 1.5rem; margin-left: -0.45rem; border-radius: 50%; object-fit: cover; }
-
-/* ---------- base: o rosto, já sobre o sol ---------- */
-.intro-base { position: relative; z-index: 1; display: flex; justify-content: center; margin-top: -1.25rem; }
-.intro-quem { display: flex; align-items: center; gap: 0.85rem; }
-.intro-quem img { width: 3rem; height: 3rem; border-radius: 50%; object-fit: cover; background: #E4E4E0; box-shadow: 0 0 0 2px #F3F3F1; }
-.intro-quem p { font-size: 0.88rem; line-height: 1.4; color: rgba(18, 18, 18, 0.82); }
-.intro-quem strong { color: #121212; font-weight: 600; }
-
 /* ---------- celular ---------- */
 @media (max-width: 640px) {
   .pv-luzes, .pv-links, .pv-dominio { display: none; }
@@ -1086,10 +1015,11 @@ onMounted(() => {
   .intro-palco { margin-top: 0; }
   .pv-foto { height: 12rem; }
   .pv-foto.is-recorte { height: 13rem; }
-  /* no celular o navegador ocupa a largura toda e a mikan fica quase no
-     meio: o sol nasce de trás do mini-site, sem coroa acima dele */
-  .intro-palco { --sol: 220vw; --sol-coroa: -9rem; }
-  .pv-balao { font-size: 0.84rem; }
+  /* 3D no máximo 40% da altura, em cima; o texto começa logo abaixo */
+  .intro-3d { height: 40svh; -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent); mask-image: linear-gradient(to bottom, #000 55%, transparent); }
+  .intro-3d img { object-position: 64% 45%; }
+  .intro-in { padding-top: calc(40svh - 5rem); }
+  .intro-txt { min-height: 0; gap: 1.25rem; }
 }
 
 /* ---------- entrada ---------- */
@@ -1099,8 +1029,6 @@ onMounted(() => {
   .ln > span { animation: introLinha 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: calc(0.08s + var(--i) * 0.08s); }
   .intro-fade { animation: introSobe 0.8s cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: 0.34s; }
   .intro-palco { animation: introSobe 1s cubic-bezier(0.16, 1, 0.3, 1) 0.42s both; }
-  /* o sol nasce uma vez, logo depois do navegador */
-  .intro-sol { animation: introSol 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.55s both; }
   /* os cartões chegam depois, um de cada vez, já na inclinação deles */
   .pv-wa, .pv-rev, .pv-cel { animation: introCard 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
   .pv-wa { animation-delay: 0.85s; }
@@ -1162,7 +1090,6 @@ onMounted(() => {
   to { opacity: 1; transform: translateY(0%) scale(1); }
 }
 @keyframes introLinha { from { transform: translateY(105%); } }
-@keyframes introSol { from { transform: translate(-50%, 18%); } }
 @keyframes introCard { from { opacity: 0; translate: 0 28px; } }
 @keyframes introSobe { from { opacity: 0; transform: translateY(24px); } }
 </style>

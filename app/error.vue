@@ -31,13 +31,12 @@ function voltar() {
   <div class="er">
     <header class="er-topo">
       <a href="/" class="er-logo" aria-label="Kouichi, início" @click.prevent="voltar">
-        <MikanMark class="er-mark" />
+        <KSimboloPequeno class="er-mark" aria-hidden="true" />
         <span>Kouichi</span>
       </a>
     </header>
 
     <main class="er-corpo">
-      <img class="er-mikan" src="/img/mikan/pensando-320.webp" alt="" width="320" height="320" />
       <p class="er-codigo">Erro {{ error?.statusCode ?? 404 }}</p>
       <h1 class="er-titulo">{{ titulo }}</h1>
       <p class="er-texto">{{ texto }}</p>
@@ -51,19 +50,19 @@ function voltar() {
 
 <style scoped>
 .er {
-  --bg: #F3F3F1;
-  --tinta: #121212;
+  --bg: #F3F0EE;
+  --tinta: #07080F;
   --dim: rgba(18, 18, 18, 0.72);
   min-height: 100dvh;
   display: grid;
   grid-template-rows: auto 1fr;
   background: var(--bg);
   color: var(--tinta);
-  font-family: 'Geist', system-ui, sans-serif;
+  font-family: 'Mona Sans Variable', system-ui, sans-serif;
 }
 .er-topo { padding: 1rem clamp(1.15rem, 4vw, 3.5rem); border-bottom: 1px solid rgba(18, 18, 18, 0.08); }
 .er-logo { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 2.75rem; color: inherit; font-weight: 500; text-decoration: none; }
-.er-mark { width: 1.5rem; height: 1.5rem; }
+.er-mark { width: auto; height: 1.5rem; }
 .er-corpo {
   display: grid;
   justify-items: center;
@@ -72,12 +71,11 @@ function voltar() {
   padding: 2.5rem clamp(1.15rem, 4vw, 3.5rem) 4rem;
   text-align: center;
 }
-.er-mikan { width: clamp(8rem, 22vw, 11rem); height: auto; }
-.er-codigo { margin: 0.5rem 0 0; font-size: 0.875rem; font-weight: 500; color: #C2501B; letter-spacing: 0.02em; }
+.er-codigo { margin: 0.5rem 0 0; font-size: 0.875rem; font-weight: 500; color: #07080F; letter-spacing: 0.02em; }
 .er-titulo {
   margin: 0;
   max-width: 16ch;
-  font-family: 'Young Serif', Georgia, serif;
+  font-family: 'Mona Sans Variable', system-ui, sans-serif;
   font-weight: 400;
   font-size: clamp(2.2rem, 6vw, 3.75rem);
   line-height: 1.05;
@@ -92,27 +90,27 @@ function voltar() {
   min-height: 3rem;
   padding: 0 1.3rem;
   border-radius: 6px;
-  background: #C2501B;
-  color: #FFFFFF;
+  background: #07080F;
+  color: #F3F0EE;
   font-weight: 500;
   text-decoration: none;
   transition: background-color 0.2s ease-out;
 }
-.er-btn:hover { background: #A9441A; }
+.er-btn:hover { background: #2A2E40; }
 .er-link {
   padding-block: 0.6rem;
   color: var(--tinta);
   font-weight: 500;
   text-decoration: underline;
-  text-decoration-color: #E8631F;
+  text-decoration-color: #A9C8D8;
   text-decoration-thickness: 1.5px;
   text-underline-offset: 0.2em;
 }
-.er-link:hover { color: #A9441A; }
-.er-btn:focus-visible, .er-link:focus-visible, .er-logo:focus-visible { outline: 2px solid #C2501B; outline-offset: 3px; }
+.er-link:hover { color: #2A2E40; }
+.er-btn:focus-visible, .er-link:focus-visible, .er-logo:focus-visible { outline: 2px solid #07080F; outline-offset: 3px; }
 </style>
 
 <style>
 /* sem margem do navegador e com o papel no fundo, também ao puxar a página */
-body:has(.er) { margin: 0; background: #F3F3F1; }
+body:has(.er) { margin: 0; background: #F3F0EE; }
 </style>
