@@ -132,17 +132,18 @@ const flut = ref(false)
   border-radius: 14px;
   transition: margin 0.4s var(--ease), padding 0.4s var(--ease), background-color 0.4s var(--ease), box-shadow 0.4s var(--ease), min-height 0.4s var(--ease);
 }
-/* a pílula de vidro (07/12/2026, escolha dele entre noite, pérola, vidro e
-   ardósia): translúcida, o que passa por baixo aparece borrado. O desfoque
+/* a pílula de vidro fumê (07/12/2026). O vidro claro (azul a 40%) sumia o
+   texto em cima dos prints claros das demos; noite a 85% segura 4,5:1 até
+   sobre branco e ainda deixa passar um pouco da cor de baixo. O desfoque
    fica só na pílula, pequena; em 27/11 era a barra inteira, e pesava. */
 .hd.e-flut .hd-in {
   margin-top: 0.75rem;
   min-height: 3.5rem;
   padding: 0 0.4rem 0 1.25rem;
-  background-color: rgb(62 72 96 / 0.4);
+  background-color: rgb(17 20 34 / 0.85);
   -webkit-backdrop-filter: blur(20px) saturate(160%);
   backdrop-filter: blur(20px) saturate(160%);
-  box-shadow: inset 0 1px 0 rgb(243 240 238 / 0.14), inset 0 0 0 1px rgb(243 240 238 / 0.08), 0 16px 40px -16px rgb(0 0 0 / 0.7);
+  box-shadow: inset 0 1px 0 rgb(243 240 238 / 0.12), inset 0 0 0 1px rgb(243 240 238 / 0.07), 0 16px 40px -16px rgb(0 0 0 / 0.7);
 }
 /* sem desfoque, o vidro vira noite quase opaco: o texto não pode sumir */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
