@@ -249,11 +249,7 @@ onMounted(async () => {
            faixa dos trabalhos, galeria, prévia com os passos, preço, quem
            faz, dúvidas. Noite do começo ao fim, com luz gelo nas placas. -->
       <LabIntro />
-      <LabWork />
-      <LabPrevia />
-      <LabServices />
-      <LabManifest />
-      <LabContact />
+      <CasaTudo />
     </main>
   </div>
 </template>
@@ -594,4 +590,77 @@ body:has(.lab) { background: #07080F; font-family: 'Mona Sans Variable', system-
 }
 .lab-pular:focus { transform: none; }
 .lab main:focus { outline: none; }
+
+/* ===== Casa (07/12/2026): o molde da Human, seção por seção. Medidas
+   tiradas da página deles; o código é nosso. Tudo preso a .lab. ===== */
+.lab {
+  --c-folga: clamp(1.25rem, 3.34vw, 3rem);
+  --c-larga: min(100% - 2 * var(--c-folga), 84rem);
+  --c-texto: min(100% - 2 * var(--c-folga), 72rem);
+  --c-sec: clamp(4rem, 7vw, 6.5rem);
+  --c-tit: clamp(2rem, 1.25rem + 2.75vw, 4rem);
+  --c-raio: 1.25rem;
+  --c-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --c-gelo: #D4E1E7;
+  --c-menta: #B4E8D6;
+  --c-suave: #A9B2BE;
+  --c-noite: #030507;
+  --c-prata: linear-gradient(115deg, #F1F2EF 15%, #8CAABD 60%, #D4E1E7 90%);
+  --c-prata-viva: linear-gradient(115deg, #F1F2EF 12%, #D3CDF3 46%, #BCD9EE 78%, #F1F2EF 98%);
+  --c-grao: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.lab .c-tit { font-size: var(--c-tit); font-weight: 400; line-height: 1.02; letter-spacing: -0.045em; text-wrap: balance; }
+.lab .c-prata { padding-block: 0.06em; background: var(--c-prata); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lab .c-prata-viva { padding-block: 0.06em; background: var(--c-prata-viva); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lab .c-rot { font-size: 11px; line-height: 1.5; letter-spacing: 0.02em; font-weight: 500; text-transform: uppercase; color: #A5B0BD; }
+.lab .c-pilula {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: fit-content;
+  padding: 8px 15px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.14);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.26);
+  backdrop-filter: blur(10px);
+  font-size: 11px;
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fff;
+}
+.lab .c-pilula::before { content: ''; flex: none; width: 6px; height: 6px; border-radius: 999px; background: var(--c-menta); box-shadow: 0 0 8px var(--c-menta); }
+.lab .c-pilula.sem-ponto::before { display: none; }
+/* o símbolo de vidro pequeno, no meio da frase */
+.lab .c-glifo { display: inline-block; width: 1.2em; height: 1.2em; margin-inline: 0.15em; vertical-align: -0.28em; mix-blend-mode: screen; mask-image: radial-gradient(#000 36%, transparent 62%); }
+.lab .c-sec { padding-block: var(--c-sec); background: var(--c-noite); color: #F1F2EF; position: relative; }
+/* o botão gelo da Human, com o brilho azul embaixo */
+.lab .c-botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.375rem;
+  padding: 0 1.75rem;
+  border-radius: 999px;
+  background: #A9C8D8;
+  color: #0A0F16;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.45), 0 0.75rem 2rem -0.75rem rgb(63 119 238 / 0.55);
+  transition: transform 0.3s var(--c-ease), box-shadow 0.3s var(--c-ease), background-color 0.3s var(--c-ease);
+}
+.lab .c-botao:hover { transform: translateY(-2px); background: #BBD5E2; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55), 0 1rem 2.4rem -0.75rem rgb(63 119 238 / 0.75); }
+.lab .c-botao:active { transform: none; }
+/* o botão de vidro escuro (o "usar meu cashback" da Human) */
+.lab .c-botao.vidro { background: rgb(255 255 255 / 0.06); color: #fff; box-shadow: inset 0 0 0 1px rgb(212 225 231 / 0.3), inset 0 1px 0 rgb(255 255 255 / 0.12); }
+.lab .c-botao.vidro:hover { background: rgb(255 255 255 / 0.12); }
+/* marcação de conteúdo que falta (depoimento, logo, número): fica à vista
+   de propósito, para ninguém publicar achando que é real */
+.lab .c-falta { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0; color: #F6ED99; }
+@media (prefers-reduced-motion: reduce) {
+  .lab .c-botao:hover { transform: none; }
+}
 </style>
