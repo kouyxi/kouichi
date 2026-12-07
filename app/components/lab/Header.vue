@@ -41,22 +41,16 @@ onMounted(() => {
     flut.value = !!e && !e.isIntersecting && e.boundingClientRect.top < 100
   }, { rootMargin: '-72px 0px 0px 0px' })
   if (rot) ioFlut.observe(rot)
-  const ctaTopo = document.querySelector('.intro-cta')
-  const ioCta = new IntersectionObserver(([e]) => {
-    // só enche depois que o botão do topo sumiu por cima, não antes de aparecer
-    cheio.value = !!e && !e.isIntersecting && e.boundingClientRect.top < 0
-  })
-  if (ctaTopo) ioCta.observe(ctaTopo)
-  onBeforeUnmount(() => { io.disconnect(); ioCta.disconnect(); ioFlut.disconnect() })
+  onBeforeUnmount(() => { io.disconnect(); ioFlut.disconnect() })
 })
 // 27/11/2026: o botão vende a mesma coisa que o topo, a prévia grátis, com a
 // mesma mensagem. "Orçamento" soava compromisso e preço; o primeiro sim
 // pequeno puxa o maior.
 const whatsapp = waLink('Oi, Kouichi! Quero a prévia do meu site. Meu negócio é ')
 
-// O botão nasce em contorno, para não repetir o botão do topo, e enche
-// quando o botão do topo sai da tela: daí em diante ele é a única chamada à vista.
-const cheio = ref(false)
+// O botão nasce em contorno, para não repetir o botão do topo, e enche junto
+// com a pílula, na mesma curva (07/12/2026). Antes enchia só quando o botão
+// do topo saía da tela, bem depois da pílula, e parecia um atraso.
 const flut = ref(false)
 </script>
 
@@ -87,7 +81,7 @@ const flut = ref(false)
         rel="noopener"
         data-track="wa_header"
         class="hd-cta"
-        :class="{ 'e-cheio': cheio }"
+        :class="{ 'e-cheio': flut }"
         aria-label="Ver minha prévia no WhatsApp"
       >
         <span class="so-desktop">Ver minha prévia</span>
@@ -186,7 +180,7 @@ const flut = ref(false)
   white-space: nowrap;
 }
 .hd-cta {
-  transition: background-color 0.35s var(--ease), border-color 0.35s var(--ease), color 0.35s var(--ease), transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+  transition: background-color 0.4s var(--ease), border-color 0.4s var(--ease), color 0.4s var(--ease), transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
 }
 .hd-cta:hover { background: var(--lab-fg); color: var(--lab-bg); }
 /* cheio: o mesmo botão do topo, agora a única chamada na tela */
