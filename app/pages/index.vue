@@ -164,8 +164,9 @@ onMounted(() => {
       :aria-hidden="semFlutuante"
       :tabindex="semFlutuante ? -1 : undefined"
     >
-      <WaIcon :size="22" />
-      <span class="lab-float-t">WhatsApp</span>
+      <span class="lf-status"><span class="pulso" aria-hidden="true" />agenda aberta</span>
+      <span class="lf-preco"><strong>R$&nbsp;600</strong><small>até o 5º cliente</small></span>
+      <span class="lf-botao">Ver minha prévia</span>
     </a>
 
     <main id="conteudo" tabindex="-1">
@@ -366,14 +367,14 @@ body:has(.lab) { background: #07080F; font-family: 'Mona Sans Variable', system-
 
 /* Botão primário: um comportamento só em toda a página. Hover físico
    (sobe e ganha sombra), não troca de cor; pressionar devolve ao lugar. */
-.lab :is(.intro-cta, .hd-cta, .lab-float, .ct-huge) {
+.lab :is(.intro-cta, .hd-cta, .ct-huge) {
   transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), color 0.25s var(--ease);
 }
-.lab :is(.intro-cta, .hd-cta, .lab-float):hover {
+.lab :is(.intro-cta, .hd-cta):hover {
   transform: translateY(-2px);
   box-shadow: 0 10px 24px -12px rgba(7, 8, 15, 0.45);
 }
-.lab :is(.intro-cta, .hd-cta, .lab-float):active { transform: translateY(0); box-shadow: none; }
+.lab :is(.intro-cta, .hd-cta):active { transform: translateY(0); box-shadow: none; }
 
 /* status (manual v2): quadrado menta cheio, nunca bolinha */
 .lab .pulso {
@@ -384,7 +385,7 @@ body:has(.lab) { background: #07080F; font-family: 'Mona Sans Variable', system-
   background: var(--lab-sinal);
 }
 @media (prefers-reduced-motion: reduce) {
-  .lab :is(.intro-cta, .hd-cta, .lab-float):hover { transform: none; }
+  .lab :is(.intro-cta, .hd-cta):hover, .lab-float:hover { transform: none; }
 }
 
 /* katakana do nome: fonte do sistema, miúdo, na cor apagada */
@@ -404,31 +405,62 @@ body:has(.lab) { background: #07080F; font-family: 'Mona Sans Variable', system-
 
 .lab ::selection { background: var(--lab-accent); color: var(--lab-bg); }
 
+/* Barra de preço (07/12/2026, ref. Human): uma pílula pérola → gelo no pé
+   da tela, com a oferta inteira. É a única superfície clara da página: o
+   contraste dela com o noite é o que a faz ser vista. A barra toda é o link. */
 .lab-float {
   position: fixed;
   z-index: 70;
-  /* à direita: à esquerda ele cobria o pé do título em quase toda seção */
-  right: clamp(1rem, 3vw, 2rem);
-  bottom: clamp(1rem, 3vw, 2rem);
-  display: inline-flex;
+  left: 50%;
+  bottom: clamp(0.75rem, 2.5vw, 1.5rem);
+  translate: -50% 0;
+  display: flex;
   align-items: center;
-  gap: 0.55rem;
-  padding: 0.75rem 1.15rem;
-  border-radius: 8px;
-  /* a cor do botão principal (27/11/2026): tangerina com papel dava 3,1:1
-     e era um segundo laranja para a mesma ação */
-  background: var(--lab-act);
-  color: var(--lab-act-ink);
-  font-weight: 500;
-  font-size: 0.9375rem;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+  gap: 1.25rem;
+  padding: 0.45rem 0.45rem 0.45rem 1.4rem;
+  border-radius: 14px;
+  background: linear-gradient(100deg, #F3F0EE 0%, #E3EBF0 45%, #BCD3E0 100%);
+  color: #07080F;
+  white-space: nowrap;
+  box-shadow: 0 18px 40px -12px rgb(0 0 0 / 0.65), inset 0 1px 0 rgb(255 255 255 / 0.7);
   transition: transform 0.35s var(--ease), opacity 0.35s var(--ease);
 }
 .lab-float:hover { transform: translateY(-3px); }
 .lab-float.is-oculto {
   opacity: 0;
-  transform: translateY(1rem) scale(0.9);
+  transform: translateY(1rem) scale(0.96);
   pointer-events: none;
+}
+.lf-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-right: 1.25rem;
+  border-right: 1px solid rgb(7 8 15 / 0.14);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: #4F5260;
+}
+.lf-preco { display: flex; align-items: baseline; gap: 0.55rem; }
+.lf-preco strong { font-size: 1.5rem; font-weight: 520; font-stretch: 118%; letter-spacing: -0.02em; line-height: 1; }
+.lf-preco small { font-size: 0.8125rem; color: #4F5260; }
+.lf-botao {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 1.2rem;
+  border-radius: 8px;
+  background: #07080F;
+  color: #F3F0EE;
+  font-weight: 500;
+  font-size: 0.9375rem;
+  transition: background-color 0.2s ease-out;
+}
+.lab-float:hover .lf-botao { background: #1C2546; }
+@media (max-width: 640px) {
+  .lab-float { left: 0.75rem; right: 0.75rem; translate: none; justify-content: space-between; padding-left: 1rem; }
+  .lf-status { display: none; }
+  .lf-preco { flex-direction: column; gap: 0.2rem; }
 }
 
 .lab-pular {
@@ -445,6 +477,4 @@ body:has(.lab) { background: #07080F; font-family: 'Mona Sans Variable', system-
 }
 .lab-pular:focus { transform: none; }
 .lab main:focus { outline: none; }
-.lab-float-t { display: none; }
-@media (min-width: 640px) { .lab-float-t { display: inline; } }
 </style>

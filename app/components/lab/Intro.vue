@@ -26,11 +26,14 @@ const trabalhos = [
       <source type="image/avif" srcset="/img/marca/topo-3d-900.avif 900w, /img/marca/topo-3d-1600.avif 1600w" sizes="(max-width: 700px) 180vw, 110vw" />
       <img src="/img/marca/topo-3d-1600.webp" srcset="/img/marca/topo-3d-900.webp 900w, /img/marca/topo-3d-1600.webp 1600w" sizes="(max-width: 700px) 180vw, 110vw" alt="" width="1600" height="900" fetchpriority="high" />
     </picture>
+    <!-- a luz atrás do símbolo (ref. Human): gelo, lilás e um fio de rosé,
+         se movendo devagar. Só gradiente e transform: nada de blur nem JS. -->
+    <div class="intro-luz" aria-hidden="true"><i class="lz-gelo" /><i class="lz-lilas" /><i class="lz-rose" /></div>
 
     <div class="intro-in">
       <p class="intro-rot intro-fade"><span class="pulso" aria-hidden="true" />agenda aberta · goiânia</p>
       <h1 id="intro-h1" class="intro-title">
-        <span class="ln"><span style="--i: 0">Você vê</span></span><br class="br-e" /> <span class="ln"><span style="--i: 1">o site pronto</span></span><br /> <span class="ln"><span style="--i: 2">antes de pagar.</span></span>
+        <span class="ln"><span style="--i: 0">Você vê</span></span><br class="br-e" /> <span class="ln"><span style="--i: 1">o site pronto</span></span><br /> <span class="ln"><span class="intro-brilho" style="--i: 2">antes de pagar.</span></span>
       </h1>
 
       <div class="intro-base">
@@ -75,11 +78,55 @@ const trabalhos = [
 
 <style scoped>
 .intro {
+  /* altura do centro do símbolo: o topo do quadro + metade da altura dele */
+  /* o header é fixo por cima do topo: tudo sobe junto, sem a faixa dele */
+  --sim-top: calc(clamp(15rem, 33vh, 19.5rem) - 1rem);
+  --sim-y: calc(var(--sim-top) + max(70vw, 52rem) * 0.28125);
   position: relative;
   isolation: isolate;
   overflow: clip;
-  background: var(--lab-bg);
+  /* o chão aço-noite embaixo do símbolo, como o campo azul da Human */
+  background:
+    radial-gradient(70% 45% at 50% var(--sim-y), #1C2546, transparent 75%),
+    var(--lab-bg);
   color: var(--lab-fg);
+}
+
+/* ---------- a luz ---------- */
+.intro-luz { position: absolute; inset: 0; z-index: -2; pointer-events: none; }
+.intro-luz i {
+  position: absolute;
+  left: 50%;
+  top: var(--sim-y);
+  border-radius: 50%;
+  translate: -50% -50%;
+}
+.lz-gelo {
+  width: min(58rem, 120vw);
+  aspect-ratio: 16 / 11;
+  background: radial-gradient(closest-side, rgb(160 198 226 / 0.62), rgb(169 200 216 / 0.16) 42%, transparent 78%);
+}
+.lz-lilas {
+  width: min(40rem, 90vw);
+  aspect-ratio: 1;
+  margin-left: -24%;
+  margin-top: 11%;
+  background: radial-gradient(closest-side, rgb(176 152 232 / 0.32), transparent);
+}
+.lz-rose {
+  width: min(30rem, 70vw);
+  aspect-ratio: 1;
+  margin-left: 20%;
+  margin-top: -8%;
+  background: radial-gradient(closest-side, rgb(244 191 220 / 0.2), transparent);
+}
+
+/* a segunda metade do título em luz: pérola → gelo → lilás */
+.intro-brilho {
+  background: linear-gradient(95deg, #F3F0EE 10%, #C6DBE6 50%, #C9B9EE 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 /* ---------- o 3D, no centro ---------- */
@@ -89,11 +136,14 @@ const trabalhos = [
   position: absolute;
   z-index: -1;
   left: 50%;
-  top: clamp(15rem, 33vh, 19.5rem);
+  top: var(--sim-top);
   width: max(70vw, 52rem);
   aspect-ratio: 16 / 9;
   transform: translateX(-70.3%);
   pointer-events: none;
+  /* o render tem fundo escuro opaco: em lighten o escuro some na luz de
+     trás e o vidro, mais claro que ela, fica inteiro */
+  mix-blend-mode: lighten;
   /* elipse em volta do símbolo: o quadro do render nunca aparece */
   -webkit-mask-image: radial-gradient(30% 50% at 70.3% 50%, #000 15%, rgb(0 0 0 / 0.45) 55%, transparent 100%);
   mask-image: radial-gradient(30% 50% at 70.3% 50%, #000 15%, rgb(0 0 0 / 0.45) 55%, transparent 100%);
@@ -103,7 +153,7 @@ const trabalhos = [
 .intro-in {
   max-width: var(--lab-wrap);
   margin-inline: auto;
-  padding: clamp(7rem, 15vh, 9.5rem) var(--lab-edge) 0;
+  padding: clamp(6.5rem, 13vh, 8rem) var(--lab-edge) 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -195,8 +245,9 @@ const trabalhos = [
 /* ---------- celular ---------- */
 @media (max-width: 760px) {
   .br-e { display: inline; }
-  .intro-in { padding-top: 6.5rem; }
-  .intro-3d { top: 15rem; width: 125vw; }
+  .intro-in { padding-top: 5.75rem; }
+  .intro { --sim-top: 14.25rem; --sim-y: calc(var(--sim-top) + 125vw * 0.28125); }
+  .intro-3d { width: 125vw; }
   /* no celular a oferta sobe: o botão precisa caber na primeira tela */
   .intro-base { grid-template-columns: 1fr; margin-top: 12.5rem; gap: 2.5rem; }
   .intro-oferta { order: -1; justify-self: stretch; width: 100%; }
@@ -209,7 +260,14 @@ const trabalhos = [
   .ln > span { animation: introLinha 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: calc(0.08s + var(--i) * 0.08s); }
   .intro-fade { animation: introSobe 0.8s cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: 0.34s; }
   .intro-3d img { animation: introLuz 1.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  /* a luz respira: só transform, ciclos longos e desencontrados */
+  .lz-gelo { animation: luzA 14s ease-in-out infinite alternate; }
+  .lz-lilas { animation: luzB 17s ease-in-out infinite alternate; }
+  .lz-rose { animation: luzC 11s ease-in-out infinite alternate; }
 }
+@keyframes luzA { from { transform: scale(0.94); } to { transform: translate(3%, -2%) scale(1.06); } }
+@keyframes luzB { from { transform: translate(-6%, 3%); } to { transform: translate(8%, -4%) scale(1.1); } }
+@keyframes luzC { from { transform: translate(5%, 2%) scale(0.9); } to { transform: translate(-7%, -3%) scale(1.15); } }
 @keyframes introLinha { from { transform: translateY(105%); } }
 @keyframes introSobe { from { opacity: 0; transform: translateY(24px); } }
 @keyframes introLuz { from { opacity: 0; transform: scale(1.04); } }

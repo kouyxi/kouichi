@@ -34,13 +34,20 @@ onMounted(() => {
     const el = document.getElementById(l.alvo)
     if (el) io.observe(el)
   })
+  // flutuante: some a borda do topo e a barra vira uma pílula quando o
+  // rótulo "agenda aberta" passa por baixo dela
+  const rot = document.querySelector('.intro-rot')
+  const ioFlut = new IntersectionObserver(([e]) => {
+    flut.value = !!e && !e.isIntersecting && e.boundingClientRect.top < 100
+  }, { rootMargin: '-72px 0px 0px 0px' })
+  if (rot) ioFlut.observe(rot)
   const ctaTopo = document.querySelector('.intro-cta')
   const ioCta = new IntersectionObserver(([e]) => {
     // só enche depois que o botão do topo sumiu por cima, não antes de aparecer
     cheio.value = !!e && !e.isIntersecting && e.boundingClientRect.top < 0
   })
   if (ctaTopo) ioCta.observe(ctaTopo)
-  onBeforeUnmount(() => { io.disconnect(); ioCta.disconnect() })
+  onBeforeUnmount(() => { io.disconnect(); ioCta.disconnect(); ioFlut.disconnect() })
 })
 // 27/11/2026: o botão vende a mesma coisa que o topo, a prévia grátis, com a
 // mesma mensagem. "Orçamento" soava compromisso e preço; o primeiro sim
@@ -50,10 +57,11 @@ const whatsapp = waLink('Oi, Kouichi! Quero a prévia do meu site. Meu negócio 
 // O botão nasce em contorno, para não repetir o botão do topo, e enche
 // quando o botão do topo sai da tela: daí em diante ele é a única chamada à vista.
 const cheio = ref(false)
+const flut = ref(false)
 </script>
 
 <template>
-  <header class="hd noite">
+  <header class="hd noite" :class="{ 'e-flut': flut }">
    <div class="hd-in">
     <a href="#topo" class="hd-logo" aria-label="Kouichi, início">
       <!-- manual v2: no site vai o nome, sempre o desenho, nunca digitado -->
@@ -87,16 +95,18 @@ const cheio = ref(false)
       </a>
     </div>
    </div>
-   <!-- quanto da página já foi lida: uma linha fina no pé da barra,
-        no lugar do antigo índice de capítulos -->
-   <span class="hd-prog" aria-hidden="true" />
   </header>
 </template>
 
 <style scoped>
+/* Header v4 (07/12/2026, pedido dele): no topo, sem fundo e sem borda, em
+   cima do hero; rolando, vira uma pílula flutuante. Fixo, fora do fluxo:
+   o topo da página começa no zero e já conta com a altura dele. */
 .hd {
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
   z-index: 60;
   padding: 0 var(--lab-edge);
   /* Papel translúcido com desfoque (27/11/2026): passando pelos capítulos
@@ -106,22 +116,41 @@ const cheio = ref(false)
      rolagem a imagem de tudo que passava por baixo, inclusive os cartões 3D
      do topo. Papel quase opaco no lugar. */
   /* manual v2: barra noite, a mesma cor do topo e da barra do navegador */
-  background: rgba(7, 8, 15, 0.97);
+  background: transparent;
   color: var(--lab-fg);
-  border-bottom: 1px solid var(--lab-line);
   font-family: var(--font-papel);
-}
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .hd { background: var(--lab-bg); }
 }
 .hd-in {
   max-width: var(--lab-wrap);
-  margin-inline: auto;
+  margin: 0 auto;
   min-height: 3.75rem;
+  padding: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
+  border-radius: 14px;
+  transition: margin 0.4s var(--ease), padding 0.4s var(--ease), background-color 0.4s var(--ease), box-shadow 0.4s var(--ease), min-height 0.4s var(--ease);
+}
+/* a pílula de vidro (07/12/2026, escolha dele entre noite, pérola, vidro e
+   ardósia): translúcida, o que passa por baixo aparece borrado. O desfoque
+   fica só na pílula, pequena; em 27/11 era a barra inteira, e pesava. */
+.hd.e-flut .hd-in {
+  margin-top: 0.75rem;
+  min-height: 3.5rem;
+  padding: 0 0.4rem 0 1.25rem;
+  background-color: rgb(62 72 96 / 0.4);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
+  box-shadow: inset 0 1px 0 rgb(243 240 238 / 0.14), inset 0 0 0 1px rgb(243 240 238 / 0.08), 0 16px 40px -16px rgb(0 0 0 / 0.7);
+}
+/* sem desfoque, o vidro vira noite quase opaco: o texto não pode sumir */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .hd.e-flut .hd-in { background-color: #1A1F2E; }
+}
+@media (max-width: 959px) {
+  .hd.e-flut { padding: 0 0.6rem; }
+  .hd.e-flut .hd-in { margin-top: 0.5rem; padding-left: 1rem; }
 }
 .hd-logo {
   display: inline-flex;
@@ -141,27 +170,6 @@ const cheio = ref(false)
 /* a seção atual: tinta cheia e o filete gelo */
 .hd-nav a.e-atual { color: var(--lab-fg); border-color: var(--lab-accent); }
 
-.hd-prog {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -1px;
-  height: 2px;
-  background: var(--lab-accent);
-  transform-origin: left;
-  transform: scaleX(0);
-}
-/* Preenche com a rolagem da página, no compositor. Antes era um ouvinte de
-   scroll que redesenhava a barra inteira pelo Vue a cada quadro. Sem
-   suporte, a linha simplesmente não aparece. */
-@supports (animation-timeline: scroll()) {
-  .hd-prog { animation: hdProg linear both; animation-timeline: scroll(root); }
-}
-@keyframes hdProg { to { transform: scaleX(1); } }
-/* No computador o progresso já aparece no índice de gomos e no link marcado;
-   a barra era o terceiro indicador da mesma coisa (27/11/2026). Fica só no
-   celular, onde o índice não aparece. Mesmo corte do índice: 860px. */
-@media (min-width: 861px) { .hd-prog { display: none; } }
 .hd-cta {
   display: inline-flex;
   align-items: center;
