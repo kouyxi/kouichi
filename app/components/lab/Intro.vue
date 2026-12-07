@@ -51,8 +51,6 @@ const trabalhos = [
             Sites para negócios de Goiânia. Você vê a prévia com o seu nome, aprova,
             e em 5 a 15 dias úteis ele está no ar.
           </p>
-          <!-- quem chega com o site invadido não se acha num título de site novo -->
-          <a href="#site-invadido" class="intro-inv" data-track="hero_invadido">Site mostrando aposta no Google? Eu limpo.</a>
         </div>
 
         <!-- R$ 600 é o número que vende: citrino, Mona larga (manual v2) -->
@@ -212,16 +210,6 @@ const trabalhos = [
 }
 .intro-esq { display: grid; gap: 1rem; justify-items: start; max-width: 25rem; }
 .intro-sub { font-size: 1.0625rem; line-height: 1.55; color: var(--lab-dim); }
-.intro-inv {
-  padding-block: 0.4rem;
-  font-size: 0.9rem;
-  color: var(--lab-dim);
-  text-decoration: underline;
-  text-decoration-color: var(--lab-line-2);
-  text-underline-offset: 4px;
-  transition: color 0.2s ease-out;
-}
-.intro-inv:hover { color: var(--lab-fg); }
 
 .intro-oferta { position: relative; justify-self: end; display: grid; gap: 0.9rem; justify-items: start; width: min(100%, 19rem); }
 .intro-selo { display: flex; align-items: baseline; gap: 0.75rem; font-size: 0.95rem; color: var(--lab-dim); }

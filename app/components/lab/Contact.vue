@@ -70,7 +70,7 @@ onBeforeUnmount(() => {
            WhatsApp; a lista rola ao lado -->
       <div v-reveal class="ct-lado">
         <p class="sec-rotulo">Dúvidas</p>
-        <h2 class="sec-h2">O que todo mundo pergunta.</h2>
+        <h2 class="sec-h2">O que todo mundo <span class="tom">pergunta.</span></h2>
         <p class="ct-outra ct-outra-lado">
           Não achou a sua?
           <a :href="waPergunta" target="_blank" rel="noopener" data-track="wa_faq">Me pergunta no WhatsApp <span aria-hidden="true">→</span></a>
@@ -79,7 +79,7 @@ onBeforeUnmount(() => {
 
       <div v-reveal="{ delay: 120 }" class="ct-grupos">
         <section v-for="g in porGrupo" :key="g.id" class="ct-grupo" :aria-labelledby="`faq-g-${g.id}`">
-          <h3 :id="`faq-g-${g.id}`" class="ct-grupo-t">{{ g.t }}</h3>
+          <h3 v-if="porGrupo.length > 1" :id="`faq-g-${g.id}`" class="ct-grupo-t">{{ g.t }}</h3>
           <ul class="ct-rows">
             <li v-for="f in g.itens" :id="`faq-${f.id}`" :key="f.id" class="ct-row" :class="{ 'is-open': aberta === f.id }">
               <button

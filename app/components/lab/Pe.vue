@@ -12,8 +12,7 @@ import { email, cidade, nomeCompleto, waLink, whatsappDisplay } from '~/data/con
 const mapa = [
   { label: 'Trabalhos', href: '#trabalhos' },
   { label: 'Como funciona', href: '#previa' },
-  { label: 'Site novo', href: '#servicos' },
-  { label: 'Site invadido', href: '#site-invadido' },
+  { label: 'Preço', href: '#servicos' },
   { label: 'Quem faz', href: '#sobre' },
   { label: 'Dúvidas', href: '#faq' }
 ]

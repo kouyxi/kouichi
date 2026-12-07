@@ -7,13 +7,13 @@ import { waLink } from '~/data/contato'
 // dono de site invadido chega procurando exatamente essa palavra.
 // `alvo`: o bloco que, cruzando o meio da tela, marca o link como atual.
 // "Site novo" leva ao começo da seção, mas acende pelo bloco dele, senão
-// acenderia junto com o "Site invadido", que mora na mesma seção.
+// acenderia junto com o "Preço", que mora na mesma seção.
 const links = [
   // na ordem da página desde a home B (07/12/2026)
   { label: 'Trabalhos', href: '#trabalhos', alvo: 'trabalhos', so: 'desktop' },
   { label: 'Como funciona', href: '#previa', alvo: 'previa', so: 'desktop' },
-  { label: 'Site novo', href: '#servicos', alvo: 'site-novo', so: 'largo' },
-  { label: 'Site invadido', href: '#site-invadido', alvo: 'site-invadido' },
+  // 07/12/2026: o site invadido saiu do site; o preço é o link do celular
+  { label: 'Preço', href: '#servicos', alvo: 'servicos' },
   { label: 'Dúvidas', href: '#faq', alvo: 'faq', so: 'desktop' }
 ]
 
@@ -204,8 +204,7 @@ const flut = ref(false)
 }
 .so-cel { display: none; }
 @media (max-width: 959px) { .so-cel { display: inline; } }
-/* para caber o rótulo, abaixo de 560px sai "Site novo": o topo já é ele, e
-   "Site invadido" fica como a porta de quem chega com o site invadido */
+/* abaixo de 560px saem os links largos para caber o rótulo; "Preço" fica */
 @media (max-width: 559px) { .so-largo { display: none; } }
 /* 360-400px: com "Site novo" (mais longo que o antigo "Sites") a linha
    passava 9px da borda; aperta os vãos, não a letra */

@@ -86,7 +86,7 @@ const passos = [
       <header v-reveal class="cab">
         <div>
           <p class="sec-rotulo">a prévia · como funciona</p>
-          <h2 id="pv-h" class="sec-h2">Escreva o nome do seu negócio na barra.</h2>
+          <h2 id="pv-h" class="sec-h2">Escreva o nome do seu negócio <span class="tom">na barra.</span></h2>
         </div>
         <p class="cab-p">É assim que a prévia chega: o seu site funcionando num link. Gostou, paga e eu publico. Se não, não deve nada.</p>
       </header>

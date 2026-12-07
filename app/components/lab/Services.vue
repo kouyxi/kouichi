@@ -1,22 +1,10 @@
 <script setup lang="ts">
 import { waLink } from '~/data/contato'
 
-// A caixa do Google tinha cara de campo e não digitava; virou botão que copia
-// a busca, para colar no Google do celular (27/11/2026).
-const BUSCA = 'site:seudominio.com.br aposta'
-const copiado = ref(false)
-async function copiarBusca() {
-  try {
-    await navigator.clipboard.writeText(BUSCA)
-    copiado.value = true
-    setTimeout(() => { copiado.value = false }, 1800)
-  } catch { /* sem permissão de área de transferência: a busca segue legível */ }
-}
-
 // Preço (07/12/2026, home B, ref. Human Academy): um cartão só para o site
-// novo, dividido como o de preço da Human (painel com luz à esquerda, valor e
-// botão à direita), e a limpeza num cartão menor embaixo. Textos e valores
-// são os mesmos do vault.
+// novo, dividido como o de preço da Human (painel azul riscado à esquerda,
+// valor e botão à direita). A limpeza saiu do site em 07/12/2026 (decisão
+// dele, por agora). Textos e valores são os mesmos do vault.
 //
 // Serviços v4 (27/11/2026). Histórico: v1 confusa (três botões, a limpeza
 // maior que a oferta); v2 empilhada, alta demais; v3 lado a lado com o bloco
@@ -40,51 +28,62 @@ async function copiarBusca() {
 //   dono de negócio, é a mensalidade. "Sem mensalidade" é verdade (vai ao ar
 //   em link grátis; domínio próprio é à parte).
 // - Efeito de posse: o botão pede a prévia com o nome do negócio dele.
-// - Limpeza: o teste que ele faz sozinho em 10 segundos (a dúvida vira
-//   certeza antes de falar comigo) e o grátis no primeiro passo.
 const waSite = waLink('Oi, Kouichi! Queria a prévia do site do meu negócio. Meu negócio é ')
 const waMaior = waLink('Oi, Kouichi! Queria um site com mais de 5 páginas. Meu negócio é ')
-const waInvadido = waLink('Oi, Kouichi! Queria o diagnóstico grátis do meu site. O endereço é ')
 
-// v5: cada item abre com o fato em negrito (a pessoa lê só o começo) e
-// fecha com o detalhe em cinza.
-const inclui = [
-  { f: 'No ar em 5 a 15 dias úteis', d: '' },
-  { f: 'Feito para o celular,', d: 'com o WhatsApp sempre à vista' },
-  { f: 'Até 5 páginas', d: 'e duas rodadas de ajuste' },
-  { f: 'Sem mensalidade obrigatória.', d: 'Domínio próprio é à parte, se quiser' }
-]
-const limpezaInclui = [
-  { f: 'Diagnóstico grátis,', d: 'sem acesso ao site' },
-  { f: 'Você só paga', d: 'depois de ver o site limpo' },
-  { f: 'Voltou em até 90 dias?', d: 'Limpo de novo' }
-]
+// Bento (07/12/2026, ref. "o que vem no Academy Plus" da Human): o que vem no
+// site, um cartão por fato, de tamanhos e papéis diferentes, com o nome no
+// vão do meio. Desalinhado de propósito: a coluna da esquerda quebra numa
+// altura, as outras duas em outra. Tudo aqui está nas Dúvidas e no vault.
+const bento = [
+  { id: 'prazo', ic: 'relogio', t: 'No ar em', tom: '5 a 15 dias úteis', d: 'depois que você aprova a prévia' },
+  { id: 'celular', ic: 'celular', t: 'Feito para o celular,', tom: 'com o WhatsApp à vista', d: 'é onde o seu cliente abre o site' },
+  { id: 'dono', ic: 'chave', t: 'O site', tom: 'é seu', d: 'domínio no seu nome, arquivos seus no fim' },
+  { id: 'paginas', ic: 'paginas', t: 'Até 5 páginas', tom: 'e duas rodadas de ajuste', d: 'uma na página inicial, outra no resto' },
+  { id: 'mensal', ic: 'zero', t: 'Sem mensalidade', tom: 'obrigatória', d: 'vai ao ar num link grátis' },
+  { id: 'contrato', ic: 'contrato', t: 'Contrato', tom: 'e recibo', d: 'contrato em PDF, recibo de cada Pix' }
+] as const
 
 </script>
 
 <template>
   <section id="servicos" class="sv sec claro" aria-labelledby="sv-h">
     <div class="sec-in">
-      <header v-reveal class="cab">
-        <div>
-          <p class="sec-rotulo">preço</p>
-          <h2 id="sv-h" class="sec-h2">Um site que leva o cliente direto para o seu WhatsApp.</h2>
-        </div>
-        <p class="cab-p">O preço está aqui, sem orçamento escondido. Você só paga depois de ver a prévia.</p>
+      <header v-reveal class="sv-cab">
+        <p class="sec-rotulo">o que vem no site</p>
+        <h2 id="sv-h" class="sec-h2">Um site que leva o cliente <span class="tom">direto para o seu WhatsApp.</span></h2>
       </header>
 
+      <ul class="bento">
+        <li v-for="(b, i) in bento" :key="b.id" v-reveal="{ delay: i * 70 }" class="bt" :class="`bt-${b.id}`">
+          <svg class="bt-ic" viewBox="0 0 24 24" aria-hidden="true">
+            <template v-if="b.ic === 'relogio'"><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></template>
+            <template v-else-if="b.ic === 'celular'"><rect x="7" y="3" width="10" height="18" rx="2.5" /><path d="M11 17.5h2" /></template>
+            <template v-else-if="b.ic === 'chave'"><circle cx="8.5" cy="12" r="3.5" /><path d="M12 12h8.5M17.5 12v3M20.5 12v2" /></template>
+            <template v-else-if="b.ic === 'paginas'"><rect x="5" y="5" width="11" height="14" rx="1.5" /><path d="M8 3h9.5A1.5 1.5 0 0 1 19 4.5V17" /></template>
+            <template v-else-if="b.ic === 'zero'"><rect x="3.5" y="6" width="17" height="12" rx="2" /><path d="M3.5 10h17M7 14.5h4" /></template>
+            <template v-else><path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10A.5.5 0 0 1 7 20z" /><path d="M14 3.5V8h4M9.5 12.5h5M9.5 16h3" /></template>
+          </svg>
+          <p class="bt-t">{{ b.t }} <span class="tom">{{ b.tom }}</span></p>
+          <p class="bt-d">{{ b.d }}</p>
+        </li>
+        <li class="bt-marca" aria-hidden="true"><KStudio class="bt-logo" /></li>
+      </ul>
+
+      <!-- o cartão de preço da Human: painel azul riscado com a frase, e o
+           valor do outro lado, com a moeda "prévia grátis" por cima -->
       <article id="site-novo" v-reveal class="sv-card placa" aria-labelledby="sv-site-h">
         <div class="sv-luz">
-          <p class="sv-tag">site novo · até 5 páginas</p>
-          <h3 id="sv-site-h" class="sv-luz-h">Você vê pronto, aprova e só então paga.</h3>
-          <ul class="sv-inclui">
-            <li v-for="i in inclui" :key="i.f"><b>{{ i.f }}</b> {{ i.d }}</li>
-          </ul>
+          <KStudio class="sv-logo" aria-hidden="true" />
+          <h3 id="sv-site-h" class="sv-luz-h">Você vê pronto, aprova <span class="tom">e só então paga.</span></h3>
         </div>
 
         <div class="sv-preco">
           <p class="sv-escassez">preço de começo · até o 5º cliente</p>
-          <p class="sv-valor">R$&nbsp;600</p>
+          <div class="sv-valor-linha">
+            <p class="sv-valor">R$&nbsp;600</p>
+            <img class="sv-moeda" src="/img/icones/selo-previa.webp" alt="" width="320" height="320" loading="lazy" decoding="async" />
+          </div>
           <p class="sv-preco-sub">em 2× no Pix: metade quando aprova a prévia, metade antes de ir ao ar. Depois do 5º cliente, a partir de <b>R$ 900</b>.</p>
           <a :href="waSite" target="_blank" rel="noopener" data-track="wa_plano_ate_5_paginas" class="botao sv-cta">Ver minha prévia</a>
           <p class="sv-garantia"><span class="pulso" aria-hidden="true" /><span><strong>Não gostou da prévia? Não paga.</strong> A prévia é grátis.</span></p>
@@ -95,129 +94,130 @@ const limpezaInclui = [
           </p>
         </div>
       </article>
-
-      <!-- Segundo serviço. Sem medo, sem pressa, sem nome de casa de aposta:
-           o dono chega desconfiado, e o que convence é conferir sozinho e
-           pagar depois de ver limpo. -->
-      <article id="site-invadido" v-reveal="{ delay: 100 }" class="sv-inv" aria-labelledby="sv-inv-h">
-        <div class="sv-inv-txt">
-          <p class="sv-tag">site invadido · wordpress</p>
-          <h3 id="sv-inv-h" class="sv-inv-h">Página de aposta no Google com o nome do seu site? É invasão, e eu limpo.</h3>
-          <p class="sv-inv-p">Confira em 10 segundos, colando isto no Google:</p>
-          <button type="button" class="sv-busca" data-track="copiar_busca" @click="copiarBusca">
-            <LabGoogleG :size="16" />
-            <code>{{ BUSCA }}</code>
-            <span class="sv-copiar" aria-live="polite">{{ copiado ? 'Copiado ✓' : 'Copiar' }}</span>
-          </button>
-        </div>
-        <div class="sv-inv-lado">
-          <p class="sv-inv-valor"><strong>R$&nbsp;300</strong> por site, até a 5ª limpeza · depois, R$ 450</p>
-          <ul class="sv-inclui sv-inclui-inv">
-            <li v-for="i in limpezaInclui" :key="i.f"><b>{{ i.f }}</b> {{ i.d }}</li>
-          </ul>
-          <a :href="waInvadido" target="_blank" rel="noopener" data-track="wa_invadido" class="sv-cta-inv">Pedir diagnóstico grátis</a>
-          <p class="sv-nota">Autorização por escrito antes de qualquer acesso. <a href="#faq-invadido">Passo a passo e garantia</a></p>
-        </div>
-      </article>
     </div>
   </section>
 </template>
 
 <style scoped>
 .sv .sec-in { gap: var(--sp-3); }
-.sv .cab { margin-bottom: var(--sp-2); }
-.sv-tag { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--lab-dim); }
-.sv-inclui { display: grid; gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
-.sv-inclui li { position: relative; padding-left: 1.4rem; line-height: 1.45; color: var(--lab-dim); }
-.sv-inclui li::before { content: ''; position: absolute; left: 0; top: 0.5em; width: 7px; height: 7px; border-radius: 1px; background: var(--lab-accent); }
-.sv-inclui b { font-weight: 500; color: var(--lab-fg); }
+.sv-cab { display: grid; justify-items: center; gap: var(--sp-2); margin-bottom: var(--sp-3); text-align: center; }
+.sv-cab .sec-h2 { max-width: 20ch; }
 
-/* ---------- site novo: o cartão dividido ---------- */
-.sv-card { display: grid; padding: 0; overflow: hidden; }
-@media (min-width: 900px) { .sv-card { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
-/* o painel da luz: a placa com a luz gelo mais forte, vinda do canto */
-.sv-luz {
+/* ---------- bento ---------- */
+.bento { display: grid; gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
+.bt {
+  position: relative;
+  overflow: hidden;
   display: grid;
   align-content: space-between;
-  gap: var(--sp-4);
+  justify-items: center;
+  gap: 1.25rem;
+  min-height: 11rem;
+  padding: 1.5rem 1.25rem;
+  border-radius: 16px;
+  text-align: center;
+  background: var(--lab-surface);
+  box-shadow: 0 0 0 1px var(--lab-line), 0 20px 40px -30px rgb(7 8 15 / 0.3);
+}
+.bt-ic { width: 1.6rem; height: 1.6rem; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.bt-t { font-size: clamp(1.35rem, 2.1vw, 1.75rem); line-height: 1.12; letter-spacing: -0.025em; text-wrap: balance; max-width: 16ch; }
+.bt-d { font-size: 0.875rem; color: var(--lab-dim); max-width: 26ch; }
+
+/* papéis diferentes: dois noite, os outros claros de luz diferente */
+.bt-prazo, .bt-paginas {
+  --lab-fg: #F3F0EE;
+  --lab-dim: #9DA1AE;
+  --lab-tom: #8E9DB3;
+  color: var(--lab-fg);
+  box-shadow: inset 0 1px 0 rgb(243 240 238 / 0.08), 0 24px 48px -28px rgb(7 8 15 / 0.6);
+}
+.bt-prazo {
+  background:
+    radial-gradient(90% 60% at 50% 115%, rgb(169 200 216 / 0.38), transparent 70%),
+    linear-gradient(170deg, #141A30, #0B0E19 70%);
+}
+.bt-paginas {
+  background:
+    repeating-linear-gradient(90deg, rgb(243 240 238 / 0.035) 0 1px, transparent 1px 8px),
+    radial-gradient(120% 45% at 50% 105%, rgb(120 150 235 / 0.5), transparent 70%),
+    linear-gradient(180deg, #10163A, #1D2A66);
+}
+.bt-celular { background: radial-gradient(80% 90% at 85% 0%, #D6E8F1, transparent 70%), #EEF4F7; }
+.bt-dono { background: radial-gradient(90% 80% at 10% 0%, #E2D5F4, transparent 70%), #F3EEFA; }
+.bt-contrato { background: radial-gradient(90% 90% at 100% 100%, #F6E3EE, transparent 70%), #FBFAF8; }
+.bt-marca { display: none; }
+
+@media (min-width: 900px) {
+  .bento {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr) minmax(0, 1fr);
+    grid-template-rows: repeat(7, 3.4rem);
+    grid-template-areas:
+      'prazo celular dono'
+      'prazo celular dono'
+      'prazo celular dono'
+      'prazo marca paginas'
+      'mensal marca paginas'
+      'mensal contrato paginas'
+      'mensal contrato paginas';
+  }
+  .bt { min-height: 0; }
+  .bt-prazo { grid-area: prazo; }
+  .bt-celular { grid-area: celular; }
+  .bt-dono { grid-area: dono; }
+  .bt-paginas { grid-area: paginas; }
+  .bt-mensal { grid-area: mensal; }
+  .bt-contrato { grid-area: contrato; }
+  .bt-marca { grid-area: marca; display: grid; place-items: center; }
+  .bt-logo { width: min(15rem, 80%); height: auto; color: var(--lab-fg); }
+}
+
+/* ---------- o cartão de preço ---------- */
+.sv-card { display: grid; padding: 0; overflow: hidden; margin-top: var(--sp-4); border-radius: 18px; }
+@media (min-width: 900px) { .sv-card { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
+.sv-luz {
+  position: relative;
+  display: grid;
+  align-content: space-between;
+  gap: var(--sp-5);
+  min-height: 18rem;
   padding: clamp(1.5rem, 3.5vw, 3rem);
   background:
-    radial-gradient(70% 90% at 88% 8%, rgb(169 200 216 / 0.32), transparent 70%),
-    linear-gradient(160deg, #1C2546, #0E1222 75%);
+    repeating-linear-gradient(90deg, rgb(243 240 238 / 0.04) 0 1px, transparent 1px 8px),
+    radial-gradient(70% 55% at 15% 105%, rgb(169 200 216 / 0.55), transparent 70%),
+    radial-gradient(50% 40% at 90% 0%, rgb(176 152 232 / 0.25), transparent 70%),
+    linear-gradient(175deg, #23306A, #141B3D);
 }
-.sv-luz-h { font-size: clamp(1.7rem, 3vw, 2.5rem); font-weight: 400; line-height: 1.06; letter-spacing: -0.03em; max-width: 18ch; text-wrap: balance; }
+.sv-logo { width: 9.5rem; height: auto; color: var(--lab-fg); }
+.sv-luz-h { font-size: clamp(2rem, 3.4vw, 3rem); font-weight: 400; line-height: 1.04; letter-spacing: -0.035em; max-width: 12ch; text-wrap: balance; }
 .sv-preco { display: grid; align-content: start; gap: 1rem; padding: clamp(1.5rem, 3.5vw, 3rem); }
 .sv-escassez { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--lab-dim); }
+.sv-valor-linha { position: relative; justify-self: start; }
 .sv-valor {
-  font-size: clamp(3.4rem, 6vw, 5rem);
+  font-size: clamp(3.6rem, 7vw, 6rem);
   font-weight: 520;
   font-stretch: 118%;
   line-height: 0.95;
   letter-spacing: -0.03em;
   color: #F6ED99;
 }
-.sv-preco-sub { font-size: 0.875rem; line-height: 1.5; color: var(--lab-dim); }
+/* a moeda sobre o fim do número, como o "70% OFF" da Human */
+.sv-moeda {
+  position: absolute;
+  top: -2.4rem;
+  right: -5.6rem;
+  width: clamp(5rem, 8vw, 6.5rem);
+  height: auto;
+  rotate: 10deg;
+  filter: drop-shadow(0 12px 18px rgb(0 0 0 / 0.5));
+  pointer-events: none;
+}
+.sv-preco-sub { max-width: 46ch; font-size: 0.875rem; line-height: 1.5; color: var(--lab-dim); }
 .sv-preco-sub b { font-weight: 500; color: var(--lab-fg); }
-.sv-cta { width: 100%; margin-top: 0.5rem; }
+.sv-cta { width: 100%; max-width: 26rem; margin-top: 0.5rem; }
 .sv-garantia { display: flex; align-items: baseline; gap: 0.6rem; font-size: 0.92rem; color: var(--lab-dim); }
 .sv-garantia .pulso { transform: translateY(-1px); }
 .sv-garantia strong { font-weight: 500; color: var(--lab-fg); }
 .sv-extra { padding-top: 1rem; border-top: 1px solid var(--lab-line-2); font-size: 0.875rem; color: var(--lab-dim); }
 .sv-extra a { color: var(--lab-fg); font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
-
-/* ---------- limpeza: o cartão menor ---------- */
-/* papel claro, não placa: os dois cartões de preço não podem ser iguais */
-.sv-inv {
-  display: grid;
-  gap: var(--sp-4);
-  padding: clamp(1.5rem, 3vw, 2.5rem);
-  border-radius: 12px;
-  background: var(--lab-surface);
-  box-shadow: 0 0 0 1px var(--lab-line), 0 24px 48px -32px rgb(7 8 15 / 0.35);
-}
-@media (min-width: 900px) { .sv-inv { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
-.sv-inv-txt { display: grid; gap: 0.9rem; align-content: start; }
-.sv-inv-h { font-size: var(--t-h3); font-weight: 400; line-height: 1.12; letter-spacing: -0.025em; max-width: 26ch; text-wrap: balance; }
-.sv-inv-p { color: var(--lab-dim); }
-.sv-inv-lado { display: grid; gap: 1rem; align-content: start; justify-items: start; }
-.sv-inv-valor { font-size: 0.875rem; color: var(--lab-dim); }
-.sv-inv-valor strong { display: block; margin-bottom: 0.2rem; font-size: 2rem; font-weight: 500; letter-spacing: -0.02em; color: var(--lab-fg); }
-.sv-cta-inv {
-  display: inline-flex;
-  align-items: center;
-  min-height: 3rem;
-  padding: 0 1.4rem;
-  border-radius: 8px;
-  background: var(--lab-act);
-  color: var(--lab-act-ink);
-  font-weight: 500;
-  transition: background-color 0.2s ease-out;
-}
-.sv-cta-inv:hover { background: var(--lab-act-hover); }
-.sv-nota { font-size: 0.85rem; color: var(--lab-dim); }
-.sv-nota a { color: var(--lab-fg); text-decoration: underline; text-underline-offset: 4px; }
-
-.sv-busca {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-  width: 100%;
-  max-width: 30rem;
-  padding: 0.7rem 0.8rem 0.7rem 1rem;
-  border: 1px solid var(--lab-line-2);
-  border-radius: 8px;
-  background: var(--lab-bg);
-  color: var(--lab-dim);
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-  transition: border-color 0.2s ease-out;
-}
-.sv-busca:hover { border-color: var(--lab-accent); }
-.sv-busca code { flex: 1; min-width: 0; font-family: var(--font-mono); font-size: 0.875rem; color: var(--lab-fg); overflow-wrap: break-word; }
-.sv-copiar { flex: none; padding: 0.3rem 0.7rem; border-radius: 4px; background: color-mix(in srgb, var(--lab-accent) 12%, transparent); color: var(--lab-accent); font-size: 0.8rem; font-weight: 500; }
-@media (max-width: 420px) {
-  .sv-busca { gap: 0.5rem; padding: 0.65rem 0.75rem; }
-  .sv-busca code { font-size: 0.85rem; }
-}
+@media (max-width: 899px) { .sv-moeda { top: -2.6rem; right: -4.4rem; } }
 </style>

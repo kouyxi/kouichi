@@ -13,7 +13,7 @@ const title = 'Kouichi | Criação de sites em Goiânia, com prévia grátis'
 // o valor: quando o preço de começo acabar, este texto continua certo.
 // 155 caracteres, perto do que o Google mostra sem cortar.
 const description =
-  'Site novo e limpeza de site invadido por páginas de aposta, pra clínica, escritório e prestador de serviço em Goiânia. Preço no site, conversa no WhatsApp.'
+  'Site pra clínica, pet shop, escritório e prestador de serviço em Goiânia. Você vê a prévia com o nome do seu negócio antes de pagar. Preço no site.'
 // JPEG: é foto, e o WhatsApp costuma descartar imagem acima de ~300 KB.
 // O nome muda a cada imagem nova (og.png → og.jpg → og-v2.jpg → og-v3.jpg, 07/12/2026):
 // força WhatsApp e Facebook a buscarem a nova em vez do cache.
@@ -83,20 +83,18 @@ useHead({
               addressCountry: 'BR'
             },
             serviceType: [
-              'Criação de sites e landing pages focados em conversão',
-              'Limpeza e recuperação de sites invadidos'
+              'Criação de sites e landing pages focados em conversão'
             ],
             knowsLanguage: 'pt-BR',
-            // a faixa publicada: R$ 300 (limpeza, preço de começo) até R$ 900 (site, depois do 5º)
-            priceRange: 'R$ 300 a R$ 900',
+            // a faixa publicada: R$ 600 (preço de começo) até R$ 900 (depois do 5º)
+            priceRange: 'R$ 600 a R$ 900',
             founder: { '@type': 'Person', name: nomeCompleto, alternateName: 'Kouichi' },
             hasOfferCatalog: {
               '@type': 'OfferCatalog',
               name: 'Serviços',
               itemListElement: [
                 { '@type': 'Offer', price: '600', priceCurrency: 'BRL', itemOffered: { '@type': 'Service', name: 'Site de até 5 páginas' } },
-                { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Site com mais de 5 páginas' } },
-                { '@type': 'Offer', price: '300', priceCurrency: 'BRL', itemOffered: { '@type': 'Service', name: 'Limpeza de site invadido', url: `${siteUrl}/#site-invadido` } }
+                { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Site com mais de 5 páginas' } }
               ]
             }
           },
@@ -208,6 +206,8 @@ onMounted(() => {
   --lab-sinal: #8EE3C0;
   /* citrino: só número no escuro, um por tela */
   --lab-marca: #F6ED99;
+  /* o segundo tom do título (ref. Human: branco + cinza azulado) */
+  --lab-tom: #8E9DB3;
   --font-papel: 'Mona Sans Variable', 'Mona Sans', system-ui, sans-serif;
   --font-mono: 'Monaspace Neon', ui-monospace, monospace;
   --font-body: var(--font-papel);
@@ -254,6 +254,7 @@ onMounted(() => {
   --lab-act: #07080F;
   --lab-act-ink: #F3F0EE;
   --lab-act-hover: #1C2546;
+  --lab-tom: #737885;
 }
 
 /* Papel lilás (era o capítulo laranja): leitura, com a tinta lilás. */
@@ -267,6 +268,7 @@ onMounted(() => {
   --lab-accent-txt: #685282;
   --lab-line: rgba(7, 8, 15, 0.12);
   --lab-line-2: rgba(7, 8, 15, 0.26);
+  --lab-tom: #74688E;
   --lab-act: #07080F;
   --lab-act-ink: #F3F0EE;
   --lab-act-hover: #1C2546;
@@ -287,7 +289,26 @@ onMounted(() => {
   --lab-act-ink: #07080F;
   --lab-act-hover: #BBD5E2;
   --lab-sinal: #8EE3C0;
+  --lab-tom: #8E9DB3;
 }
+
+/* Azul (07/12/2026, ref. o capítulo azul da Human): uma seção inteira em
+   aço-noite aceso, a luz gelo vindo de cima. Não é campo chapado: é luz. */
+.lab .cap-azul {
+  --lab-bg: #1A2350;
+  --lab-fg: #F3F0EE;
+  --lab-dim: #B4BED3;
+  --lab-tom: #A3B4D6;
+  --lab-line: rgb(243 240 238 / 0.12);
+  --lab-line-2: rgb(243 240 238 / 0.22);
+  background:
+    radial-gradient(60% 55% at 72% 0%, rgb(169 200 216 / 0.35), transparent 70%),
+    radial-gradient(45% 50% at 8% 100%, rgb(176 152 232 / 0.22), transparent 70%),
+    linear-gradient(175deg, #23306A, #141B3D) !important;
+}
+
+/* o segundo tom do título: a parte que completa a frase, mais apagada */
+.lab .tom { color: var(--lab-tom); }
 
 /* Placa (07/12/2026, ref. Human): a superfície dos cartões. Aço-noite no
    alto, sumindo no noite, com a luz gelo vindo do canto e um fio de luz na

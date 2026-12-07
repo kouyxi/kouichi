@@ -5,9 +5,10 @@
 // 27/11/2026: dois grupos; prazo do site novo é 5 a 15 dias úteis (decisão
 // dele); o invadido virou passos curtos e a parte de loja virtual/hospedagem
 // foi para uma pergunta própria.
+// 07/12/2026: o site invadido saiu do site inteiro, por agora (decisão dele).
 export interface Faq {
   id: string
-  grupo: 'novo' | 'invadido'
+  grupo: 'novo'
   q: string
   a: string
   passos?: string[]
@@ -15,8 +16,7 @@ export interface Faq {
 }
 
 export const grupos = [
-  { id: 'novo', t: 'Site novo' },
-  { id: 'invadido', t: 'Site invadido' }
+  { id: 'novo', t: 'Site novo' }
 ] as const
 
 export const faqs: Faq[] = [
@@ -74,26 +74,6 @@ export const faqs: Faq[] = [
     grupo: 'novo',
     q: 'Já tenho site. Dá pra melhorar em vez de refazer?',
     a: 'Às vezes dá, e sai bem mais barato. Me manda o link. Já falei "não precisa refazer" pra quem veio querendo pagar.'
-  },
-  {
-    id: 'invadido',
-    grupo: 'invadido',
-    q: 'Meu site apareceu no Google com páginas que eu não criei. Você resolve?',
-    a: 'Resolvo, em site WordPress (não sabe se o seu é? Me manda o link que eu vejo). R$ 300 por site, preço de começo até a 5ª limpeza. Depois, R$ 450.',
-    passos: [
-      'Diagnóstico grátis, sem precisar de acesso ao site.',
-      'Você autoriza por escrito.',
-      'Backup, limpeza, troca de senhas e atualização do que estava aberto.',
-      'Peço ao Google para revisar o site.',
-      'Você confere as páginas de aposta dando "página não encontrada" e o teste ao vivo do Google mostrando o site limpo. Aí paga, no Pix.'
-    ],
-    nota: 'Garantia: se voltar em até 90 dias, limpo de novo sem custo. Não vale se a nova invasão vier de plugin instalado depois, senha repassada ou falha da hospedagem.'
-  },
-  {
-    id: 'invadido-outros',
-    grupo: 'invadido',
-    q: 'E se for loja virtual ou mais de um site?',
-    a: 'Loja virtual, mais de um site ou invasão que vem da hospedagem: aviso o valor antes de seguir. Muita hospedagem também oferece limpeza, vale comparar.'
   }
 ]
 
