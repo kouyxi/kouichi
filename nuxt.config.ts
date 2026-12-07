@@ -3,7 +3,10 @@ export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
   modules: ['@nuxt/fonts'],
-  css: ['~/assets/css/main.css'],
+  // Manual v2 (07/12/2026): Mona Sans variável (largura 75 a 125) e
+  // Monaspace Neon 400 nos rótulos, do Fontsource, servidas daqui mesmo.
+  // O unicode-range faz o navegador baixar só o recorte latino.
+  css: ['@fontsource-variable/mona-sans/wdth.css', '@fontsource/monaspace-neon/400.css', '~/assets/css/main.css'],
 
   // Static site: prerender everything to HTML → served from CDN, zero cold-start.
   ssr: true,
@@ -28,21 +31,19 @@ export default defineNuxtConfig({
       // Título da home. Um peso só: a hierarquia vem de tamanho e cor.
       // Pré-carregada, junto com a do corpo: no 4G as duas chegavam ~1,8 s e
       // o topo trocava de letra na frente da pessoa. São dois arquivos, 40 KB.
-      { name: 'Young Serif', provider: 'google', weights: [400], preload: true },
+      { name: 'Young Serif', provider: 'google', weights: [400] },
       // Fraunces fica só pelo /lab, que é a versão de controle.
       { name: 'Fraunces', provider: 'google', weights: [400, 500, 600, 700, 900], styles: ['normal', 'italic'] },
       // Só o /lab usa. Sem pré-carga (27/11/2026): a home baixava 22 KB dela à toa.
       { name: 'Space Grotesk', provider: 'google', weights: [400, 500, 600, 700] },
       // Topo v1 (27/11/2026): Geist no texto e na interface do topo, a Mono nos rótulos; título em Young Serif.
       // Só normal: o itálico era pré-carregado (31 KB) e nenhuma página usa.
-      { name: 'Geist', provider: 'google', weights: [300, 400, 500], styles: ['normal'], preload: true },
+      { name: 'Geist', provider: 'google', weights: [300, 400, 500], styles: ['normal'] },
       { name: 'Geist Mono', provider: 'google', weights: [400, 500] },
       // A letra da toalha, só no exemplo Pet shop do topo (28/11/2026). Três pesos, sem pré-carga.
       { name: 'Figtree', provider: 'google', weights: [600, 800, 900] },
       // A letra da Matiz, só no exemplo Dentista do topo (29/11/2026). Sem pré-carga.
-      { name: 'General Sans', provider: 'fontshare', weights: [500, 600] },
-      // Assinatura do Quem faz (27/11/2026). Só ali, abaixo da dobra, sem pré-carga.
-      { name: 'Mrs Saint Delafield', provider: 'google', weights: [400] }
+      { name: 'General Sans', provider: 'fontshare', weights: [500, 600] }
     ]
   },
 
@@ -71,18 +72,6 @@ export default defineNuxtConfig({
   // no cache por um ano (/_nuxt/* é immutable no _headers).
   features: {
     inlineStyles: false
-  },
-
-  hooks: {
-    // A física do rodapé (matter-js, 27 KB comprimidos) só deve baixar quando
-    // o rodapé chega perto (Pe.vue). O Nuxt punha um <link rel="prefetch">
-    // para ela em toda página, e ela vinha junto com as imagens do topo.
-    'build:manifest'(manifest) {
-      for (const id in manifest) {
-        // a chave é o nome do arquivo (_BuoE_Mqi.js); o pacote só aparece em name
-        if (manifest[id]!.name === 'matter') manifest[id]!.prefetch = false
-      }
-    }
   },
 
   app: {
