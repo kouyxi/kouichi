@@ -2,8 +2,8 @@
 import { waLink } from '~/data/contato'
 
 // Preço (07/12/2026, home B, ref. Human Academy): um cartão só para o site
-// novo, dividido como o de preço da Human (painel azul riscado à esquerda,
-// valor e botão à direita). A limpeza saiu do site em 07/12/2026 (decisão
+// novo, em duas metades (o símbolo em 3D com a frase à esquerda, valor e
+// botão à direita). A limpeza saiu do site em 07/12/2026 (decisão
 // dele, por agora). Textos e valores são os mesmos do vault.
 //
 // Serviços v4 (27/11/2026). Histórico: v1 confusa (três botões, a limpeza
@@ -31,9 +31,8 @@ import { waLink } from '~/data/contato'
 const waSite = waLink('Oi, Kouichi! Queria a prévia do site do meu negócio. Meu negócio é ')
 const waMaior = waLink('Oi, Kouichi! Queria um site com mais de 5 páginas. Meu negócio é ')
 
-// Bento (07/12/2026, ref. "o que vem no Academy Plus" da Human): o que vem no
-// site, um cartão por fato, de tamanhos e papéis diferentes, com o nome no
-// vão do meio. Desalinhado de propósito: a coluna da esquerda quebra numa
+// Bento (07/12/2026): o que vem no site, um cartão por fato, de tamanhos e
+// papéis diferentes (só cores do manual), com a assinatura da marca no vão do meio. Desalinhado de propósito: a coluna da esquerda quebra numa
 // altura, as outras duas em outra. Tudo aqui está nas Dúvidas e no vault.
 const bento = [
   { id: 'prazo', ic: 'relogio', t: 'No ar em', tom: '5 a 15 dias úteis', d: 'depois que você aprova a prévia' },
@@ -67,23 +66,24 @@ const bento = [
           <p class="bt-t">{{ b.t }} <span class="tom">{{ b.tom }}</span></p>
           <p class="bt-d">{{ b.d }}</p>
         </li>
-        <li class="bt-marca" aria-hidden="true"><KStudio class="bt-logo" /></li>
+        <li class="bt-vao"><p class="bt-vao-t">Veja antes. <span class="tom">Pague depois.</span></p></li>
       </ul>
 
-      <!-- o cartão de preço da Human: painel azul riscado com a frase, e o
-           valor do outro lado, com a moeda "prévia grátis" por cima -->
-      <article id="site-novo" v-reveal class="sv-card placa" aria-labelledby="sv-site-h">
+      <!-- cartão de preço: o símbolo em 3D com a frase de um lado, o valor
+           do outro -->
+      <article id="site-novo" class="sv-card placa" data-sobe aria-labelledby="sv-site-h">
         <div class="sv-luz">
-          <KStudio class="sv-logo" aria-hidden="true" />
+          <picture class="sv-3d" aria-hidden="true">
+            <source type="image/avif" srcset="/img/marca/topo-3d-900.avif" />
+            <img src="/img/marca/topo-3d-900.webp" alt="" width="900" height="506" loading="lazy" decoding="async" data-parallax="7" />
+          </picture>
           <h3 id="sv-site-h" class="sv-luz-h">Você vê pronto, aprova <span class="tom">e só então paga.</span></h3>
+          <KStudio class="sv-logo" aria-hidden="true" />
         </div>
 
         <div class="sv-preco">
           <p class="sv-escassez">preço de começo · até o 5º cliente</p>
-          <div class="sv-valor-linha">
-            <p class="sv-valor">R$&nbsp;600</p>
-            <img class="sv-moeda" src="/img/icones/selo-previa.webp" alt="" width="320" height="320" loading="lazy" decoding="async" />
-          </div>
+          <p class="sv-valor">R$&nbsp;600</p>
           <p class="sv-preco-sub">em 2× no Pix: metade quando aprova a prévia, metade antes de ir ao ar. Depois do 5º cliente, a partir de <b>R$ 900</b>.</p>
           <a :href="waSite" target="_blank" rel="noopener" data-track="wa_plano_ate_5_paginas" class="botao sv-cta">Ver minha prévia</a>
           <p class="sv-garantia"><span class="pulso" aria-hidden="true" /><span><strong>Não gostou da prévia? Não paga.</strong> A prévia é grátis.</span></p>
@@ -123,29 +123,29 @@ const bento = [
 .bt-t { font-size: clamp(1.35rem, 2.1vw, 1.75rem); line-height: 1.12; letter-spacing: -0.025em; text-wrap: balance; max-width: 16ch; }
 .bt-d { font-size: 0.875rem; color: var(--lab-dim); max-width: 26ch; }
 
-/* papéis diferentes: dois noite, os outros claros de luz diferente */
+/* papéis diferentes, todos do manual: noite, aço-noite, papel gelo, papel
+   lilás e pérola; a luz de cada um é a cor clara da mesma família */
 .bt-prazo, .bt-paginas {
   --lab-fg: #F3F0EE;
-  --lab-dim: #9DA1AE;
-  --lab-tom: #8E9DB3;
+  --lab-dim: rgb(201 205 214 / 0.75);
+  --lab-tom: rgb(201 205 214 / 0.55);
   color: var(--lab-fg);
   box-shadow: inset 0 1px 0 rgb(243 240 238 / 0.08), 0 24px 48px -28px rgb(7 8 15 / 0.6);
 }
-.bt-prazo {
-  background:
-    radial-gradient(90% 60% at 50% 115%, rgb(169 200 216 / 0.38), transparent 70%),
-    linear-gradient(170deg, #141A30, #0B0E19 70%);
+.bt-prazo { background: radial-gradient(90% 60% at 50% 115%, rgb(169 200 216 / 0.3), transparent 70%), #07080F; }
+.bt-paginas { background: radial-gradient(100% 55% at 50% 110%, rgb(211 196 231 / 0.3), transparent 70%), #1C2546; }
+.bt-celular { background: radial-gradient(80% 90% at 85% 0%, rgb(169 200 216 / 0.45), transparent 70%), #E8F2F7; }
+.bt-dono { background: radial-gradient(90% 80% at 10% 0%, rgb(211 196 231 / 0.7), transparent 70%), #EBE2F7; }
+.bt-contrato { background: radial-gradient(90% 90% at 100% 100%, rgb(244 191 220 / 0.35), transparent 70%), #F3F0EE; }
+.bt-vao { display: none; }
+
+/* passar o mouse: o cartão sobe um pouco e o ícone gira de leve */
+.bt { transition: opacity 0.9s ease-out, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.6s ease-out; }
+.bt-ic { transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+@media (hover: hover) {
+  .bt:hover { transform: translateY(-6px); box-shadow: 0 0 0 1px var(--lab-line), 0 30px 50px -28px rgb(7 8 15 / 0.45); }
+  .bt:hover .bt-ic { transform: translateY(-3px) rotate(-8deg) scale(1.1); }
 }
-.bt-paginas {
-  background:
-    repeating-linear-gradient(90deg, rgb(243 240 238 / 0.035) 0 1px, transparent 1px 8px),
-    radial-gradient(120% 45% at 50% 105%, rgb(120 150 235 / 0.5), transparent 70%),
-    linear-gradient(180deg, #10163A, #1D2A66);
-}
-.bt-celular { background: radial-gradient(80% 90% at 85% 0%, #D6E8F1, transparent 70%), #EEF4F7; }
-.bt-dono { background: radial-gradient(90% 80% at 10% 0%, #E2D5F4, transparent 70%), #F3EEFA; }
-.bt-contrato { background: radial-gradient(90% 90% at 100% 100%, #F6E3EE, transparent 70%), #FBFAF8; }
-.bt-marca { display: none; }
 
 @media (min-width: 900px) {
   .bento {
@@ -155,8 +155,8 @@ const bento = [
       'prazo celular dono'
       'prazo celular dono'
       'prazo celular dono'
-      'prazo marca paginas'
-      'mensal marca paginas'
+      'prazo vao paginas'
+      'mensal vao paginas'
       'mensal contrato paginas'
       'mensal contrato paginas';
   }
@@ -167,8 +167,8 @@ const bento = [
   .bt-paginas { grid-area: paginas; }
   .bt-mensal { grid-area: mensal; }
   .bt-contrato { grid-area: contrato; }
-  .bt-marca { grid-area: marca; display: grid; place-items: center; }
-  .bt-logo { width: min(15rem, 80%); height: auto; color: var(--lab-fg); }
+  .bt-vao { grid-area: vao; display: grid; place-items: center; text-align: center; }
+  .bt-vao-t { font-size: clamp(1.5rem, 2.3vw, 2rem); line-height: 1.1; letter-spacing: -0.03em; max-width: 14ch; }
 }
 
 /* ---------- o cartão de preço ---------- */
@@ -176,22 +176,24 @@ const bento = [
 @media (min-width: 900px) { .sv-card { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
 .sv-luz {
   position: relative;
+  overflow: hidden;
   display: grid;
   align-content: space-between;
   gap: var(--sp-5);
-  min-height: 18rem;
+  min-height: 20rem;
   padding: clamp(1.5rem, 3.5vw, 3rem);
-  background:
-    repeating-linear-gradient(90deg, rgb(243 240 238 / 0.04) 0 1px, transparent 1px 8px),
-    radial-gradient(70% 55% at 15% 105%, rgb(169 200 216 / 0.55), transparent 70%),
-    radial-gradient(50% 40% at 90% 0%, rgb(176 152 232 / 0.25), transparent 70%),
-    linear-gradient(175deg, #23306A, #141B3D);
+  background: #07080F;
 }
+/* o render do topo, recortado no símbolo; a luz dele é a do manual */
+.sv-3d { position: absolute; inset: 25% -10% -15% 0; }
+@media (min-width: 900px) { .sv-3d { inset: 25% -10% -15% -20%; } }
+.sv-3d img { width: 100%; height: 100%; object-fit: cover; object-position: 72% 45%; }
+.sv-luz::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, #07080F 20%, rgb(7 8 15 / 0) 60%); }
+.sv-luz > :not(.sv-3d) { position: relative; z-index: 1; }
 .sv-logo { width: 9.5rem; height: auto; color: var(--lab-fg); }
 .sv-luz-h { font-size: clamp(2rem, 3.4vw, 3rem); font-weight: 400; line-height: 1.04; letter-spacing: -0.035em; max-width: 12ch; text-wrap: balance; }
 .sv-preco { display: grid; align-content: start; gap: 1rem; padding: clamp(1.5rem, 3.5vw, 3rem); }
 .sv-escassez { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--lab-dim); }
-.sv-valor-linha { position: relative; justify-self: start; }
 .sv-valor {
   font-size: clamp(3.6rem, 7vw, 6rem);
   font-weight: 520;
@@ -199,17 +201,6 @@ const bento = [
   line-height: 0.95;
   letter-spacing: -0.03em;
   color: #F6ED99;
-}
-/* a moeda sobre o fim do número, como o "70% OFF" da Human */
-.sv-moeda {
-  position: absolute;
-  top: -2.4rem;
-  right: -5.6rem;
-  width: clamp(5rem, 8vw, 6.5rem);
-  height: auto;
-  rotate: 10deg;
-  filter: drop-shadow(0 12px 18px rgb(0 0 0 / 0.5));
-  pointer-events: none;
 }
 .sv-preco-sub { max-width: 46ch; font-size: 0.875rem; line-height: 1.5; color: var(--lab-dim); }
 .sv-preco-sub b { font-weight: 500; color: var(--lab-fg); }
@@ -219,5 +210,4 @@ const bento = [
 .sv-garantia strong { font-weight: 500; color: var(--lab-fg); }
 .sv-extra { padding-top: 1rem; border-top: 1px solid var(--lab-line-2); font-size: 0.875rem; color: var(--lab-dim); }
 .sv-extra a { color: var(--lab-fg); font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
-@media (max-width: 899px) { .sv-moeda { top: -2.6rem; right: -4.4rem; } }
 </style>

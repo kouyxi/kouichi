@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { waLink } from '~/data/contato'
 
-// Quem faz v4 (07/12/2026, ref. "gente que ensina" da Human): a seção
-// inteira em azul, o título em dois tons com a frase curta à direita, e o
-// retrato em preto e branco sumindo dentro de um cartão escuro.
+// Quem faz v4 (07/12/2026): a seção inteira em aço-noite, o título em dois
+// tons com a frase curta à direita, e o retrato sumindo num cartão noite.
+// Foto com a cor real (manual: a paleta é direção, não filtro).
 // Foto: a que ele escolheu (27/11). A de camiseta branca com o leque foi vetada.
 const waSobre = waLink('Oi, Kouichi! Vi o seu site e queria conversar sobre o meu. Meu negócio é ')
 const fatos = ['goiânia', 'respondo no mesmo dia', 'pix em nome de Victor Kouichi']
@@ -20,7 +20,7 @@ const fatos = ['goiânia', 'respondo no mesmo dia', 'pix em nome de Victor Kouic
         <p class="cab-p">Sem atendente, sem agência no meio: do primeiro oi ao site no ar, é comigo.</p>
       </header>
 
-      <article v-reveal="{ delay: 120 }" class="mf-card">
+      <article class="mf-card" data-sobe>
         <figure class="mf-foto">
           <img
             src="/img/kouichi-retrato.webp"
@@ -29,6 +29,7 @@ const fatos = ['goiânia', 'respondo no mesmo dia', 'pix em nome de Victor Kouic
             height="612"
             loading="lazy"
             decoding="async"
+            data-parallax="6"
           />
         </figure>
 
@@ -54,7 +55,7 @@ const fatos = ['goiânia', 'respondo no mesmo dia', 'pix em nome de Victor Kouic
 .mf .sec-in { gap: var(--sp-4); }
 .mf-h2 { max-width: 18ch; }
 
-/* cartão escuro dentro do azul; o retrato em P&B some nele pela direita */
+/* cartão noite dentro do aço-noite; o retrato some nele pela direita */
 .mf-card {
   position: relative;
   display: grid;
@@ -62,23 +63,22 @@ const fatos = ['goiânia', 'respondo no mesmo dia', 'pix em nome de Victor Kouic
   border-radius: 18px;
   background:
     radial-gradient(60% 70% at 100% 100%, rgb(169 200 216 / 0.14), transparent 70%),
-    #0B0E1C;
+    #07080F;
   box-shadow: inset 0 1px 0 rgb(243 240 238 / 0.08), 0 40px 80px -40px rgb(0 0 0 / 0.7);
 }
 @media (min-width: 900px) { .mf-card { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } }
 
-.mf-foto { position: relative; margin: 0; height: 24rem; }
+.mf-foto { position: relative; margin: 0; height: 24rem; overflow: hidden; }
 .mf-foto img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center 30%;
-  filter: grayscale(1) contrast(1.08) brightness(0.92);
   mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
 }
 @media (min-width: 900px) {
   .mf-foto { height: auto; min-height: 30rem; }
-  .mf-foto img { position: absolute; inset: 0; mask-image: linear-gradient(90deg, #000 50%, transparent 100%); }
+  .mf-foto img { position: absolute; top: -8%; left: 0; height: 116%; mask-image: linear-gradient(90deg, #000 50%, transparent 100%); }
 }
 
 .mf-txt {
@@ -98,7 +98,7 @@ const fatos = ['goiânia', 'respondo no mesmo dia', 'pix em nome de Victor Kouic
   border-radius: 6px;
   font-family: var(--font-mono);
   font-size: 0.8125rem;
-  color: #9DA1AE;
+  color: rgb(201 205 214 / 0.75);
 }
 .mf-cta {
   display: inline-flex;

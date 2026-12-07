@@ -11,8 +11,11 @@ export default defineNuxtPlugin((nuxtApp) => {
         (entries) => {
           for (const e of entries) {
             if (e.isIntersecting) {
-              e.target.classList.add('is-visible')
-              io?.unobserve(e.target)
+              const el = e.target as HTMLElement
+              el.classList.add('is-visible')
+              io?.unobserve(el)
+              // o atraso é só da entrada; depois ele atrasaria o hover
+              if (el.style.transitionDelay) setTimeout(() => (el.style.transitionDelay = ''), parseFloat(el.style.transitionDelay) + 1300)
             }
           }
         },

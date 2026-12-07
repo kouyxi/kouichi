@@ -1,15 +1,15 @@
 <script setup lang="ts">
 import { waLink } from '~/data/contato'
 
-// Trabalhos v5 (07/12/2026, ref. "novas formações" da Human): painéis em
-// fila. Um fica aberto com o print e o texto; os outros ficam finos, só o
-// número e o nome em pé, em azul riscado. Passar o mouse (ou tocar) abre.
-// No celular viram uma pilha, todos abertos.
+// Trabalhos v5 (07/12/2026): painéis em fila. Um fica aberto com o print e
+// o texto; os fechados mostram uma fatia do próprio site, apagada, com o
+// número e o nome. Passar o mouse (ou tocar) abre. No celular viram uma
+// pilha, todos abertos. Cores só do manual: noite e aço-noite, luz gelo.
 // Prints: computador 1440 × 900 e celular 390 × 844, dos sites no ar.
 // A Tenda entra como trabalho, sem dizer que ele é o gerente (decisão 18/11).
 const trabalhos = [
   {
-    curto: 'Tenda Oriental',
+    curto: 'tenda',
     tag: 'no ar · loja de verdade',
     real: true,
     nome: 'Tenda Oriental, mercado asiático em Goiânia',
@@ -70,7 +70,7 @@ onMounted(() => {
         <p class="cab-p">Um mercado de verdade no ar e duas demonstrações com negócios fictícios. Abra no celular, que é onde o seu cliente vai ver.</p>
       </header>
 
-      <div v-reveal="{ delay: 120 }" class="wk-fila">
+      <div class="wk-fila" data-sobe>
         <article
           v-for="(t, i) in trabalhos"
           :key="t.track"
@@ -79,6 +79,7 @@ onMounted(() => {
           :aria-labelledby="`wk-${t.track}`"
           @mouseenter="largo && (aberto = i)"
         >
+          <img class="wk-fundo" :src="t.img" alt="" aria-hidden="true" width="1200" height="750" loading="lazy" decoding="async" />
           <button
             type="button"
             class="wk-aba"
@@ -88,7 +89,7 @@ onMounted(() => {
             @click="aberto = i"
           >
             <span class="wk-n">0{{ i + 1 }}</span>
-            <span class="wk-vert">{{ t.curto }}</span>
+            <span class="wk-curto">{{ t.curto }}</span>
           </button>
 
           <div :id="`wk-c-${t.track}`" class="wk-c" :inert="largo && aberto !== i">
@@ -118,17 +119,17 @@ onMounted(() => {
 .wk .sec-in { gap: var(--sp-3); }
 .wk .cab { margin-bottom: var(--sp-2); }
 
-/* azul riscado da Human, nas nossas cores: aço-noite que acende no pé */
+/* placa do manual: aço-noite sumindo no noite, luz gelo de baixo */
 .wk-p {
   position: relative;
   overflow: hidden;
   border-radius: 16px;
   background:
-    repeating-linear-gradient(90deg, rgb(243 240 238 / 0.035) 0 1px, transparent 1px 8px),
-    radial-gradient(120% 45% at 50% 105%, rgb(120 150 235 / 0.5), transparent 70%),
-    linear-gradient(180deg, #10163A, #1D2A66);
-  box-shadow: inset 0 1px 0 rgb(243 240 238 / 0.08), 0 0 0 1px rgb(169 200 216 / 0.1);
+    radial-gradient(90% 45% at 50% 110%, rgb(169 200 216 / 0.22), transparent 70%),
+    linear-gradient(170deg, #1C2546 -20%, #07080F 70%);
+  box-shadow: inset 0 1px 0 rgb(243 240 238 / 0.07), 0 0 0 1px rgb(201 205 214 / 0.08);
 }
+.wk-fundo { display: none; }
 
 .wk-n { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--lab-tom); }
 .wk-selo { display: inline-flex; align-items: center; gap: 0.55rem; font-family: var(--font-mono); font-size: 0.8125rem; color: var(--lab-dim); }
@@ -162,7 +163,7 @@ onMounted(() => {
   right: 4%;
   height: auto;
   border-radius: 14px;
-  border: 4px solid #0B0D16;
+  border: 4px solid #07080F;
   box-shadow: 0 24px 40px -16px rgb(0 0 0 / 0.85);
 }
 
@@ -178,7 +179,7 @@ onMounted(() => {
 /* ---------- computador: a fila de painéis ---------- */
 @media (min-width: 900px) {
   .wk-fila {
-    --fino: 5.25rem;
+    --fino: 7.5rem;
     --gap: 0.75rem;
     /* largura do painel aberto: o conteúdo nasce nela e não espreme
        enquanto o painel cresce, só é revelado */
@@ -187,8 +188,25 @@ onMounted(() => {
     gap: var(--gap);
     height: clamp(32rem, 44vw, 38rem);
   }
-  .wk-p { flex: 0 0 var(--fino); transition: flex-grow 0.75s cubic-bezier(0.16, 1, 0.3, 1); }
+  .wk-p { flex: 0 0 var(--fino); transition: flex-grow 0.9s cubic-bezier(0.65, 0, 0.35, 1); }
   .wk-p.is-aberto { flex-grow: 1; }
+
+  /* fechado: uma fatia do site, apagada; acende ao passar o mouse */
+  .wk-fundo {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 30% top;
+    opacity: 0.32;
+    filter: saturate(0.6);
+    transform: scale(1.15);
+    transition: opacity 0.6s ease-out, transform 1.2s cubic-bezier(0.22, 1, 0.36, 1), filter 0.6s ease-out;
+  }
+  .wk-p:not(.is-aberto):hover .wk-fundo { opacity: 0.6; filter: none; transform: scale(1.05); }
+  .is-aberto .wk-fundo { opacity: 0; }
 
   .wk-aba {
     position: absolute;
@@ -197,22 +215,18 @@ onMounted(() => {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    align-items: center;
-    padding: 1.25rem 0 1.5rem;
+    align-items: flex-start;
+    padding: 1.25rem 1rem;
     color: var(--lab-fg);
+    background: linear-gradient(180deg, rgb(7 8 15 / 0.55), transparent 30%, transparent 60%, rgb(7 8 15 / 0.85));
     cursor: pointer;
+    transition: opacity 0.4s ease-out;
   }
-  .wk-vert {
-    writing-mode: vertical-rl;
-    rotate: 180deg;
-    font-size: 1.125rem;
-    letter-spacing: -0.01em;
-    white-space: nowrap;
-    transition: opacity 0.3s ease-out;
-  }
+  .wk-curto { font-size: 1rem; letter-spacing: -0.01em; transition: opacity 0.3s ease-out, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+  .wk-p:not(.is-aberto):hover .wk-curto { transform: translateY(-4px); }
   /* aberto: a aba sai da frente, fica só o número no canto */
-  .is-aberto .wk-aba { inset: 0 auto auto 0; padding: 1.25rem 1.5rem; pointer-events: none; }
-  .is-aberto .wk-vert { position: absolute; opacity: 0; }
+  .is-aberto .wk-aba { inset: 0 auto auto 0; padding: 1.25rem 1.5rem; background: none; pointer-events: none; }
+  .is-aberto .wk-curto { position: absolute; opacity: 0; }
 
   .wk-c {
     position: absolute;
@@ -221,15 +235,36 @@ onMounted(() => {
     grid-template-rows: minmax(0, 1fr) auto;
     gap: 1.75rem;
     padding: 3.5rem 2rem 2rem;
-    opacity: 0;
-    transition: opacity 0.35s ease-out;
+    visibility: hidden;
+    transition: visibility 0s linear 0.25s;
   }
-  .is-aberto .wk-c { opacity: 1; transition: opacity 0.6s ease-out 0.2s; }
+  .is-aberto .wk-c { visibility: visible; transition: none; }
   .wk-tela { aspect-ratio: auto; min-height: 0; }
   .wk-cel { width: 14%; bottom: -1.25rem; }
   .wk-txt { grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 2rem; padding-top: 0; }
+
+  /* abrir é uma coreografia: o print assenta, o celular sobe, o texto vem
+     linha por linha; fechar é rápido, tudo some junto */
+  .wk-pc, .wk-cel, .wk-txt-a > *, .wk-acoes {
+    opacity: 0;
+    transition: opacity 0.25s ease-out, transform 0.25s ease-out;
+  }
+  .wk-pc { transform: scale(1.04); transform-origin: 50% 0; }
+  .wk-cel { transform: translateY(40px); }
+  .wk-txt-a > *, .wk-acoes { transform: translateY(18px); }
+  .is-aberto :is(.wk-pc, .wk-cel, .wk-txt-a > *, .wk-acoes) {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.7s ease-out var(--d, 0s), transform 1s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s);
+  }
+  .is-aberto .wk-pc { --d: 0.25s; }
+  .is-aberto .wk-cel { --d: 0.5s; }
+  .is-aberto .wk-txt-a > :nth-child(1) { --d: 0.4s; }
+  .is-aberto .wk-txt-a > :nth-child(2) { --d: 0.48s; }
+  .is-aberto .wk-txt-a > :nth-child(3) { --d: 0.56s; }
+  .is-aberto .wk-acoes { --d: 0.64s; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .wk-p, .wk-c, .is-aberto .wk-c { transition: none; }
+  .wk-p, .wk-fundo, .wk-pc, .wk-cel, .wk-txt-a > *, .wk-acoes { transition: none !important; }
 }
 </style>

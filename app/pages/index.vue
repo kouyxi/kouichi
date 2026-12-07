@@ -144,6 +144,83 @@ onMounted(() => {
   })
   onBeforeUnmount(() => ios.forEach((io) => io.disconnect()))
 })
+
+// Movimento (07/12/2026): rolagem suave (Lenis) e GSAP, os mesmos da versão
+// anterior em /lab. Carregam depois da página, e só se a pessoa não pediu
+// menos movimento. Só transform e opacity.
+// - títulos de seção sobem linha por linha de trás de uma máscara;
+// - os blocos grandes (trabalhos, preço, quem faz) assentam enquanto
+//   chegam: crescem de 92% e sobem, presos à rolagem;
+// - retrato e 3D do preço com parallax leve (só no computador).
+let lenis: any = null
+onBeforeUnmount(() => lenis?.destroy())
+onMounted(async () => {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  const [lenisMod, gsapMod, stMod, splitMod] = await Promise.all([
+    import('lenis'),
+    import('gsap'),
+    import('gsap/ScrollTrigger'),
+    import('gsap/SplitText')
+  ])
+  const Lenis = lenisMod.default
+  const gsap = (gsapMod as any).default ?? (gsapMod as any).gsap
+  const ScrollTrigger = (stMod as any).ScrollTrigger ?? (stMod as any).default
+  const SplitText = (splitMod as any).SplitText ?? (splitMod as any).default
+  gsap.registerPlugin(ScrollTrigger, SplitText)
+
+  document.documentElement.style.scrollBehavior = 'auto'
+  lenis = new Lenis({ duration: 1.15, smoothWheel: true })
+  lenis.on('scroll', ScrollTrigger.update)
+  gsap.ticker.add((t: number) => lenis.raf(t * 1000))
+  gsap.ticker.lagSmoothing(0)
+  // âncoras passam pelo Lenis, senão o pulo corta a suavidade
+  document.addEventListener('click', (e) => {
+    const a = (e.target as HTMLElement).closest('a[href^="#"]') as HTMLAnchorElement | null
+    const id = a?.getAttribute('href') || ''
+    if (id.length < 2) return
+    const alvo = document.querySelector(id)
+    if (!alvo) return
+    e.preventDefault()
+    lenis.scrollTo(alvo as HTMLElement, { offset: -80, duration: 1.2 })
+  })
+
+  gsap.utils.toArray<HTMLElement>('[data-sobe]').forEach((el) => {
+    gsap.fromTo(el, { scale: 0.92, y: 80, opacity: 0.4 }, {
+      scale: 1, y: 0, opacity: 1, ease: 'none',
+      scrollTrigger: { trigger: el, start: 'top bottom', end: 'top 45%', scrub: 0.6 }
+    })
+  })
+
+  ScrollTrigger.matchMedia({
+    '(min-width: 900px)': () => {
+      gsap.utils.toArray<HTMLElement>('[data-parallax]').forEach((el) => {
+        const n = parseFloat(el.dataset.parallax || '0')
+        gsap.fromTo(el, { yPercent: -n }, {
+          yPercent: n, ease: 'none',
+          scrollTrigger: { trigger: el.parentElement, start: 'top bottom', end: 'bottom top', scrub: true }
+        })
+      })
+    }
+  })
+
+  // depois das fontes: medir a linha com a fonte reserva põe a máscara no lugar errado
+  await document.fonts?.ready
+  gsap.utils.toArray<HTMLElement>('.lab .sec-h2, .lab .bt-vao-t, .lab .sv-luz-h').forEach((el) => {
+    SplitText.create(el, {
+      type: 'lines',
+      mask: 'lines',
+      autoSplit: true,
+      linesClass: 'split-line',
+      onSplit: (self: any) => gsap.from(self.lines, {
+        yPercent: 110,
+        duration: 1.1,
+        ease: 'expo.out',
+        stagger: 0.1,
+        scrollTrigger: { trigger: el, start: 'top 85%', once: true }
+      })
+    })
+  })
+})
 </script>
 
 <template>
@@ -206,8 +283,8 @@ onMounted(() => {
   --lab-sinal: #8EE3C0;
   /* citrino: só número no escuro, um por tela */
   --lab-marca: #F6ED99;
-  /* o segundo tom do título (ref. Human: branco + cinza azulado) */
-  --lab-tom: #8E9DB3;
+  /* o segundo tom do título: prata apagada no escuro, grafite no claro */
+  --lab-tom: rgb(201 205 214 / 0.55);
   --font-papel: 'Mona Sans Variable', 'Mona Sans', system-ui, sans-serif;
   --font-mono: 'Monaspace Neon', ui-monospace, monospace;
   --font-body: var(--font-papel);
@@ -254,7 +331,7 @@ onMounted(() => {
   --lab-act: #07080F;
   --lab-act-ink: #F3F0EE;
   --lab-act-hover: #1C2546;
-  --lab-tom: #737885;
+  --lab-tom: #5D606B;
 }
 
 /* Papel lilás (era o capítulo laranja): leitura, com a tinta lilás. */
@@ -268,7 +345,7 @@ onMounted(() => {
   --lab-accent-txt: #685282;
   --lab-line: rgba(7, 8, 15, 0.12);
   --lab-line-2: rgba(7, 8, 15, 0.26);
-  --lab-tom: #74688E;
+  --lab-tom: #5D606B;
   --lab-act: #07080F;
   --lab-act-ink: #F3F0EE;
   --lab-act-hover: #1C2546;
@@ -289,22 +366,21 @@ onMounted(() => {
   --lab-act-ink: #07080F;
   --lab-act-hover: #BBD5E2;
   --lab-sinal: #8EE3C0;
-  --lab-tom: #8E9DB3;
+  --lab-tom: rgb(201 205 214 / 0.55);
 }
 
-/* Azul (07/12/2026, ref. o capítulo azul da Human): uma seção inteira em
-   aço-noite aceso, a luz gelo vindo de cima. Não é campo chapado: é luz. */
+/* Azul (07/12/2026): a seção inteira em aço-noite #1C2546, a cor azul que
+   existe no manual. Uma luz só, gelo, vindo de cima. Sem riscado. */
 .lab .cap-azul {
-  --lab-bg: #1A2350;
+  --lab-bg: #1C2546;
   --lab-fg: #F3F0EE;
-  --lab-dim: #B4BED3;
-  --lab-tom: #A3B4D6;
+  --lab-dim: #C9CDD6;
+  --lab-tom: rgb(201 205 214 / 0.55);
   --lab-line: rgb(243 240 238 / 0.12);
   --lab-line-2: rgb(243 240 238 / 0.22);
   background:
-    radial-gradient(60% 55% at 72% 0%, rgb(169 200 216 / 0.35), transparent 70%),
-    radial-gradient(45% 50% at 8% 100%, rgb(176 152 232 / 0.22), transparent 70%),
-    linear-gradient(175deg, #23306A, #141B3D) !important;
+    radial-gradient(70% 60% at 70% 0%, rgb(169 200 216 / 0.22), transparent 70%),
+    #1C2546 !important;
 }
 
 /* o segundo tom do título: a parte que completa a frase, mais apagada */
@@ -318,8 +394,8 @@ onMounted(() => {
   color: var(--lab-fg);
   border-radius: 12px;
   background:
-    radial-gradient(60% 80% at 92% 0%, rgb(169 200 216 / 0.14), transparent 70%),
-    linear-gradient(165deg, #141A30, #0B0E19 70%);
+    radial-gradient(60% 80% at 92% 0%, rgb(169 200 216 / 0.12), transparent 70%),
+    linear-gradient(165deg, #1C2546 -30%, #07080F 65%);
   box-shadow: inset 0 1px 0 rgb(243 240 238 / 0.07), 0 0 0 1px rgb(201 205 214 / 0.07);
 }
 
