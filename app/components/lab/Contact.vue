@@ -162,6 +162,7 @@ onBeforeUnmount(() => {
 
     </div>
 
+    <div class="passagem sobe" aria-hidden="true" />
     <LabPe />
   </section>
 </template>

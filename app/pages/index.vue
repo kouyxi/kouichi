@@ -172,8 +172,11 @@ onMounted(() => {
 
     <main id="conteudo" tabindex="-1">
       <LabIntro />
+      <div class="passagem" aria-hidden="true" />
       <LabServices />
+      <div class="passagem sobe" aria-hidden="true" />
       <LabWork />
+      <div class="passagem" aria-hidden="true" />
       <LabProcess />
       <LabManifest />
       <LabContact />
@@ -277,6 +280,20 @@ onMounted(() => {
   --lab-act-hover: #BBD5E2;
   --lab-sinal: #8EE3C0;
 }
+
+/* Luz no escuro (07/12/2026, ref. Human Academy, escolha dele): entre noite
+   e pérola não há corte seco, há uma passagem que clareia pelo aço-noite.
+   Fica num bloco próprio, fora das seções, para nunca ficar texto em cima. */
+.lab .passagem {
+  height: clamp(12rem, 30vh, 20rem);
+  /* curva suave (vários pontos) para não formar faixa; o frio entra só
+     de leve no meio, sem virar horizonte azul */
+  background: linear-gradient(in oklab to bottom,
+    #07080F 0%, #0A0C15 12%, #141826 28%, #2A3040 44%,
+    #555B68 60%, #8E929B 74%, #C6C6C9 87%, #E7E4E3 95%, #F3F0EE 100%);
+}
+.lab .passagem.sobe { transform: scaleY(-1); }
+.lab .passagem + .sec, .lab .passagem + .pe { border-top: 0; }
 
 /* overscroll na cor do papel do topo (o creme #F3EAD8 aparecia ao puxar) */
 /* a fonte do body também: o anúncio de rota do Nuxt (invisível) puxava o

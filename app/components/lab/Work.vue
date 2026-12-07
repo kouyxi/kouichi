@@ -199,6 +199,9 @@ const tenda = {
 /* =========================================================
    1. Base (sem rolagem presa): as duas demos lado a lado, paradas
    ========================================================= */
+/* a luz fica atrás do aparelho e some antes da borda da caixa (o palco
+   tem largura máxima), para não marcar emenda */
+.wk-palco { background: radial-gradient(closest-side, rgb(169 200 216 / 0.2), transparent); }
 .wk-head { display: grid; gap: var(--sp-2); margin-bottom: var(--sp-4); } /* o mesmo respiro rótulo→título das outras seções */
 .wk-lista { display: grid; gap: var(--sp-5); list-style: none; padding: 0; margin: 0; }
 @media (min-width: 900px) {
@@ -521,6 +524,8 @@ const tenda = {
   align-items: center;
 }
 @media (min-width: 900px) { .wk-real { grid-template-columns: 7fr 5fr; gap: var(--sp-5); } }
+/* a mesma luz, agora atrás do print da Tenda */
+.wk-real { background: radial-gradient(closest-side at 32% 50%, rgb(169 200 216 / 0.16), transparent); }
 .wk-real-img {
   display: block;
   overflow: hidden;

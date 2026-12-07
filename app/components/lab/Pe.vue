@@ -61,7 +61,7 @@ const ano = new Date().getFullYear()
   flex-direction: column;
   gap: clamp(5rem, 14vh, 9rem);
   padding: var(--sec) var(--lab-edge) 0;
-  background: var(--lab-bg);
+  background: radial-gradient(56rem 28rem at 14% 38%, rgb(169 200 216 / 0.18), transparent 70%), var(--lab-bg);
   color: var(--lab-fg);
 }
 
