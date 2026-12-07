@@ -248,6 +248,12 @@ onMounted(() => {
   --lab-dim: #5D606B;
   --lab-line: #DAD6D2;
   --lab-line-2: #C4BFBA;
+  /* no claro a luz vira tinta e o botão vira noite (gelo dá 1,6:1) */
+  --lab-accent: #234D63;
+  --lab-accent-txt: #234D63;
+  --lab-act: #07080F;
+  --lab-act-ink: #F3F0EE;
+  --lab-act-hover: #1C2546;
 }
 
 /* Papel lilás (era o capítulo laranja): leitura, com a tinta lilás. */
@@ -261,9 +267,13 @@ onMounted(() => {
   --lab-accent-txt: #685282;
   --lab-line: rgba(7, 8, 15, 0.12);
   --lab-line-2: rgba(7, 8, 15, 0.26);
+  --lab-act: #07080F;
+  --lab-act-ink: #F3F0EE;
+  --lab-act-hover: #1C2546;
 }
 /* Noite (eram o verde-folha e a tinta): vitrine. Botão gelo, texto pérola. */
-.lab :is(.cap-folha, .cap-tinta, .noite) {
+/* a placa é sempre noite: num capítulo claro ela vira a ilha escura */
+.lab :is(.cap-folha, .cap-tinta, .noite, .placa) {
   --lab-bg: #07080F;
   --lab-grao: none;
   --lab-surface: #151826;
@@ -284,12 +294,19 @@ onMounted(() => {
    borda de cima. Uma luz só, sempre gelo. */
 .lab .placa {
   position: relative;
+  color: var(--lab-fg);
   border-radius: 12px;
   background:
     radial-gradient(60% 80% at 92% 0%, rgb(169 200 216 / 0.14), transparent 70%),
     linear-gradient(165deg, #141A30, #0B0E19 70%);
   box-shadow: inset 0 1px 0 rgb(243 240 238 / 0.07), 0 0 0 1px rgb(201 205 214 / 0.07);
 }
+
+/* Capítulos (07/12/2026, manual v2: o site é 60% pérola). Topo, trabalhos,
+   fecho e rodapé ficam noite; o meio é claro. O capítulo claro abre e
+   fecha com canto redondo sobre o noite, como uma folha por cima. */
+.lab .cap-abre { border-radius: clamp(20px, 3vw, 36px) clamp(20px, 3vw, 36px) 0 0; }
+.lab .cap-fecha { border-radius: 0 0 clamp(20px, 3vw, 36px) clamp(20px, 3vw, 36px); }
 
 /* Cabeçalho de seção (ref. Human): título grande à esquerda, uma frase
    pequena à direita, embaixo. No celular, um embaixo do outro. */
@@ -422,7 +439,8 @@ body:has(.lab) { background: #07080F; font-family: 'Mona Sans Variable', system-
   background: linear-gradient(100deg, #F3F0EE 0%, #E3EBF0 45%, #BCD3E0 100%);
   color: #07080F;
   white-space: nowrap;
-  box-shadow: 0 18px 40px -12px rgb(0 0 0 / 0.65), inset 0 1px 0 rgb(255 255 255 / 0.7);
+  /* o anel fino separa a barra do capítulo pérola por trás */
+  box-shadow: 0 18px 40px -12px rgb(0 0 0 / 0.65), 0 0 0 1px rgb(7 8 15 / 0.1), inset 0 1px 0 rgb(255 255 255 / 0.7);
   transition: transform 0.35s var(--ease), opacity 0.35s var(--ease);
 }
 .lab-float:hover { transform: translateY(-3px); }

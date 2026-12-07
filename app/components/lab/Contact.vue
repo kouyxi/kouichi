@@ -64,11 +64,11 @@ onBeforeUnmount(() => {
 
 <template>
   <section id="contato" class="ct">
-    <div id="faq" class="ct-faq sec">
+    <div id="faq" class="ct-faq sec claro cap-fecha">
      <div class="sec-in ct-grade">
       <!-- coluna da esquerda presa na tela: título e a saída para o
            WhatsApp; a lista rola ao lado -->
-      <div class="ct-lado">
+      <div v-reveal class="ct-lado">
         <p class="sec-rotulo">Dúvidas</p>
         <h2 class="sec-h2">O que todo mundo pergunta.</h2>
         <p class="ct-outra ct-outra-lado">
@@ -77,7 +77,7 @@ onBeforeUnmount(() => {
         </p>
       </div>
 
-      <div class="ct-grupos">
+      <div v-reveal="{ delay: 120 }" class="ct-grupos">
         <section v-for="g in porGrupo" :key="g.id" class="ct-grupo" :aria-labelledby="`faq-g-${g.id}`">
           <h3 :id="`faq-g-${g.id}`" class="ct-grupo-t">{{ g.t }}</h3>
           <ul class="ct-rows">
@@ -116,7 +116,7 @@ onBeforeUnmount(() => {
     </div>
 
     <div class="ct-final">
-      <div class="ct-fim-grade placa">
+      <div v-reveal class="ct-fim-grade placa">
         <div class="ct-fim-texto">
           <p class="ct-kicker">Sem compromisso. Respondo no mesmo dia, eu mesmo.</p>
           <h2 class="ct-huge" :class="{ 'ct-huge-nome': nomeLimpo }">

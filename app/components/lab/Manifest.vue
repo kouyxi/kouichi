@@ -10,9 +10,9 @@ const fatos = ['goiânia', 'respondo no mesmo dia', 'pix em nome de Victor Kouic
 </script>
 
 <template>
-  <section id="sobre" class="mf sec" aria-labelledby="mf-h">
+  <section id="sobre" class="mf sec cap-laranja" aria-labelledby="mf-h">
     <div class="sec-in">
-      <article class="mf-card placa">
+      <article v-reveal class="mf-card">
         <figure class="mf-foto">
           <img
             src="/img/kouichi-retrato.webp"
@@ -45,25 +45,16 @@ const fatos = ['goiânia', 'respondo no mesmo dia', 'pix em nome de Victor Kouic
 </template>
 
 <style scoped>
-.mf-card { display: grid; padding: 0; overflow: hidden; }
+/* no papel lilás, sem placa: o retrato some direto no papel */
+.mf-card { display: grid; padding: 0; overflow: hidden; border-radius: 12px; }
 @media (min-width: 900px) { .mf-card { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
 
-/* o retrato some na placa pela direita (por baixo no celular) */
-.mf-foto { margin: 0; height: 20rem; }
-.mf-foto img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 30%;
-  -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent);
-  mask-image: linear-gradient(to bottom, #000 70%, transparent);
-}
+/* no papel lilás o retrato fica inteiro, de canto redondo: sumindo no
+   claro ele deixava uma faixa cinza suja */
+.mf-foto { margin: 0; height: 22rem; border-radius: 12px; overflow: hidden; }
+.mf-foto img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
 @media (min-width: 900px) {
-  .mf-foto { height: auto; min-height: 34rem; }
-  .mf-foto img {
-    -webkit-mask-image: linear-gradient(to right, #000 45%, transparent 98%);
-    mask-image: linear-gradient(to right, #000 45%, transparent 98%);
-  }
+  .mf-foto { height: auto; min-height: 32rem; }
 }
 
 .mf-txt {
@@ -73,6 +64,7 @@ const fatos = ['goiânia', 'respondo no mesmo dia', 'pix em nome de Victor Kouic
   gap: 1.25rem;
   padding: clamp(1.5rem, 4vw, 3.5rem);
 }
+@media (max-width: 899px) { .mf-txt { padding-inline: 0; } }
 .mf-h2 { max-width: 16ch; }
 .mf-p { max-width: 40ch; font-size: 1.0625rem; line-height: 1.6; color: var(--lab-dim); }
 .mf-fatos { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
@@ -92,9 +84,10 @@ const fatos = ['goiânia', 'respondo no mesmo dia', 'pix em nome de Victor Kouic
   margin-top: 0.5rem;
   padding: 0 1.4rem;
   border-radius: 8px;
-  border: 1px solid rgb(169 200 216 / 0.45);
+  background: var(--lab-act);
+  color: var(--lab-act-ink);
   font-weight: 500;
-  transition: background-color 0.2s ease-out, border-color 0.2s ease-out;
+  transition: background-color 0.2s ease-out;
 }
-.mf-cta:hover { background: rgb(169 200 216 / 0.1); border-color: var(--lab-accent); }
+.mf-cta:hover { background: var(--lab-act-hover); }
 </style>

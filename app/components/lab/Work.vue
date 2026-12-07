@@ -39,7 +39,7 @@ const demos = [
 <template>
   <section id="trabalhos" class="wk sec" aria-labelledby="wk-h">
     <div class="sec-in">
-      <header class="cab">
+      <header v-reveal class="cab">
         <div>
           <p class="sec-rotulo">trabalhos</p>
           <h2 id="wk-h" class="sec-h2">Dá pra abrir e testar.</h2>
@@ -49,7 +49,7 @@ const demos = [
 
       <!-- o único trabalho real, em destaque. Decisão dele (18/11): a Tenda
            entra como trabalho, sem dizer que ele é o gerente. -->
-      <article class="wk-real placa" aria-labelledby="wk-tenda">
+      <article v-reveal class="wk-real placa" aria-labelledby="wk-tenda">
         <div class="wk-real-txt">
           <p class="wk-selo"><span class="pulso" aria-hidden="true" />no ar · loja de verdade</p>
           <h3 id="wk-tenda" class="wk-nome">Tenda Oriental, mercado asiático em Goiânia</h3>
@@ -65,7 +65,7 @@ const demos = [
       </article>
 
       <div class="wk-demos">
-        <article v-for="t in demos" :key="t.track" class="wk-demo placa" :aria-labelledby="`wk-${t.track}`">
+        <article v-for="(t, i) in demos" :key="t.track" v-reveal="{ delay: i * 120 }" class="wk-demo placa" :aria-labelledby="`wk-${t.track}`">
           <a :href="t.url" target="_blank" rel="noopener" :data-track="t.track" class="wk-par" tabindex="-1" aria-hidden="true">
             <img class="wk-pc" :src="t.img" alt="" width="1200" height="750" loading="lazy" decoding="async" />
             <img class="wk-cel" :src="t.cel" alt="" width="360" height="779" loading="lazy" decoding="async" />

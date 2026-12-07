@@ -22,10 +22,19 @@ const trabalhos = [
 
 <template>
   <section id="topo" class="intro noite" aria-labelledby="intro-h1">
-    <picture class="intro-3d" aria-hidden="true">
-      <source type="image/avif" srcset="/img/marca/topo-3d-900.avif 900w, /img/marca/topo-3d-1600.avif 1600w" sizes="(max-width: 700px) 180vw, 110vw" />
-      <img src="/img/marca/topo-3d-1600.webp" srcset="/img/marca/topo-3d-900.webp 900w, /img/marca/topo-3d-1600.webp 1600w" sizes="(max-width: 700px) 180vw, 110vw" alt="" width="1600" height="900" fetchpriority="high" />
-    </picture>
+    <!-- o símbolo bate asa (manual: "a borboleta mora no movimento"): a
+         mesma imagem duas vezes, cortada na fenda, cada metade girando no
+         corte. Mesmo arquivo, um download só. -->
+    <div class="intro-3d" aria-hidden="true">
+      <picture class="asa asa-e">
+        <source type="image/avif" srcset="/img/marca/topo-3d-900.avif 900w, /img/marca/topo-3d-1600.avif 1600w" sizes="(max-width: 700px) 180vw, 110vw" />
+        <img src="/img/marca/topo-3d-1600.webp" srcset="/img/marca/topo-3d-900.webp 900w, /img/marca/topo-3d-1600.webp 1600w" sizes="(max-width: 700px) 180vw, 110vw" alt="" width="1600" height="900" fetchpriority="high" />
+      </picture>
+      <picture class="asa asa-d">
+        <source type="image/avif" srcset="/img/marca/topo-3d-900.avif 900w, /img/marca/topo-3d-1600.avif 1600w" sizes="(max-width: 700px) 180vw, 110vw" />
+        <img src="/img/marca/topo-3d-1600.webp" srcset="/img/marca/topo-3d-900.webp 900w, /img/marca/topo-3d-1600.webp 1600w" sizes="(max-width: 700px) 180vw, 110vw" alt="" width="1600" height="900" fetchpriority="high" />
+      </picture>
+    </div>
     <!-- a luz atrás do símbolo (ref. Human): gelo, lilás e um fio de rosé,
          se movendo devagar. Só gradiente e transform: nada de blur nem JS. -->
     <div class="intro-luz" aria-hidden="true"><i class="lz-gelo" /><i class="lz-lilas" /><i class="lz-rose" /></div>
@@ -156,6 +165,11 @@ const trabalhos = [
   mask-image: radial-gradient(30% 50% at 70.3% 50%, #000 15%, rgb(0 0 0 / 0.45) 55%, transparent 100%);
 }
 .intro-3d img { width: 100%; height: 100%; object-fit: cover; }
+/* a fenda do símbolo fica a 69% da largura do render */
+.intro-3d { perspective: 1600px; }
+.asa { position: absolute; inset: 0; transform-origin: 69% 50%; }
+.asa-e { clip-path: inset(0 31% 0 0); }
+.asa-d { clip-path: inset(0 0 0 69%); }
 
 .intro-in {
   max-width: var(--lab-wrap);
@@ -286,7 +300,11 @@ const trabalhos = [
   .lz-lilas { animation: luzB 11s ease-in-out infinite alternate; }
   .lz-rose { animation: luzC 7s ease-in-out infinite alternate; }
   .intro-moeda { animation: moeda 6s ease-in-out infinite alternate; }
+  .asa-e { animation: asaE 5s ease-in-out infinite alternate; }
+  .asa-d { animation: asaD 5s ease-in-out infinite alternate; }
 }
+@keyframes asaE { from { transform: rotateY(-4deg); } to { transform: rotateY(22deg); } }
+@keyframes asaD { from { transform: rotateY(4deg); } to { transform: rotateY(-22deg); } }
 @keyframes moeda { from { transform: translateY(0); } to { transform: translateY(-6px) rotate(-3deg); } }
 /* amplitude que se vê (a de 3% ninguém notava), ainda lenta */
 @keyframes luzA { from { transform: translate(-8%, 4%) scale(0.88); opacity: 0.8; } to { transform: translate(9%, -6%) scale(1.12); opacity: 1; } }

@@ -81,9 +81,9 @@ const passos = [
 </script>
 
 <template>
-  <section id="previa" class="pv sec" aria-labelledby="pv-h">
+  <section id="previa" class="pv sec claro cap-abre" aria-labelledby="pv-h">
     <div class="sec-in">
-      <header class="cab">
+      <header v-reveal class="cab">
         <div>
           <p class="sec-rotulo">a prévia · como funciona</p>
           <h2 id="pv-h" class="sec-h2">Escreva o nome do seu negócio na barra.</h2>
@@ -92,7 +92,7 @@ const passos = [
       </header>
 
       <div class="pv-grade">
-        <div class="pv-palco" :class="{ 'tem-nome': !!nome.trim() }">
+        <div v-reveal class="pv-palco" :class="{ 'tem-nome': !!nome.trim() }">
           <label for="pv-nome" class="pv-balao">escreva aqui ↓</label>
 
           <div class="pv-nav">
@@ -185,7 +185,7 @@ const passos = [
         </div>
 
         <ol class="pv-passos">
-          <li v-for="(p, i) in passos" :key="p.t" class="pv-passo placa">
+          <li v-for="(p, i) in passos" :key="p.t" v-reveal="{ delay: 120 + i * 110 }" class="pv-passo placa">
             <!-- ícones em pérola, o mesmo material do símbolo (ChatGPT, 07/12/2026) -->
             <img class="pv-ic" :src="`/img/icones/ic-${p.ic}.webp`" alt="" width="240" height="240" loading="lazy" decoding="async" />
             <p class="pv-quando">0{{ i + 1 }} · {{ p.quando }}</p>
