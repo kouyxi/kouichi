@@ -127,6 +127,9 @@ const trabalhos = [
 
 /* a segunda metade do título em luz: pérola → gelo → lilás */
 .intro-brilho {
+  /* o degradê só pinta dentro da caixa: o padding leva ele até a perna do g */
+  padding-bottom: 0.2em;
+  margin-bottom: -0.2em;
   background: linear-gradient(95deg, #F3F0EE 10%, #C6DBE6 50%, #C9B9EE 90%);
   -webkit-background-clip: text;
   background-clip: text;
@@ -178,7 +181,8 @@ const trabalhos = [
   line-height: 1.04;
   letter-spacing: -0.04em;
 }
-.ln { display: inline-block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; vertical-align: top; }
+/* folga embaixo para a perna do g, do p e do ç não ser cortada pela máscara */
+.ln { display: inline-block; overflow: hidden; padding-bottom: 0.2em; margin-bottom: -0.2em; vertical-align: top; }
 .ln > span { display: inline-block; white-space: nowrap; }
 .br-e { display: none; }
 
@@ -278,15 +282,16 @@ const trabalhos = [
   .intro-fade { animation: introSobe 0.8s cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: 0.34s; }
   .intro-3d img { animation: introLuz 1.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
   /* a luz respira: só transform, ciclos longos e desencontrados */
-  .lz-gelo { animation: luzA 14s ease-in-out infinite alternate; }
-  .lz-lilas { animation: luzB 17s ease-in-out infinite alternate; }
-  .lz-rose { animation: luzC 11s ease-in-out infinite alternate; }
+  .lz-gelo { animation: luzA 9s ease-in-out infinite alternate; }
+  .lz-lilas { animation: luzB 11s ease-in-out infinite alternate; }
+  .lz-rose { animation: luzC 7s ease-in-out infinite alternate; }
   .intro-moeda { animation: moeda 6s ease-in-out infinite alternate; }
 }
 @keyframes moeda { from { transform: translateY(0); } to { transform: translateY(-6px) rotate(-3deg); } }
-@keyframes luzA { from { transform: scale(0.94); } to { transform: translate(3%, -2%) scale(1.06); } }
-@keyframes luzB { from { transform: translate(-6%, 3%); } to { transform: translate(8%, -4%) scale(1.1); } }
-@keyframes luzC { from { transform: translate(5%, 2%) scale(0.9); } to { transform: translate(-7%, -3%) scale(1.15); } }
+/* amplitude que se vê (a de 3% ninguém notava), ainda lenta */
+@keyframes luzA { from { transform: translate(-8%, 4%) scale(0.88); opacity: 0.8; } to { transform: translate(9%, -6%) scale(1.12); opacity: 1; } }
+@keyframes luzB { from { transform: translate(-22%, 10%) scale(0.9); } to { transform: translate(18%, -12%) scale(1.2); } }
+@keyframes luzC { from { transform: translate(20%, 8%) scale(0.85); opacity: 0.6; } to { transform: translate(-25%, -10%) scale(1.25); opacity: 1; } }
 @keyframes introLinha { from { transform: translateY(105%); } }
 @keyframes introSobe { from { opacity: 0; transform: translateY(24px); } }
 @keyframes introLuz { from { opacity: 0; transform: scale(1.04); } }
