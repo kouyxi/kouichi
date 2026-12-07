@@ -58,19 +58,10 @@ const flut = ref(false)
   <header class="hd noite" :class="{ 'e-flut': flut }">
    <div class="hd-in">
     <a href="#topo" class="hd-logo" aria-label="Kouichi, início">
-      <!-- manual v2: no site vai o nome, sempre o desenho, nunca digitado -->
-      <KNome class="hd-nome" aria-hidden="true" />
+      <!-- Kouichi, o símbolo chapado e Studio: o par do "Academy+PLUS" -->
+      <KStudio class="hd-nome" aria-hidden="true" />
     </a>
 
-    <nav class="hd-nav" aria-label="Seções">
-      <a
-        v-for="l in links"
-        :key="l.href"
-        :href="l.href"
-        :class="{ 'so-desktop': l.so === 'desktop', 'so-largo': l.so === 'largo', 'e-atual': atuais.has(l.alvo) }"
-        :aria-current="atuais.has(l.alvo) ? 'location' : undefined"
-      >{{ l.label }}</a>
-    </nav>
 
     <div class="hd-acao">
       <!-- quem vai mandar mensagem quer saber se alguém responde -->
@@ -157,7 +148,7 @@ const flut = ref(false)
   white-space: nowrap;
 }
 /* nome com pelo menos 56 px de largura (manual); aqui ~92 */
-.hd-nome { height: 1.25rem; width: auto; }
+.hd-nome { height: 1.05rem; width: auto; }
 
 .hd-nav { display: flex; gap: clamp(0.9rem, 2.5vw, 1.6rem); font-size: 0.92rem; }
 .hd-nav a { white-space: nowrap; color: var(--lab-dim); padding-block: 0.25rem; border-bottom: 1px solid transparent; transition: color 0.25s var(--ease), border-color 0.25s var(--ease); }
@@ -171,18 +162,30 @@ const flut = ref(false)
   gap: 0.5rem;
   min-height: 2.75rem;
   padding: 0.6rem 1rem;
-  border: 1px solid var(--lab-fg);
-  border-radius: 8px;
+  border: 1px solid rgb(241 242 239 / 0.35);
+  border-radius: 999px;
   background: transparent;
   color: var(--lab-fg);
   font-weight: 500;
-  font-size: 0.9375rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
   white-space: nowrap;
 }
 .hd-cta {
   transition: background-color 0.4s var(--ease), border-color 0.4s var(--ease), color 0.4s var(--ease), transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
 }
 .hd-cta:hover { background: var(--lab-fg); color: var(--lab-bg); }
+/* no topo, a chamada do cabeçalho é um vidro claro com luz azul embaixo:
+   destaca sem competir com o botão cheio do preço */
+.hd-cta:not(.e-cheio) {
+  border-color: rgb(255 255 255 / 0.34);
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.18), rgb(255 255 255 / 0.06));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), 0 10px 28px -10px rgb(63 119 238 / 0.7);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.hd-cta:not(.e-cheio):hover { background: var(--lab-fg); color: var(--lab-bg); }
 /* cheio: o mesmo botão do topo, agora a única chamada na tela */
 .hd-cta.e-cheio { background: var(--lab-act); border-color: var(--lab-act); color: var(--lab-act-ink); }
 .hd-cta.e-cheio:hover { background: var(--lab-act-hover); border-color: var(--lab-act-hover); color: var(--lab-act-ink); }

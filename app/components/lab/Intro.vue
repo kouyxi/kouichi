@@ -18,63 +18,65 @@ const trabalhos = [
   { nome: 'toalha', selo: 'demo · pet shop', img: '/img/trab-toalha.webp' },
   { nome: 'matiz', selo: 'demo · dentista', img: '/img/trab-matiz.webp' }
 ]
+
+// As luzes e a íris giram para sempre; fora da tela, pausam (mesmo visual,
+// sem gastar GPU enquanto a pessoa lê o resto da página).
+const topo = ref<HTMLElement | null>(null)
+const fora = ref(false)
+onMounted(() => {
+  if (!topo.value) return
+  const io = new IntersectionObserver(([e]) => { fora.value = !e?.isIntersecting })
+  io.observe(topo.value)
+  onBeforeUnmount(() => io.disconnect())
+})
 </script>
 
 <template>
-  <section id="topo" class="intro noite" aria-labelledby="intro-h1">
-    <!-- o símbolo bate asa (manual: "a borboleta mora no movimento"): a
-         mesma imagem duas vezes, cortada na fenda, cada metade girando no
-         corte. Mesmo arquivo, um download só. -->
+  <section id="topo" ref="topo" class="intro noite" :class="{ 'e-fora': fora }" aria-labelledby="intro-h1">
+    <!-- Topo v7 (07/12/2026, decisão dele: copiar a Human e adaptar): o
+         símbolo em vidro numa luz azul forte, gerado no ChatGPT a partir do
+         render do símbolo. A luz já vem na imagem; as bordas somem no fundo. -->
+    <!-- três luzes que andam devagar, como na Human: azul, gelo e marinho -->
+    <div class="intro-amb" aria-hidden="true"><i class="am-azul" /><i class="am-gelo" /><i class="am-marinho" /></div>
     <div class="intro-3d" aria-hidden="true">
-      <picture class="asa asa-e">
-        <source type="image/avif" srcset="/img/marca/topo-3d-900.avif 900w, /img/marca/topo-3d-1600.avif 1600w" sizes="(max-width: 700px) 180vw, 110vw" />
-        <img src="/img/marca/topo-3d-1600.webp" srcset="/img/marca/topo-3d-900.webp 900w, /img/marca/topo-3d-1600.webp 1600w" sizes="(max-width: 700px) 180vw, 110vw" alt="" width="1600" height="900" fetchpriority="high" />
+      <picture>
+        <source type="image/avif" srcset="/img/marca/vidro-deitado-900.avif 900w, /img/marca/vidro-deitado-1600.avif 1600w" sizes="(max-width: 760px) 160vw, max(92vw, 52rem)" />
+        <img src="/img/marca/vidro-deitado-1600.webp" srcset="/img/marca/vidro-deitado-900.webp 900w, /img/marca/vidro-deitado-1600.webp 1600w" sizes="(max-width: 760px) 160vw, max(92vw, 52rem)" alt="" width="1600" height="900" fetchpriority="high" />
       </picture>
-      <picture class="asa asa-d">
-        <source type="image/avif" srcset="/img/marca/topo-3d-900.avif 900w, /img/marca/topo-3d-1600.avif 1600w" sizes="(max-width: 700px) 180vw, 110vw" />
-        <img src="/img/marca/topo-3d-1600.webp" srcset="/img/marca/topo-3d-900.webp 900w, /img/marca/topo-3d-1600.webp 1600w" sizes="(max-width: 700px) 180vw, 110vw" alt="" width="1600" height="900" fetchpriority="high" />
-      </picture>
+      <!-- a íris: um disco de cor girando, visível só no vidro (máscara feita
+           do próprio render). Dá o rosa e o verde-água no centro. -->
+      <div class="intro-iris"><i class="ir-a" /><i class="ir-b" /></div>
+      <!-- o núcleo: rosa e verde-água parados no meio, atrás do vidro -->
+      <div class="intro-nucleo" />
     </div>
-    <!-- a luz atrás do símbolo (ref. Human): gelo, lilás e um fio de rosé,
-         se movendo devagar. Só gradiente e transform: nada de blur nem JS. -->
-    <div class="intro-luz" aria-hidden="true"><i class="lz-gelo" /><i class="lz-lilas" /><i class="lz-rose" /></div>
 
     <div class="intro-in">
-      <p class="intro-rot intro-fade"><span class="pulso" aria-hidden="true" />agenda aberta · goiânia</p>
+      <p class="intro-rot intro-fade">Goiânia <i aria-hidden="true" /> agenda aberta</p>
       <h1 id="intro-h1" class="intro-title">
-        <span class="ln"><span style="--i: 0">Você vê</span></span><br class="br-e" /> <span class="ln"><span style="--i: 1">o site pronto</span></span><br /> <span class="ln"><span class="intro-brilho" style="--i: 2">antes de pagar.</span></span>
+        <span class="ln"><span style="--i: 0">Você vê o site pronto</span></span><br /> <span class="ln"><span class="intro-brilho" style="--i: 1">antes de pagar</span></span>
       </h1>
+      <p class="intro-sub intro-fade">
+        Sites para negócios de Goiânia, com a prévia
+        no seu nome e no ar em 5 a 15 dias úteis
+      </p>
 
-      <div class="intro-base">
-        <div class="intro-esq intro-fade">
-          <p class="intro-sub">
-            Sites para negócios de Goiânia. Você vê a prévia com o seu nome, aprova,
-            e em 5 a 15 dias úteis ele está no ar.
-          </p>
-        </div>
-
-        <!-- R$ 600 é o número que vende: citrino, Mona larga (manual v2) -->
-        <div class="intro-oferta intro-fade">
-          <!-- o selo em pérola, par do "70% OFF" da Human: a prévia grátis
-               encostada no preço (ChatGPT, 07/12/2026). O texto está no
-               botão e na linha de baixo; aqui é só imagem. -->
+      <div class="intro-oferta intro-fade">
+        <p class="intro-pilula"><i aria-hidden="true" />condição até o 5º cliente</p>
+        <div class="intro-preco">
+          <s>De R$&nbsp;900</s>
+          <p><small>por</small> <strong>R$&nbsp;600</strong></p>
+          <span class="intro-av">pagamento só depois de aprovar</span>
           <img class="intro-moeda" src="/img/icones/selo-previa.webp" alt="" width="320" height="320" decoding="async" />
-          <p class="intro-selo"><strong>R$&nbsp;600</strong><span>até o 5º cliente</span></p>
-          <a :href="ctaHref" target="_blank" rel="noopener" data-track="wa_hero" class="botao intro-cta">Ver minha prévia</a>
-          <p class="intro-risco">A prévia não custa nada. Não gostou, não paga.</p>
-          <!-- quem faz, perto do botão: o rosto é a prova de que não é golpe -->
-          <div class="intro-quem">
-            <img src="/img/kouichi-rosto.webp" alt="" width="40" height="40" />
-            <p>Quem faz: <strong>Victor Kouichi</strong></p>
-          </div>
         </div>
+        <a :href="ctaHref" target="_blank" rel="noopener" data-track="wa_hero" class="botao intro-cta">Ver minha prévia</a>
+        <p class="intro-risco">A prévia não custa nada.<br />Não gostou, não paga.</p>
+        <a href="#trabalhos" class="intro-link">Ver trabalhos</a>
+        <a href="#previa" class="intro-link">Como funciona</a>
       </div>
     </div>
 
-    <!-- trabalho real logo abaixo do botão (manual v2): o lugar da faixa de
-         logos da Human. Cada miniatura leva à galeria. -->
     <nav class="intro-trab intro-fade" aria-label="Trabalhos">
-      <p class="intro-trab-rot">trabalhos para abrir e testar</p>
+      <p class="intro-trab-rot">Sites que já fiz</p>
       <ul>
         <li v-for="t in trabalhos" :key="t.nome">
           <a href="#trabalhos" data-track="hero_trabalhos">
@@ -89,191 +91,248 @@ const trabalhos = [
 
 <style scoped>
 .intro {
-  /* altura do centro do símbolo: o topo do quadro + metade da altura dele */
-  /* o header é fixo por cima do topo: tudo sobe junto, sem a faixa dele */
-  --sim-top: calc(clamp(15rem, 33vh, 19.5rem) - 1rem);
-  --sim-y: calc(var(--sim-top) + max(70vw, 52rem) * 0.28125);
   position: relative;
   isolation: isolate;
   overflow: clip;
-  /* o chão aço-noite embaixo do símbolo, como o campo azul da Human */
+  color: #fff;
+  /* Medido na Human (07/12): base quase preta com quatro luzes paradas
+     (gelo no centro, azul embaixo do símbolo, lilás à esquerda, menta à
+     direita) e três luzes que andam por cima (.intro-amb). */
   background:
-    radial-gradient(70% 45% at 50% var(--sim-y), #1C2546, transparent 75%),
-    var(--lab-bg);
-  color: var(--lab-fg);
+    radial-gradient(34% 24% at 50% 58%, rgb(143 198 232 / 0.36), transparent 72%),
+    radial-gradient(70% 46% at 50% 64%, rgb(63 119 238 / 0.48), transparent 74%),
+    radial-gradient(40% 36% at 6% 74%, rgb(195 183 242 / 0.4), transparent 70%),
+    radial-gradient(34% 30% at 96% 56%, rgb(180 232 214 / 0.26), transparent 70%),
+    #030507;
 }
 
-/* ---------- a luz ---------- */
-.intro-luz { position: absolute; inset: 0; z-index: -2; pointer-events: none; }
-.intro-luz i {
-  position: absolute;
-  left: 50%;
-  top: var(--sim-y);
-  border-radius: 50%;
-  translate: -50% -50%;
-}
-.lz-gelo {
-  width: min(58rem, 120vw);
-  aspect-ratio: 16 / 11;
-  background: radial-gradient(closest-side, rgb(160 198 226 / 0.62), rgb(169 200 216 / 0.16) 42%, transparent 78%);
-}
-.lz-lilas {
-  width: min(40rem, 90vw);
-  aspect-ratio: 1;
-  margin-left: -24%;
-  margin-top: 11%;
-  background: radial-gradient(closest-side, rgb(176 152 232 / 0.32), transparent);
-}
-.lz-rose {
-  width: min(30rem, 70vw);
-  aspect-ratio: 1;
-  margin-left: 20%;
-  margin-top: -8%;
-  background: radial-gradient(closest-side, rgb(244 191 220 / 0.2), transparent);
-}
-
-/* a segunda metade do título em luz: pérola → gelo → lilás */
-.intro-brilho {
-  /* o degradê só pinta dentro da caixa: o padding leva ele até a perna do g */
-  padding-bottom: 0.2em;
-  margin-bottom: -0.2em;
-  background: linear-gradient(95deg, #F3F0EE 10%, #C6DBE6 50%, #C9B9EE 90%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-/* ---------- o 3D, no centro ---------- */
-/* O símbolo fica a 70% da largura do render: o quadro é deslocado para ele
-   cair no meio da tela, logo abaixo do título. As bordas somem no noite. */
+/* ---------- o vidro e a luz ---------- */
+/* O centro do símbolo fica logo abaixo do título, como a estrela da Human:
+   o título passa por cima da luz. */
 .intro-3d {
   position: absolute;
   z-index: -1;
   left: 50%;
-  top: var(--sim-top);
-  width: max(70vw, 52rem);
+  top: clamp(6rem, 15vh, 9rem);
+  width: max(92vw, 52rem);
   aspect-ratio: 16 / 9;
-  transform: translateX(-70.3%);
+  translate: -53% 20px;
   pointer-events: none;
-  /* o render tem fundo escuro opaco: em lighten o escuro some na luz de
-     trás e o vidro, mais claro que ela, fica inteiro */
-  mix-blend-mode: lighten;
-  /* elipse em volta do símbolo: o quadro do render nunca aparece */
-  -webkit-mask-image: radial-gradient(30% 50% at 70.3% 50%, #000 15%, rgb(0 0 0 / 0.45) 55%, transparent 100%);
-  mask-image: radial-gradient(30% 50% at 70.3% 50%, #000 15%, rgb(0 0 0 / 0.45) 55%, transparent 100%);
+  -webkit-mask-image: radial-gradient(42% 50% at 50% 50%, #000 40%, transparent 100%);
+  mask-image: radial-gradient(42% 50% at 50% 50%, #000 40%, transparent 100%);
+  /* o preto do render some no marinho (screen) e o azul elétrico dele
+     cai para o azul mais calmo da Human */
+  mix-blend-mode: screen;
+  filter: saturate(0.7) brightness(1.1);
 }
-.intro-3d img { width: 100%; height: 100%; object-fit: cover; }
-/* a fenda do símbolo fica a 69% da largura do render */
-.intro-3d { perspective: 1600px; }
-.asa { position: absolute; inset: 0; transform-origin: 69% 50%; }
-.asa-e { clip-path: inset(0 31% 0 0); }
-.asa-d { clip-path: inset(0 0 0 69%); }
+.intro-3d img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* ---------- as luzes que andam ---------- */
+.intro-amb { position: absolute; inset: 0; z-index: -2; pointer-events: none; }
+.intro-amb i { position: absolute; left: -24%; top: -24%; width: 148%; height: 148%; opacity: 0.8; }
+.am-azul { background: radial-gradient(32% 26% at 48% 41%, rgb(63 119 238 / 0.7) 0%, rgb(27 63 143 / 0.6) 42%, transparent 78%); }
+.am-gelo { background: radial-gradient(34% 19% at 51% 43%, rgb(143 198 232 / 0.18) 0%, rgb(63 119 238 / 0.4) 36%, transparent 78%); }
+.am-marinho { background: radial-gradient(34% 24% at 53% 52%, rgb(27 47 122 / 0.9) 0%, rgb(63 119 238 / 0.3) 44%, transparent 79%); }
+
+/* ---------- o núcleo ---------- */
+.intro-nucleo {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(11% 15% at 45% 45%, rgb(240 150 215 / 0.55), transparent 72%),
+    radial-gradient(12% 15% at 56% 57%, rgb(95 217 180 / 0.5), transparent 72%),
+    radial-gradient(20% 24% at 50% 51%, rgb(226 218 247 / 0.35), transparent 75%);
+}
+
+/* ---------- a íris no vidro ---------- */
+.intro-iris {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  mix-blend-mode: color;
+  -webkit-mask: url(/img/marca/vidro-deitado-mascara.webp) center / cover luminance;
+  mask: url(/img/marca/vidro-deitado-mascara.webp) center / cover luminance;
+}
+.intro-iris i { position: absolute; left: 50%; top: 50%; width: 70%; aspect-ratio: 1; margin: -35% 0 0 -35%; border-radius: 50%; }
+.ir-a { background: conic-gradient(from 210deg, #E48FD0, #9D86F0 18%, #58B4EE 34%, #3FCFA6 48%, #5FD9B4 60%, #3F77EE 78%, #E48FD0); }
+.ir-b { background: conic-gradient(from 30deg, #F0C4E4, #C3B7F2 22%, #8FC6E8 44%, #B4E8D6 62%, #C3B7F2 82%, #F0C4E4); opacity: 0.3; }
+
+/* embaixo, o azul desce até o preto, como o chão da Human */
+.intro::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 100%;
+  z-index: -1;
+  /* o preto volta nas bordas, mais em cima e embaixo, menos à direita */
+  background:
+    linear-gradient(rgb(3 5 7 / 0.7), rgb(3 5 7 / 0) 22%, rgb(3 5 7 / 0) 72%, rgb(3 5 7 / 0.9)),
+    radial-gradient(120% 70% at 52% 50%, rgb(3 5 7 / 0) 55%, rgb(3 5 7 / 0.55) 100%);
+  pointer-events: none;
+}
 
 .intro-in {
+  position: relative;
   max-width: var(--lab-wrap);
   margin-inline: auto;
-  padding: clamp(6.5rem, 13vh, 8rem) var(--lab-edge) 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-.intro-rot {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  color: var(--lab-dim);
-}
-.intro-title {
-  margin-top: 1.25rem;
-  font-weight: 400;
-  font-size: clamp(2.7rem, 6.4vw, 6rem);
-  line-height: 1.04;
-  letter-spacing: -0.04em;
-}
-/* folga embaixo para a perna do g, do p e do ç não ser cortada pela máscara */
-.ln { display: inline-block; overflow: hidden; padding-bottom: 0.2em; margin-bottom: -0.2em; vertical-align: top; }
-.ln > span { display: inline-block; white-space: nowrap; }
-.br-e { display: none; }
-
-/* texto à esquerda do símbolo, oferta à direita, como na Human */
-.intro-base {
-  width: 100%;
+  padding: clamp(5.5rem, 11vh, 6.75rem) var(--lab-edge) 0;
+  min-height: min(100svh, 62rem);
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto auto auto 1fr;
+  justify-items: center;
+}
+.intro-rot {
+  grid-column: 1 / -1;
+  display: inline-flex;
   align-items: center;
-  gap: 2rem;
-  margin-top: clamp(4rem, 11vh, 7rem);
-  text-align: left;
+  gap: 0.7rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
 }
-.intro-esq { display: grid; gap: 1rem; justify-items: start; max-width: 25rem; }
-.intro-sub { font-size: 1.0625rem; line-height: 1.55; color: var(--lab-dim); }
+.intro-rot i { position: relative; width: 6px; height: 6px; border-radius: 50%; background: #B4E8D6; box-shadow: 0 0 8px #B4E8D6; }
+/* o pulso: um anel verde que abre e some, como o da Human */
+.intro-rot i::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #B4E8D6; opacity: 0; }
+.intro-title {
+  grid-column: 1 / -1;
+  margin-top: 1.4rem;
+  font-weight: 400;
+  font-size: clamp(2.6rem, 5.4vw, 5.4rem);
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  text-align: center;
+}
+/* a segunda linha em luz, o degradê frio da Human */
+.intro-brilho {
+  padding-bottom: 0.2em;
+  margin-bottom: -0.2em;
+  background: linear-gradient(115deg, #F1F2EF 12%, #D3CDF3 46%, #BCD9EE 78%, #F1F2EF 98%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+/* folga embaixo para a perna do p e do g não ser cortada pela máscara */
+.ln { display: inline-block; overflow: hidden; padding-bottom: 0.2em; margin-bottom: -0.2em; vertical-align: top; }
+.ln > span { display: inline-block; white-space: nowrap; }
 
-.intro-oferta { position: relative; justify-self: end; display: grid; gap: 0.9rem; justify-items: start; width: min(100%, 19rem); }
-.intro-selo { display: flex; align-items: baseline; gap: 0.75rem; font-size: 0.95rem; color: var(--lab-dim); }
-.intro-selo strong {
-  font-size: clamp(2.2rem, 3.2vw, 2.75rem);
-  font-weight: 520;
-  font-stretch: 118%;
-  letter-spacing: -0.02em;
-  line-height: 1;
-  color: #F6ED99;
+/* o texto pequeno embaixo do título, na esquerda, alinhado à direita */
+.intro-sub {
+  grid-column: 1;
+  justify-self: end;
+  margin: clamp(4rem, 13.5vh, 8.5rem) clamp(3rem, 12.5vw, 13rem) 0 0;
+  max-width: 20.5rem;
+  text-align: right;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: rgb(241 242 239 / 0.75);
 }
-.intro-cta { width: 100%; }
-/* PNG com fundo transparente (a animação de entrada isola a oferta, e o
-   lighten não alcançava a luz de trás); flutua devagar, só transform */
+
+/* ---------- a oferta, embaixo à direita ---------- */
+.intro-oferta {
+  grid-column: 2;
+  grid-row: 4;
+  align-self: end;
+  justify-self: center;
+  display: grid;
+  justify-items: start;
+  gap: 0.5rem;
+  width: min(100%, 17rem);
+  margin: 2rem 0 clamp(1.25rem, 3vh, 2rem) 9rem;
+}
+.intro-pilula {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.32rem 0.95rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.14);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.26);
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.intro-pilula i { width: 6px; height: 6px; border-radius: 50%; background: #B4E8D6; box-shadow: 0 0 8px #B4E8D6; }
+.intro-preco { position: relative; display: grid; gap: 0.1rem; margin-top: 0.4rem; }
+.intro-preco s { font-size: 1rem; color: rgb(241 242 239 / 0.75); text-decoration-thickness: 1px; }
+.intro-preco p { display: flex; align-items: baseline; gap: 0.6rem; }
+.intro-preco small { font-size: 1.05rem; color: rgb(241 242 239 / 0.8); }
+.intro-preco strong { font-size: clamp(2.25rem, 3vw, 2.8rem); font-weight: 400; letter-spacing: -0.03em; line-height: 1; }
+.intro-av { font-size: 0.85rem; color: rgb(241 242 239 / 0.8); }
 .intro-moeda {
   position: absolute;
-  top: -4.6rem;
-  right: -2.4rem;
-  width: 5.75rem;
+  top: 0.2rem;
+  right: -7rem;
+  width: 6.25rem;
   height: auto;
   rotate: 8deg;
   pointer-events: none;
-  filter: drop-shadow(0 12px 18px rgb(0 0 0 / 0.45));
+  filter: drop-shadow(0 16px 24px rgb(0 0 0 / 0.5));
 }
-.intro-risco { font-size: 0.875rem; color: var(--lab-dim); }
-.intro-quem { display: flex; align-items: center; gap: 0.65rem; padding-top: 0.9rem; border-top: 1px solid var(--lab-line-2); width: 100%; }
-.intro-quem img { width: 2.5rem; height: 2.5rem; border-radius: 50%; object-fit: cover; }
-.intro-quem p { font-size: 0.92rem; color: var(--lab-dim); }
-.intro-quem strong { color: var(--lab-fg); font-weight: 500; }
+.lab .intro-cta.botao {
+  margin-top: 0.55rem;
+  min-height: 3rem;
+  padding: 0 1.75rem;
+  border-radius: 999px;
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  /* o CTA do topo: mais claro em cima e com uma luz azul embaixo */
+  background: linear-gradient(180deg, #CDE3EE, #A9C8D8);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55), 0 14px 36px -10px rgb(63 119 238 / 0.75), 0 0 0 1px rgb(188 217 238 / 0.35);
+}
+.lab .intro-cta.botao:hover { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.6), 0 18px 40px -10px rgb(63 119 238 / 0.9), 0 0 0 1px rgb(188 217 238 / 0.5); }
+.intro-risco { margin-top: 0.1rem; font-size: 0.6875rem; line-height: 1.4; color: rgb(241 242 239 / 0.75); }
+.intro-link + .intro-link { margin-top: -0.25rem; }
+.intro-link {
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #BCD9EE;
+  border-bottom: 1px solid rgb(188 217 238 / 0.5);
+  padding-bottom: 0.1rem;
+}
+.intro-link:hover { border-color: #BCD9EE; }
 
-/* ---------- faixa dos trabalhos ---------- */
+/* ---------- faixa dos trabalhos (o lugar do "marcas que confiam") ---------- */
 .intro-trab {
+  position: relative;
   max-width: var(--lab-wrap);
-  margin: clamp(6rem, 15vh, 9rem) auto 0;
+  margin: 0 auto;
   padding: 0 var(--lab-edge) clamp(3rem, 8vh, 5rem);
 }
-.intro-trab-rot { margin-bottom: 1rem; font-family: var(--font-mono); font-size: 0.8125rem; color: var(--lab-dim); text-align: center; }
+.intro-trab-rot { margin-bottom: 1rem; font-size: 0.8rem; color: rgb(241 242 239 / 0.7); text-align: center; }
 .intro-trab ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
 .intro-trab a {
   display: flex;
   align-items: center;
   gap: 0.9rem;
   padding: 0.5rem;
-  border-radius: 12px;
-  border: 1px solid var(--lab-line-2);
-  background: rgb(21 24 38 / 0.6);
+  border-radius: 14px;
+  border: 1px solid rgb(255 255 255 / 0.08);
+  background: rgb(255 255 255 / 0.04);
   transition: border-color 0.2s ease-out, background-color 0.2s ease-out;
 }
-.intro-trab a:hover { border-color: rgb(169 200 216 / 0.45); background: rgb(28 37 70 / 0.6); }
-.intro-trab img { flex: none; width: 6.5rem; aspect-ratio: 16 / 10; height: auto; border-radius: 6px; object-fit: cover; object-position: top; }
+.intro-trab a:hover { border-color: rgb(188 217 238 / 0.4); background: rgb(188 217 238 / 0.08); }
+.intro-trab img { flex: none; width: 6.5rem; aspect-ratio: 16 / 10; height: auto; border-radius: 8px; object-fit: cover; object-position: top; }
 .intro-trab span { display: grid; gap: 0.15rem; min-width: 0; }
 .intro-trab strong { font-weight: 500; font-size: 0.95rem; }
-.intro-trab small { font-family: var(--font-mono); font-size: 0.75rem; color: var(--lab-dim); }
+.intro-trab small { font-size: 0.75rem; color: rgb(241 242 239 / 0.6); }
 
 /* ---------- celular ---------- */
 @media (max-width: 760px) {
-  .br-e { display: inline; }
-  .intro-in { padding-top: 5.75rem; }
-  .intro { --sim-top: 14.25rem; --sim-y: calc(var(--sim-top) + 125vw * 0.28125); }
-  .intro-3d { width: 125vw; }
-  /* no celular a oferta sobe: o botão precisa caber na primeira tela */
-  .intro-base { grid-template-columns: 1fr; margin-top: 12.5rem; gap: 2.5rem; }
-  .intro-oferta { order: -1; justify-self: stretch; width: 100%; }
-  .intro-moeda { top: -3.6rem; right: 0; width: 4.75rem; }
+  .intro-in { grid-template-columns: minmax(0, 1fr); padding-top: 6rem; min-height: 0; }
+  .intro-title { font-size: clamp(2.3rem, 10.5vw, 2.9rem); text-wrap: balance; }
+  .ln > span { white-space: normal; }
+  .intro-3d { width: 160vw; top: 16.75rem; translate: -50% 0; }
+  .intro-sub { grid-column: 1; justify-self: center; text-align: center; margin: 1.2rem 0 0; }
+  .intro-oferta { grid-column: 1; grid-row: auto; justify-self: start; margin: 13rem 0 3rem; }
+  .intro-oferta { width: 100%; }
+  .intro-preco { justify-self: stretch; }
+  .intro-moeda { right: 0; top: 0.4rem; width: 4.75rem; }
   .intro-trab ul { grid-template-columns: 1fr; }
   .intro-trab img { width: 5rem; }
 }
@@ -283,21 +342,22 @@ const trabalhos = [
   .ln > span { animation: introLinha 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: calc(0.08s + var(--i) * 0.08s); }
   .intro-fade { animation: introSobe 0.8s cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: 0.34s; }
   .intro-3d img { animation: introLuz 1.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
-  /* a luz respira: só transform, ciclos longos e desencontrados */
-  .lz-gelo { animation: luzA 9s ease-in-out infinite alternate; }
-  .lz-lilas { animation: luzB 11s ease-in-out infinite alternate; }
-  .lz-rose { animation: luzC 7s ease-in-out infinite alternate; }
+  .intro-rot i::after { animation: pulso 2.4s cubic-bezier(0.2, 0.6, 0.4, 1) infinite; }
   .intro-moeda { animation: moeda 6s ease-in-out infinite alternate; }
-  .asa-e { animation: asaE 5s ease-in-out infinite alternate; }
-  .asa-d { animation: asaD 5s ease-in-out infinite alternate; }
+  .intro-amb i { animation: deriva 8s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate; }
+  .am-azul { --de: translate3d(-23%, 15%, 0) scale(0.96); --para: translate3d(24%, -18%, 0) scale(1.12); animation-delay: -2s; }
+  .am-gelo { --de: translate3d(23%, -17%, 0) rotate(-18deg) scale(0.94); --para: translate3d(-22%, 21%, 0) rotate(14deg) scale(1.14); animation-duration: 6s; animation-delay: -4s; }
+  .am-marinho { --de: translate3d(-19%, -22%, 0) scale(1.12); --para: translate3d(21%, 18%, 0) scale(0.98); animation-duration: 10s; animation-delay: -6s; }
+  .ir-a { animation: giro 36s linear infinite; }
+  .ir-b { animation: giro 36s linear infinite reverse; }
 }
-@keyframes asaE { from { transform: rotateY(-4deg); } to { transform: rotateY(22deg); } }
-@keyframes asaD { from { transform: rotateY(4deg); } to { transform: rotateY(-22deg); } }
+/* fora da tela, tudo que se repete para */
+.e-fora :is(.intro-amb i, .intro-iris i, .intro-moeda),
+.e-fora .intro-rot i::after { animation-play-state: paused; }
+@keyframes deriva { from { transform: var(--de); opacity: 0.72; } to { transform: var(--para); opacity: 1; } }
+@keyframes giro { to { transform: rotate(1turn); } }
+@keyframes pulso { 0% { opacity: 0.55; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(3.2); } }
 @keyframes moeda { from { transform: translateY(0); } to { transform: translateY(-6px) rotate(-3deg); } }
-/* amplitude que se vê (a de 3% ninguém notava), ainda lenta */
-@keyframes luzA { from { transform: translate(-8%, 4%) scale(0.88); opacity: 0.8; } to { transform: translate(9%, -6%) scale(1.12); opacity: 1; } }
-@keyframes luzB { from { transform: translate(-22%, 10%) scale(0.9); } to { transform: translate(18%, -12%) scale(1.2); } }
-@keyframes luzC { from { transform: translate(20%, 8%) scale(0.85); opacity: 0.6; } to { transform: translate(-25%, -10%) scale(1.25); opacity: 1; } }
 @keyframes introLinha { from { transform: translateY(105%); } }
 @keyframes introSobe { from { opacity: 0; transform: translateY(24px); } }
 @keyframes introLuz { from { opacity: 0; transform: scale(1.04); } }

@@ -419,13 +419,15 @@ onMounted(async () => {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 3.25rem;
-  padding: 0 1.6rem;
-  border-radius: 8px;
+  min-height: 3.1rem;
+  padding: 0 1.75rem;
+  border-radius: 999px;
   background: var(--lab-act);
   color: var(--lab-act-ink);
   font-weight: 500;
-  font-size: 1rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
   transition: background-color 0.2s ease-out, transform 0.15s ease-out, box-shadow 0.25s ease-out;
 }
 .lab .botao:hover { background: var(--lab-act-hover); box-shadow: 0 10px 30px -10px rgb(169 200 216 / 0.45); }
