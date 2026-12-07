@@ -48,6 +48,10 @@ const trabalhos = [
 
         <!-- R$ 600 é o número que vende: citrino, Mona larga (manual v2) -->
         <div class="intro-oferta intro-fade">
+          <!-- o selo em pérola, par do "70% OFF" da Human: a prévia grátis
+               encostada no preço (ChatGPT, 07/12/2026). O texto está no
+               botão e na linha de baixo; aqui é só imagem. -->
+          <img class="intro-moeda" src="/img/icones/selo-previa.webp" alt="" width="320" height="320" decoding="async" />
           <p class="intro-selo"><strong>R$&nbsp;600</strong><span>até o 5º cliente</span></p>
           <a :href="ctaHref" target="_blank" rel="noopener" data-track="wa_hero" class="botao intro-cta">Ver minha prévia</a>
           <p class="intro-risco">A prévia não custa nada. Não gostou, não paga.</p>
@@ -201,7 +205,7 @@ const trabalhos = [
 }
 .intro-inv:hover { color: var(--lab-fg); }
 
-.intro-oferta { justify-self: end; display: grid; gap: 0.9rem; justify-items: start; width: min(100%, 19rem); }
+.intro-oferta { position: relative; justify-self: end; display: grid; gap: 0.9rem; justify-items: start; width: min(100%, 19rem); }
 .intro-selo { display: flex; align-items: baseline; gap: 0.75rem; font-size: 0.95rem; color: var(--lab-dim); }
 .intro-selo strong {
   font-size: clamp(2.2rem, 3.2vw, 2.75rem);
@@ -212,6 +216,18 @@ const trabalhos = [
   color: #F6ED99;
 }
 .intro-cta { width: 100%; }
+/* PNG com fundo transparente (a animação de entrada isola a oferta, e o
+   lighten não alcançava a luz de trás); flutua devagar, só transform */
+.intro-moeda {
+  position: absolute;
+  top: -4.6rem;
+  right: -2.4rem;
+  width: 5.75rem;
+  height: auto;
+  rotate: 8deg;
+  pointer-events: none;
+  filter: drop-shadow(0 12px 18px rgb(0 0 0 / 0.45));
+}
 .intro-risco { font-size: 0.875rem; color: var(--lab-dim); }
 .intro-quem { display: flex; align-items: center; gap: 0.65rem; padding-top: 0.9rem; border-top: 1px solid var(--lab-line-2); width: 100%; }
 .intro-quem img { width: 2.5rem; height: 2.5rem; border-radius: 50%; object-fit: cover; }
@@ -251,6 +267,7 @@ const trabalhos = [
   /* no celular a oferta sobe: o botão precisa caber na primeira tela */
   .intro-base { grid-template-columns: 1fr; margin-top: 12.5rem; gap: 2.5rem; }
   .intro-oferta { order: -1; justify-self: stretch; width: 100%; }
+  .intro-moeda { top: -3.6rem; right: 0; width: 4.75rem; }
   .intro-trab ul { grid-template-columns: 1fr; }
   .intro-trab img { width: 5rem; }
 }
@@ -264,7 +281,9 @@ const trabalhos = [
   .lz-gelo { animation: luzA 14s ease-in-out infinite alternate; }
   .lz-lilas { animation: luzB 17s ease-in-out infinite alternate; }
   .lz-rose { animation: luzC 11s ease-in-out infinite alternate; }
+  .intro-moeda { animation: moeda 6s ease-in-out infinite alternate; }
 }
+@keyframes moeda { from { transform: translateY(0); } to { transform: translateY(-6px) rotate(-3deg); } }
 @keyframes luzA { from { transform: scale(0.94); } to { transform: translate(3%, -2%) scale(1.06); } }
 @keyframes luzB { from { transform: translate(-6%, 3%); } to { transform: translate(8%, -4%) scale(1.1); } }
 @keyframes luzC { from { transform: translate(5%, 2%) scale(0.9); } to { transform: translate(-7%, -3%) scale(1.15); } }

@@ -74,9 +74,9 @@ onNuxtReady(() => {
 // "Metade" em vez de "R$ 300": depois do 5º cliente o preço muda e o texto
 // continua certo. O prazo conta da aprovação, como no topo.
 const passos = [
-  { quando: 'hoje', t: 'Você me chama no WhatsApp', d: 'Só preciso do nome e do que você faz. Logo e fotos, se tiver.', paga: 'R$ 0' },
-  { quando: 'em seguida', t: 'Você vê a prévia', d: 'O seu site funcionando num link, no seu celular, já com o seu nome.', paga: 'Metade, se aprovar' },
-  { quando: '5 a 15 dias úteis', t: 'Seu site no ar', d: 'Rápido no celular, com o WhatsApp à vista e duas rodadas de ajuste.', paga: 'A outra metade' }
+  { ic: 'balao', quando: 'hoje', t: 'Você me chama no WhatsApp', d: 'Só preciso do nome e do que você faz. Logo e fotos, se tiver.', paga: 'R$ 0' },
+  { ic: 'janela', quando: 'em seguida', t: 'Você vê a prévia', d: 'O seu site funcionando num link, no seu celular, já com o seu nome.', paga: 'Metade, se aprovar' },
+  { ic: 'globo', quando: '5 a 15 dias úteis', t: 'Seu site no ar', d: 'Rápido no celular, com o WhatsApp à vista e duas rodadas de ajuste.', paga: 'A outra metade' }
 ]
 </script>
 
@@ -186,6 +186,8 @@ const passos = [
 
         <ol class="pv-passos">
           <li v-for="(p, i) in passos" :key="p.t" class="pv-passo placa">
+            <!-- ícones em pérola, o mesmo material do símbolo (ChatGPT, 07/12/2026) -->
+            <img class="pv-ic" :src="`/img/icones/ic-${p.ic}.webp`" alt="" width="240" height="240" loading="lazy" decoding="async" />
             <p class="pv-quando">0{{ i + 1 }} · {{ p.quando }}</p>
             <h3 class="pv-t">{{ p.t }}</h3>
             <p class="pv-d">{{ p.d }}</p>
@@ -217,6 +219,9 @@ const passos = [
 .pv-passos { display: grid; gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
 @media (min-width: 1000px) { .pv-passos { margin-top: 2.15rem; } }
 .pv-passo { display: grid; gap: 0.45rem; padding: 1.1rem 1.25rem; }
+/* o fundo do render é noite: em lighten ele some na placa, que é mais clara */
+.pv-ic { position: absolute; top: 0.5rem; right: 0.6rem; width: 4rem; height: 4rem; mix-blend-mode: lighten; pointer-events: none; }
+.pv-passo :is(.pv-quando, .pv-t) { padding-right: 4rem; }
 .pv-quando { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--lab-dim); }
 .pv-t { font-size: 1.125rem; font-weight: 500; letter-spacing: -0.015em; }
 .pv-d { font-size: 0.92rem; line-height: 1.5; color: var(--lab-dim); }
