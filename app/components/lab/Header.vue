@@ -9,12 +9,11 @@ import { waLink } from '~/data/contato'
 // "Site novo" leva ao começo da seção, mas acende pelo bloco dele, senão
 // acenderia junto com o "Site invadido", que mora na mesma seção.
 const links = [
+  // na ordem da página desde a home B (07/12/2026)
+  { label: 'Trabalhos', href: '#trabalhos', alvo: 'trabalhos', so: 'desktop' },
+  { label: 'Como funciona', href: '#previa', alvo: 'previa', so: 'desktop' },
   { label: 'Site novo', href: '#servicos', alvo: 'site-novo', so: 'largo' },
   { label: 'Site invadido', href: '#site-invadido', alvo: 'site-invadido' },
-  // Trabalhos entrou no lugar de Quem faz (27/11/2026): as demos são a
-  // prova que o cliente procura; Quem faz continua na página.
-  { label: 'Trabalhos', href: '#trabalhos', alvo: 'trabalhos', so: 'desktop' },
-  { label: 'Como funciona', href: '#processo', alvo: 'processo', so: 'desktop' },
   { label: 'Dúvidas', href: '#faq', alvo: 'faq', so: 'desktop' }
 ]
 

@@ -134,11 +134,9 @@ const noTopo = ref(true)
 // no rodapé também: ele cobria o nome gigante e as tangerinas
 const noPe = ref(false)
 const semFlutuante = computed(() => noFecho.value || noTopo.value || noPe.value)
-// no capítulo laranja o botão laranja some no fundo: lá ele vira tinta
-const noLaranja = ref(false)
 
 onMounted(() => {
-  const alvos: Array<[string, Ref<boolean>]> = [['.ct-final', noFecho], ['#topo', noTopo], ['#sobre', noLaranja], ['.pe', noPe]]
+  const alvos: Array<[string, Ref<boolean>]> = [['.ct-final', noFecho], ['#topo', noTopo], ['.pe', noPe]]
   const ios = alvos.flatMap(([sel, flag]) => {
     const el = document.querySelector(sel)
     if (!el) return []
@@ -162,7 +160,7 @@ onMounted(() => {
       rel="noopener"
       data-track="wa_fab"
       class="lab-float"
-      :class="{ 'is-oculto': semFlutuante, 'is-tinta': noLaranja }"
+      :class="{ 'is-oculto': semFlutuante }"
       :aria-hidden="semFlutuante"
       :tabindex="semFlutuante ? -1 : undefined"
     >
@@ -171,13 +169,13 @@ onMounted(() => {
     </a>
 
     <main id="conteudo" tabindex="-1">
+      <!-- Home B (07/12/2026, manual v2, ref. Human Academy): topo com a
+           faixa dos trabalhos, galeria, prévia com os passos, preço, quem
+           faz, dúvidas. Noite do começo ao fim, com luz gelo nas placas. -->
       <LabIntro />
-      <div class="passagem" aria-hidden="true" />
-      <LabServices />
-      <div class="passagem sobe" aria-hidden="true" />
       <LabWork />
-      <div class="passagem" aria-hidden="true" />
-      <LabProcess />
+      <LabPrevia />
+      <LabServices />
       <LabManifest />
       <LabContact />
     </main>
@@ -189,26 +187,25 @@ onMounted(() => {
    leem daqui. Ficam presos a .lab, então nada vaza pra outra rota.
    O nome "lab" vem de quando esta era a versão experimental. */
 .lab {
-  /* Manual v2 (07/12/2026): base neutra, cor como luz. Pérola segura a
-     leitura, noite fica para o topo, os trabalhos e o rodapé, papel lilás
-     para o Quem faz. Os tokens não são escopados: os filhos leem daqui. */
-  --lab-bg: #F3F0EE;
+  /* Home B (07/12/2026): noite do começo ao fim, como a Human; a cor entra
+     como luz gelo nas placas. Pérola e lilás continuam nas classes abaixo
+     para quem precisar. Os tokens não são escopados: os filhos leem daqui. */
+  --lab-bg: #07080F;
   --lab-grao: none;
-  --lab-surface: #FBFAF8;
-  --lab-fg: #07080F;
-  --lab-dim: #5D606B;
-  /* tinta da peça: link e detalhe no claro (gelo-t, 8:1 na pérola) */
-  --lab-accent: #234D63;
-  --lab-accent-txt: #234D63;
-  --lab-line: #DAD6D2;
-  --lab-line-2: #C4BFBA;
-  /* ação: no claro o botão é noite (gelo no claro some, 1,6:1) */
-  --lab-act: #07080F;
-  --lab-act-ink: #F3F0EE;
-  --lab-act-hover: #2A2E40;
-  /* status: menta só em quadrado; no claro, a versão escura dela */
-  --lab-sinal: #176A4E;
-  /* citrino: só marca-texto no claro e número no escuro, um por tela */
+  --lab-surface: #151826;
+  --lab-fg: #F3F0EE;
+  --lab-dim: #9DA1AE;
+  --lab-accent: #A9C8D8;
+  --lab-accent-txt: #A9C8D8;
+  --lab-line: #1E2130;
+  --lab-line-2: #2E3346;
+  /* ação: gelo com texto noite (manual v2) */
+  --lab-act: #A9C8D8;
+  --lab-act-ink: #07080F;
+  --lab-act-hover: #BBD5E2;
+  /* status: menta, só em quadrado */
+  --lab-sinal: #8EE3C0;
+  /* citrino: só número no escuro, um por tela */
   --lab-marca: #F6ED99;
   --font-papel: 'Mona Sans Variable', 'Mona Sans', system-ui, sans-serif;
   --font-mono: 'Monaspace Neon', ui-monospace, monospace;
@@ -281,31 +278,54 @@ onMounted(() => {
   --lab-sinal: #8EE3C0;
 }
 
-/* Luz no escuro (07/12/2026, ref. Human Academy, escolha dele): entre noite
-   e pérola não há corte seco, há uma passagem que clareia pelo aço-noite.
-   Fica num bloco próprio, fora das seções, para nunca ficar texto em cima. */
-.lab .passagem {
-  height: clamp(12rem, 30vh, 20rem);
-  /* curva suave (vários pontos) para não formar faixa; o frio entra só
-     de leve no meio, sem virar horizonte azul */
-  background: linear-gradient(in oklab to bottom,
-    #07080F 0%, #0A0C15 12%, #141826 28%, #2A3040 44%,
-    #555B68 60%, #8E929B 74%, #C6C6C9 87%, #E7E4E3 95%, #F3F0EE 100%);
+/* Placa (07/12/2026, ref. Human): a superfície dos cartões. Aço-noite no
+   alto, sumindo no noite, com a luz gelo vindo do canto e um fio de luz na
+   borda de cima. Uma luz só, sempre gelo. */
+.lab .placa {
+  position: relative;
+  border-radius: 12px;
+  background:
+    radial-gradient(60% 80% at 92% 0%, rgb(169 200 216 / 0.14), transparent 70%),
+    linear-gradient(165deg, #141A30, #0B0E19 70%);
+  box-shadow: inset 0 1px 0 rgb(243 240 238 / 0.07), 0 0 0 1px rgb(201 205 214 / 0.07);
 }
-.lab .passagem.sobe { transform: scaleY(-1); }
-.lab .passagem + .sec, .lab .passagem + .pe { border-top: 0; }
+
+/* Cabeçalho de seção (ref. Human): título grande à esquerda, uma frase
+   pequena à direita, embaixo. No celular, um embaixo do outro. */
+.lab .cab { display: grid; gap: var(--sp-2); align-items: end; }
+.lab .cab .sec-rotulo { margin-bottom: var(--sp-2); }
+.lab .cab-p { max-width: 30rem; line-height: 1.55; color: var(--lab-dim); }
+@media (min-width: 900px) {
+  .lab .cab { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--sp-5); }
+}
+
+/* Botão primário (manual v2): retângulo de raio 8, gelo com texto noite */
+.lab .botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding: 0 1.6rem;
+  border-radius: 8px;
+  background: var(--lab-act);
+  color: var(--lab-act-ink);
+  font-weight: 500;
+  font-size: 1rem;
+  transition: background-color 0.2s ease-out, transform 0.15s ease-out, box-shadow 0.25s ease-out;
+}
+.lab .botao:hover { background: var(--lab-act-hover); box-shadow: 0 10px 30px -10px rgb(169 200 216 / 0.45); }
+.lab .botao:active { transform: translateY(1px); }
 
 /* overscroll na cor do papel do topo (o creme #F3EAD8 aparecia ao puxar) */
 /* a fonte do body também: o anúncio de rota do Nuxt (invisível) puxava o
    Space Grotesk do main.css só para ele */
-body:has(.lab) { background: #F3F0EE; font-family: 'Mona Sans Variable', system-ui, sans-serif; }
+body:has(.lab) { background: #07080F; font-family: 'Mona Sans Variable', system-ui, sans-serif; }
 
 /* Seção padrão: rótulo numa coluna estreita à esquerda, conteúdo à direita.
    É a mesma proporção do topo (foto 5, texto 7), então a margem esquerda
    do conteúdo cai sempre no mesmo lugar da página pra baixo. */
 .lab .sec {
   padding: var(--sec) var(--lab-edge);
-  border-top: 1px solid var(--lab-line);
   background: var(--lab-bg);
   color: var(--lab-fg);
 }
@@ -405,7 +425,6 @@ body:has(.lab) { background: #F3F0EE; font-family: 'Mona Sans Variable', system-
   transition: transform 0.35s var(--ease), opacity 0.35s var(--ease);
 }
 .lab-float:hover { transform: translateY(-3px); }
-.lab-float.is-tinta { background: #07080F; color: #F3F0EE; }
 .lab-float.is-oculto {
   opacity: 0;
   transform: translateY(1rem) scale(0.9);

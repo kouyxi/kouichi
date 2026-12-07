@@ -10,10 +10,10 @@
 import { email, cidade, nomeCompleto, waLink, whatsappDisplay } from '~/data/contato'
 
 const mapa = [
+  { label: 'Trabalhos', href: '#trabalhos' },
+  { label: 'Como funciona', href: '#previa' },
   { label: 'Site novo', href: '#servicos' },
   { label: 'Site invadido', href: '#site-invadido' },
-  { label: 'Trabalhos', href: '#trabalhos' },
-  { label: 'Como funciona', href: '#processo' },
   { label: 'Quem faz', href: '#sobre' },
   { label: 'Dúvidas', href: '#faq' }
 ]
