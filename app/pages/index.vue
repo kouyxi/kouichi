@@ -250,6 +250,7 @@ onMounted(async () => {
            faz, dúvidas. Noite do começo ao fim, com luz gelo nas placas. -->
       <LabIntro />
       <CasaTudo />
+      <CasaPalavras />
     </main>
   </div>
 </template>
