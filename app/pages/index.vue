@@ -254,6 +254,7 @@ onMounted(async () => {
       <CasaPrevia />
       <CasaVitrine />
       <CasaPlataforma />
+      <CasaBaralho />
     </main>
   </div>
 </template>
