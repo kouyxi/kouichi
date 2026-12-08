@@ -3,7 +3,8 @@ import { waLink } from '~/data/contato'
 
 // Topo v6 (07/12/2026, home B pelo manual v2, ref. Human Academy): o título
 // no centro, o símbolo 3D no meio da tela, o texto à esquerda dele e a
-// oferta (R$ 600, botão, quem faz) à direita. Embaixo do botão, a faixa com
+// prévia grátis (botão, quem faz) à direita; o preço fica só na seção Preço
+// (decisão dele, 07/12/2026). Embaixo do botão, a faixa com
 // os três trabalhos. O navegador da prévia saiu daqui: virou a seção
 // "A prévia", que também absorveu o "Como funciona".
 const nome = useState('lab-nome', () => '')
@@ -53,23 +54,22 @@ onMounted(() => {
     <div class="intro-in">
       <p class="intro-rot intro-fade">Goiânia <i aria-hidden="true" /> agenda aberta</p>
       <h1 id="intro-h1" class="intro-title">
-        <span class="ln"><span style="--i: 0">Você vê o site pronto</span></span><br /> <span class="ln"><span class="intro-brilho" style="--i: 1">antes de pagar</span></span>
+        <span class="ln"><span style="--i: 0">Todo site que eu faço</span></span><br /> <span class="ln"><span class="intro-brilho" style="--i: 1">tem um número para melhorar</span></span>
       </h1>
       <p class="intro-sub intro-fade">
-        Sites para negócios de Goiânia, com a prévia
-        no seu nome e no ar em 5 a 15 dias úteis
+        Antes de desenhar, a gente combina o que conta como resultado:
+        contatos, agendamentos, pedidos. Depois eu te mostro se subiu
       </p>
 
       <div class="intro-oferta intro-fade">
-        <p class="intro-pilula"><i aria-hidden="true" />condição até o 5º cliente</p>
+        <p class="intro-pilula"><i aria-hidden="true" />o primeiro passo</p>
         <div class="intro-preco">
-          <s>De R$&nbsp;900</s>
-          <p><small>por</small> <strong>R$&nbsp;600</strong></p>
-          <span class="intro-av">pagamento só depois de aprovar</span>
+          <p><strong>Prévia grátis</strong></p>
+          <span class="intro-av">o site pronto, no seu nome</span>
           <img class="intro-moeda" src="/img/icones/selo-previa.webp" alt="" width="320" height="320" decoding="async" />
         </div>
         <a :href="ctaHref" target="_blank" rel="noopener" data-track="wa_hero" class="botao intro-cta">Ver minha prévia</a>
-        <p class="intro-risco">A prévia não custa nada.<br />Não gostou, não paga.</p>
+        <p class="intro-risco">Você só paga se aprovar.<br />Não gostou, não paga.</p>
         <a href="#trabalhos" class="intro-link">Ver trabalhos</a>
         <a href="#previa" class="intro-link">Como funciona</a>
       </div>
@@ -255,9 +255,7 @@ onMounted(() => {
 }
 .intro-pilula i { width: 6px; height: 6px; border-radius: 50%; background: #B4E8D6; box-shadow: 0 0 8px #B4E8D6; }
 .intro-preco { position: relative; display: grid; gap: 0.1rem; margin-top: 0.4rem; }
-.intro-preco s { font-size: 1rem; color: rgb(241 242 239 / 0.75); text-decoration-thickness: 1px; }
 .intro-preco p { display: flex; align-items: baseline; gap: 0.6rem; }
-.intro-preco small { font-size: 1.05rem; color: rgb(241 242 239 / 0.8); }
 .intro-preco strong { font-size: clamp(2.25rem, 3vw, 2.8rem); font-weight: 400; letter-spacing: -0.03em; line-height: 1; }
 .intro-av { font-size: 0.85rem; color: rgb(241 242 239 / 0.8); }
 .intro-moeda {
@@ -327,7 +325,7 @@ onMounted(() => {
   .intro-in { grid-template-columns: minmax(0, 1fr); padding-top: 6rem; min-height: 0; }
   .intro-title { font-size: clamp(2.3rem, 10.5vw, 2.9rem); text-wrap: balance; }
   .ln > span { white-space: normal; }
-  .intro-3d { width: 160vw; top: 16.75rem; translate: -50% 0; }
+  .intro-3d { width: 160vw; top: 20.75rem; translate: -50% 0; }
   .intro-sub { grid-column: 1; justify-self: center; text-align: center; margin: 1.2rem 0 0; }
   .intro-oferta { grid-column: 1; grid-row: auto; justify-self: start; margin: 13rem 0 3rem; }
   .intro-oferta { width: 100%; }

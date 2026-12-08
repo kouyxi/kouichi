@@ -167,10 +167,8 @@ onMounted(async () => {
     <div class="ins-barra" :class="{ 'is-oculto': noTopo }" :aria-hidden="noTopo" :inert="noTopo || undefined">
       <span class="ib-selo"><i class="ib-pulso" aria-hidden="true" />Agenda aberta</span>
       <span class="ib-oferta">
-        <span class="ib-off">Até o 5º cliente</span>
-        <s class="ib-ancora"><span class="sr-only">De </span>R$&nbsp;900</s>
-        <strong class="ib-valor"><span class="sr-only">por </span>R$&nbsp;600</strong>
-        <span class="ib-avista">prévia grátis</span>
+        <span class="ib-off">Prévia grátis</span>
+        <strong class="ib-valor">Veja o site antes de pagar</strong>
       </span>
       <a class="ib-botao" :href="whatsapp" target="_blank" rel="noopener" data-track="wa_fab">Ver minha prévia</a>
     </div>
@@ -382,10 +380,7 @@ body:has(.lab) { background: #07080F; font-family: 'Mona Sans Variable', system-
 .ib-pulso { position: relative; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: #9ED9C3; }
 .ib-oferta { display: grid; grid-template-columns: auto auto; align-items: center; gap: 0.375rem 0.625rem; padding-left: 1.75rem; border-left: 1px solid rgb(3 5 7 / 0.16); white-space: nowrap; line-height: 1; }
 .ib-off { justify-self: start; padding: 0.3125rem 0.6875rem; border-radius: 999px; background: #030507; color: #fff; font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; }
-.ib-ancora { position: relative; font-size: 1rem; color: rgb(3 5 7 / 0.58); text-decoration: none; }
-.ib-ancora::after { content: ''; position: absolute; top: 52%; left: -0.12em; right: -0.12em; height: max(2px, 0.07em); border-radius: 999px; background: currentColor; }
-.ib-valor { font-size: 1.75rem; font-weight: 400; letter-spacing: -0.03em; }
-.ib-avista { align-self: end; padding-bottom: 0.3em; font-size: 0.875rem; color: rgb(3 5 7 / 0.72); }
+.ib-valor { font-size: 1.25rem; font-weight: 400; letter-spacing: -0.02em; }
 .ib-botao { display: inline-flex; align-items: center; height: 3rem; padding-inline: 1.5rem; border-radius: 999px; background: #030507; color: #fff; white-space: nowrap; font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; transition: background-color 0.2s var(--c-ease); }
 .ib-botao:hover { background: #1C2546; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -394,21 +389,18 @@ body:has(.lab) { background: #07080F; font-family: 'Mona Sans Variable', system-
   .ib-pulso::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: #9ED9C3; animation: ib-pulso 1.6s var(--c-ease) infinite; }
 }
 @keyframes ib-pulso { from { opacity: 0.55; transform: scale(1); } to { opacity: 0; transform: scale(2.8); } }
-@media (min-width: 900px) and (max-width: 1023px) { .ib-ancora, .ib-avista { display: none; } }
 @media (max-width: 899px) {
   .ins-barra { grid-template-columns: 1fr auto; grid-template-areas: 'selo selo' 'oferta botao'; gap: 0.5rem 0.75rem; width: calc(100% - 1rem); max-width: none; padding: 0.625rem 0.625rem 0.625rem 1rem; border-radius: var(--c-raio); }
   .ib-selo { grid-area: selo; }
   .ib-oferta { grid-area: oferta; display: flex; align-items: center; gap: 0.5rem; padding-left: 0; border-left: 0; }
   .ib-off { padding: 0.25rem 0.5rem; font-size: 0.625rem; }
-  .ib-ancora, .ib-avista { display: none; }
-  .ib-valor { font-size: 1.25rem; }
+  .ib-valor { display: none; }
   .ib-botao { grid-area: botao; height: 2.5rem; padding-inline: 1rem; }
   .ib-creditos { padding-bottom: calc(1.5rem + 6.5rem); }
 }
 @media (max-width: 379px) {
   .ins-barra { column-gap: 0.5rem; padding-left: 0.75rem; }
   .ib-off { padding-inline: 0.375rem; letter-spacing: 0.06em; }
-  .ib-valor { font-size: 1.125rem; }
   .ib-botao { padding-inline: 0.75rem; letter-spacing: 0.04em; }
 }
 
