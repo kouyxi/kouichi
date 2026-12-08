@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // Próximo capítulo (molde: horizonte do fim da Human). Planeta, brilho e poeira
-// em CSS; o pulso e a órbita só rodam com a seção na tela.
+// em CSS; o index pausa o pulso e a órbita com a seção fora da tela.
 import { waLink } from '~/data/contato'
 const wa = waLink('Oi, Kouichi! Quero a prévia do meu site. Meu negócio é ')
 const atalhos = [
@@ -9,18 +9,10 @@ const atalhos = [
   { n: 'Preço', h: '#preco' },
   { n: 'Perguntas', h: '#faq' }
 ]
-const raiz = ref<HTMLElement | null>(null)
-const rodando = ref(false)
-let io: IntersectionObserver | undefined
-onMounted(() => {
-  io = new IntersectionObserver(([e]) => { rodando.value = !!e?.isIntersecting })
-  if (raiz.value) io.observe(raiz.value)
-})
-onBeforeUnmount(() => io?.disconnect())
 </script>
 
 <template>
-  <section ref="raiz" class="fm" :class="{ rodando }" aria-labelledby="fm-h">
+  <section class="fm" aria-labelledby="fm-h">
     <div class="fm-universo" aria-hidden="true">
       <div class="fm-ar" />
       <div class="fm-brilho" />
@@ -54,7 +46,7 @@ onBeforeUnmount(() => io?.disconnect())
   radial-gradient(ellipse 38% 18% at 76% 67%, rgb(182 164 216 / 0.36), rgb(133 149 201 / 0.16) 40%, transparent 78%),
   radial-gradient(ellipse 54% 10% at 50% 68%, rgb(212 225 231 / 0.45) 0%, rgb(212 225 231 / 0.22) 34%, transparent 78%),
   radial-gradient(ellipse 66% 30% at 50% 64%, rgb(40 77 105 / 0.8) 0%, rgb(19 41 72) 42%, transparent 76%);
-  animation: fm-pulso 6s ease-in-out infinite paused; }
+  animation: fm-pulso 6s ease-in-out infinite; }
 .fm-planeta { position: absolute; top: 68%; left: -25%; width: 150%; height: 42rem; overflow: hidden; border-top: 1px solid #D4E1E7; border-radius: 50%;
   background: radial-gradient(ellipse at 35% 0%, rgb(143 198 232 / 0.55), transparent 40%), linear-gradient(#3F6FC8 0%, #16307A 7%, #06101A 25%);
   box-shadow: 0 -2px 5px rgb(241 242 239 / 0.9), 0 -12px 28px rgb(143 198 232 / 0.65), 0 -35px 90px rgb(63 119 238 / 0.45); }
@@ -63,8 +55,7 @@ onBeforeUnmount(() => io?.disconnect())
 .fm-luzes::before { content: ''; position: absolute; inset: -15%; transform-origin: 50% 25%;
   background-image: radial-gradient(circle, rgb(241 242 239 / 0.78) 0.7px, transparent 1.3px), radial-gradient(circle, rgb(212 225 231 / 0.7) 0.6px, transparent 1.2px), radial-gradient(circle, rgb(140 170 189 / 0.7) 0.5px, transparent 1px), radial-gradient(ellipse, rgb(212 225 231 / 0.6) 0.7px, transparent 1.8px);
   background-size: 29px 23px, 37px 31px, 19px 41px, 53px 29px; background-position: 0 0, 9px 17px, 13px 4px, 21px 31px;
-  animation: fm-orbita 60s ease-in-out infinite alternate paused; }
-.fm.rodando .fm-brilho, .fm.rodando .fm-luzes::before { animation-play-state: running; }
+  animation: fm-orbita 60s ease-in-out infinite alternate; }
 @keyframes fm-pulso { 0%, 100% { opacity: 0.38; transform: translate3d(-4%, 2%, 0) scale(0.98); } 50% { opacity: 1; transform: translate3d(4%, -1%, 0) scale(1.1); } }
 @keyframes fm-orbita { from { transform: translate3d(-7%, -1%, 0) rotate(-5deg); } to { transform: translate3d(7%, 1%, 0) rotate(5deg); } }
 

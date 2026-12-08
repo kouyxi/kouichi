@@ -129,34 +129,22 @@ onMounted(() => {
   onBeforeUnmount(() => io.disconnect())
 })
 
-// Movimento (07/12/2026): rolagem suave (Lenis) e GSAP, os mesmos da versão
-// anterior em /lab. Carregam depois da página, e só se a pessoa não pediu
-// menos movimento. Só transform e opacity.
-// - títulos de seção sobem linha por linha de trás de uma máscara;
-// - os blocos grandes (trabalhos, preço, quem faz) assentam enquanto
-//   chegam: crescem de 92% e sobem, presos à rolagem;
-// - retrato e 3D do preço com parallax leve (só no computador).
+// Animação em laço só roda com a seção na tela (faixas, luzes, selo, horizonte).
+onMounted(() => {
+  const io = new IntersectionObserver((es) => es.forEach((e) => e.target.toggleAttribute('data-fora', !e.isIntersecting)))
+  document.querySelectorAll('#conteudo > *').forEach((el) => io.observe(el))
+  onBeforeUnmount(() => io.disconnect())
+})
+
+// Rolagem suave (Lenis), só se a pessoa não pediu menos movimento. O GSAP
+// saiu da home: nenhuma seção nova usava os gatilhos dele.
 let lenis: any = null
 onBeforeUnmount(() => lenis?.destroy())
 onMounted(async () => {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-  const [lenisMod, gsapMod, stMod, splitMod] = await Promise.all([
-    import('lenis'),
-    import('gsap'),
-    import('gsap/ScrollTrigger'),
-    import('gsap/SplitText')
-  ])
-  const Lenis = lenisMod.default
-  const gsap = (gsapMod as any).default ?? (gsapMod as any).gsap
-  const ScrollTrigger = (stMod as any).ScrollTrigger ?? (stMod as any).default
-  const SplitText = (splitMod as any).SplitText ?? (splitMod as any).default
-  gsap.registerPlugin(ScrollTrigger, SplitText)
-
+  const { default: Lenis } = await import('lenis')
   document.documentElement.style.scrollBehavior = 'auto'
-  lenis = new Lenis({ duration: 1.15, smoothWheel: true })
-  lenis.on('scroll', ScrollTrigger.update)
-  gsap.ticker.add((t: number) => lenis.raf(t * 1000))
-  gsap.ticker.lagSmoothing(0)
+  lenis = new Lenis({ duration: 1.15, smoothWheel: true, autoRaf: true })
   // âncoras passam pelo Lenis, senão o pulo corta a suavidade
   document.addEventListener('click', (e) => {
     const a = (e.target as HTMLElement).closest('a[href^="#"]') as HTMLAnchorElement | null
@@ -166,43 +154,6 @@ onMounted(async () => {
     if (!alvo) return
     e.preventDefault()
     lenis.scrollTo(alvo as HTMLElement, { offset: -80, duration: 1.2 })
-  })
-
-  gsap.utils.toArray<HTMLElement>('[data-sobe]').forEach((el) => {
-    gsap.fromTo(el, { scale: 0.92, y: 80, opacity: 0.4 }, {
-      scale: 1, y: 0, opacity: 1, ease: 'none',
-      scrollTrigger: { trigger: el, start: 'top bottom', end: 'top 45%', scrub: 0.6 }
-    })
-  })
-
-  ScrollTrigger.matchMedia({
-    '(min-width: 900px)': () => {
-      gsap.utils.toArray<HTMLElement>('[data-parallax]').forEach((el) => {
-        const n = parseFloat(el.dataset.parallax || '0')
-        gsap.fromTo(el, { yPercent: -n }, {
-          yPercent: n, ease: 'none',
-          scrollTrigger: { trigger: el.parentElement, start: 'top bottom', end: 'bottom top', scrub: true }
-        })
-      })
-    }
-  })
-
-  // depois das fontes: medir a linha com a fonte reserva põe a máscara no lugar errado
-  await document.fonts?.ready
-  gsap.utils.toArray<HTMLElement>('.lab .sec-h2, .lab .bt-vao-t, .lab .sv-luz-h').forEach((el) => {
-    SplitText.create(el, {
-      type: 'lines',
-      mask: 'lines',
-      autoSplit: true,
-      linesClass: 'split-line',
-      onSplit: (self: any) => gsap.from(self.lines, {
-        yPercent: 110,
-        duration: 1.1,
-        ease: 'expo.out',
-        stagger: 0.1,
-        scrollTrigger: { trigger: el, start: 'top 85%', once: true }
-      })
-    })
   })
 })
 </script>
@@ -311,7 +262,7 @@ onMounted(async () => {
 
 /* Pérola: os blocos que eram .claro/.papel continuam funcionando, agora
    com o mesmo jogo de tokens da página. */
-.lab :is(.claro, .papel) {
+.lab .papel {
   --lab-bg: #F3F0EE;
   --lab-surface: #FBFAF8;
   --lab-fg: #07080F;
@@ -327,25 +278,8 @@ onMounted(async () => {
   --lab-tom: #5D606B;
 }
 
-/* Papel lilás (era o capítulo laranja): leitura, com a tinta lilás. */
-.lab .cap-laranja {
-  --lab-bg: #EBE2F7;
-  --lab-grao: none;
-  --lab-surface: #F5F0FB;
-  --lab-fg: #07080F;
-  --lab-dim: #4F5260;
-  --lab-accent: #685282;
-  --lab-accent-txt: #685282;
-  --lab-line: rgba(7, 8, 15, 0.12);
-  --lab-line-2: rgba(7, 8, 15, 0.26);
-  --lab-tom: #5D606B;
-  --lab-act: #07080F;
-  --lab-act-ink: #F3F0EE;
-  --lab-act-hover: #1C2546;
-}
 /* Noite (eram o verde-folha e a tinta): vitrine. Botão gelo, texto pérola. */
-/* a placa é sempre noite: num capítulo claro ela vira a ilha escura */
-.lab :is(.cap-folha, .cap-tinta, .noite, .placa) {
+.lab .noite {
   --lab-bg: #07080F;
   --lab-grao: none;
   --lab-surface: #151826;
@@ -362,50 +296,10 @@ onMounted(async () => {
   --lab-tom: rgb(201 205 214 / 0.55);
 }
 
-/* Azul (07/12/2026): a seção inteira em aço-noite #1C2546, a cor azul que
-   existe no manual. Uma luz só, gelo, vindo de cima. Sem riscado. */
-.lab .cap-azul {
-  --lab-bg: #1C2546;
-  --lab-fg: #F3F0EE;
-  --lab-dim: #C9CDD6;
-  --lab-tom: rgb(201 205 214 / 0.55);
-  --lab-line: rgb(243 240 238 / 0.12);
-  --lab-line-2: rgb(243 240 238 / 0.22);
-  background:
-    radial-gradient(70% 60% at 70% 0%, rgb(169 200 216 / 0.22), transparent 70%),
-    #1C2546 !important;
-}
 
-/* o segundo tom do título: a parte que completa a frase, mais apagada */
-.lab .tom { color: var(--lab-tom); }
 
-/* Placa (07/12/2026, ref. Human): a superfície dos cartões. Aço-noite no
-   alto, sumindo no noite, com a luz gelo vindo do canto e um fio de luz na
-   borda de cima. Uma luz só, sempre gelo. */
-.lab .placa {
-  position: relative;
-  color: var(--lab-fg);
-  border-radius: 12px;
-  background:
-    radial-gradient(60% 80% at 92% 0%, rgb(169 200 216 / 0.12), transparent 70%),
-    linear-gradient(165deg, #1C2546 -30%, #07080F 65%);
-  box-shadow: inset 0 1px 0 rgb(243 240 238 / 0.07), 0 0 0 1px rgb(201 205 214 / 0.07);
-}
 
-/* Capítulos (07/12/2026, manual v2: o site é 60% pérola). Topo, trabalhos,
-   fecho e rodapé ficam noite; o meio é claro. O capítulo claro abre e
-   fecha com canto redondo sobre o noite, como uma folha por cima. */
-.lab .cap-abre { border-radius: clamp(20px, 3vw, 36px) clamp(20px, 3vw, 36px) 0 0; }
-.lab .cap-fecha { border-radius: 0 0 clamp(20px, 3vw, 36px) clamp(20px, 3vw, 36px); }
 
-/* Cabeçalho de seção (ref. Human): título grande à esquerda, uma frase
-   pequena à direita, embaixo. No celular, um embaixo do outro. */
-.lab .cab { display: grid; gap: var(--sp-2); align-items: end; }
-.lab .cab .sec-rotulo { margin-bottom: var(--sp-2); }
-.lab .cab-p { max-width: 30rem; line-height: 1.55; color: var(--lab-dim); }
-@media (min-width: 900px) {
-  .lab .cab { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--sp-5); }
-}
 
 /* Botão primário (manual v2): retângulo de raio 8, gelo com texto noite */
 .lab .botao {
@@ -431,52 +325,17 @@ onMounted(async () => {
    Space Grotesk do main.css só para ele */
 body:has(.lab) { background: #07080F; font-family: 'Mona Sans Variable', system-ui, sans-serif; }
 
-/* Seção padrão: rótulo numa coluna estreita à esquerda, conteúdo à direita.
-   É a mesma proporção do topo (foto 5, texto 7), então a margem esquerda
-   do conteúdo cai sempre no mesmo lugar da página pra baixo. */
-.lab .sec {
-  padding: var(--sec) var(--lab-edge);
-  background: var(--lab-bg);
-  color: var(--lab-fg);
-}
-.lab .sec-in {
-  max-width: var(--lab-wrap);
-  margin-inline: auto;
-  display: grid;
-  gap: var(--sp-3);
-}
 /* 27/11/2026: o rótulo da seção é uma linha pequena em cima do título, em
    todas as seções. A coluna lateral (3/12 da largura só para ele) deixava a
    lateral vazia; decisão dele depois do Serviços v3. */
 /* rótulo mono em caixa baixa, sem espaçamento extra (manual v2) */
-.lab .sec-rotulo { font-family: var(--font-mono); font-size: 0.8125rem; font-weight: 400; text-transform: lowercase; letter-spacing: 0; color: var(--lab-dim); }
-.lab .sec-in { gap: var(--sp-2); }
-.lab .sec-h2 {
-  font-family: var(--font-display);
-  font-weight: var(--w-display, 500);
-  font-size: var(--t-h2);
-  line-height: 1.05;
-  line-height: 1.04;
-  letter-spacing: -0.03em;
-  text-wrap: balance;
-  max-width: 22ch;
-}
-.lab .sec-h3 {
-  font-family: var(--font-display);
-  font-weight: var(--w-display, 500);
-  font-size: var(--t-h3);
-  line-height: 1.1;
-  letter-spacing: -0.025em;
-  text-wrap: balance;
-}
-.lab .sec-lead { margin-top: var(--sp-3); max-width: 34rem; line-height: 1.6; color: var(--lab-dim); }
 
 /* sem palavra solta no fim do parágrafo */
 .lab p { text-wrap: pretty; }
 
 /* Botão primário: um comportamento só em toda a página. Hover físico
    (sobe e ganha sombra), não troca de cor; pressionar devolve ao lugar. */
-.lab :is(.intro-cta, .hd-cta, .ct-huge) {
+.lab :is(.intro-cta, .hd-cta) {
   transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), color 0.25s var(--ease);
 }
 .lab :is(.intro-cta, .hd-cta):hover {
@@ -497,15 +356,6 @@ body:has(.lab) { background: #07080F; font-family: 'Mona Sans Variable', system-
   .lab :is(.intro-cta, .hd-cta):hover { transform: none; }
 }
 
-/* katakana do nome: fonte do sistema, miúdo, na cor apagada */
-.lab .kana {
-  font-family: system-ui, -apple-system, 'Hiragino Sans', 'Noto Sans CJK JP', sans-serif;
-  /* nunca abaixo de 11px: a 0.68em do logo dava 8,7px */
-  font-size: max(0.68em, 11px);
-  font-weight: 400;
-  letter-spacing: 0.08em;
-  color: var(--lab-dim);
-}
 
 /* foco visível em tudo que é clicável, na cor da marca */
 .lab :is(a, button, summary):focus-visible { outline: 2px solid var(--lab-accent); outline-offset: 3px; }
@@ -513,6 +363,8 @@ body:has(.lab) { background: #07080F; font-family: 'Mona Sans Variable', system-
 .lab [id] { scroll-margin-top: 4.5rem; }
 
 .lab ::selection { background: var(--lab-accent); color: var(--lab-bg); }
+
+.lab [data-fora], .lab [data-fora] *, .lab [data-fora] *::before, .lab [data-fora] *::after { animation-play-state: paused !important; }
 
 /* Barra de preço (molde Human): pílula prata fixa no pé, a oferta inteira. */
 .ins-barra {
@@ -539,7 +391,7 @@ body:has(.lab) { background: #07080F; font-family: 'Mona Sans Variable', system-
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .ib-creditos { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.5rem; padding: 1.5rem calc((100% - min(100% - 2 * var(--c-folga), 72rem)) / 2) calc(1.5rem + 6.25rem); background: #06101A; color: #A0ACBB; font-size: 11px; line-height: 1.5; letter-spacing: 0.02em; text-transform: uppercase; }
 @media (prefers-reduced-motion: no-preference) {
-  .ib-pulso::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: #030507; background: #9ED9C3; animation: ib-pulso 1.6s var(--c-ease) infinite; }
+  .ib-pulso::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: #9ED9C3; animation: ib-pulso 1.6s var(--c-ease) infinite; }
 }
 @keyframes ib-pulso { from { opacity: 0.55; transform: scale(1); } to { opacity: 0; transform: scale(2.8); } }
 @media (min-width: 900px) and (max-width: 1023px) { .ib-ancora, .ib-avista { display: none; } }
@@ -595,7 +447,6 @@ body:has(.lab) { background: #07080F; font-family: 'Mona Sans Variable', system-
 }
 .lab .c-tit { font-size: var(--c-tit); font-weight: 400; line-height: 1.02; letter-spacing: -0.045em; text-wrap: balance; }
 .lab .c-prata { padding-block: 0.06em; background: var(--c-prata); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.lab .c-prata-viva { padding-block: 0.06em; background: var(--c-prata-viva); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .lab .c-rot { font-size: 11px; line-height: 1.5; letter-spacing: 0.02em; font-weight: 500; text-transform: uppercase; color: #A5B0BD; }
 .lab .c-pilula {
   display: inline-flex;
@@ -615,10 +466,8 @@ body:has(.lab) { background: #07080F; font-family: 'Mona Sans Variable', system-
   color: #fff;
 }
 .lab .c-pilula::before { content: ''; flex: none; width: 6px; height: 6px; border-radius: 999px; background: var(--c-menta); box-shadow: 0 0 8px var(--c-menta); }
-.lab .c-pilula.sem-ponto::before { display: none; }
 /* o símbolo de vidro pequeno, no meio da frase */
 .lab .c-glifo { display: inline-block; width: 1.2em; height: 1.2em; margin-inline: 0.15em; vertical-align: -0.28em; mix-blend-mode: screen; mask-image: radial-gradient(#000 36%, transparent 62%); }
-.lab .c-sec { padding-block: var(--c-sec); background: var(--c-noite); color: #F1F2EF; position: relative; }
 /* o botão gelo da Human, com o brilho azul embaixo */
 .lab .c-botao {
   display: inline-flex;
