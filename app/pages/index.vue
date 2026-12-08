@@ -118,31 +118,15 @@ useHead({
 // o botão diz prévia; a mensagem também (era "queria um orçamento", 27/11/2026)
 const whatsapp = waLink('Oi, Kouichi! Quero a prévia do meu site. Meu negócio é ')
 
-// No fecho somem o botão flutuante e o índice de capítulos. O flutuante,
-// porque lá já existem o CTA gigante e o selo, e três chamadas de WhatsApp
-// no mesmo canto viram ruído na hora de decidir. O índice, porque ele é
-// fixo à direita e passava por cima do selo, e nesse ponto não sobrou
-// capítulo nenhum pra navegar.
-// No topo ele some também: ali já estão o botão do cabeçalho e o do hero.
-const noFecho = ref(false)
-// começa true: o HTML é gerado no topo, e com false o botão aparecia antes
-// do JS e sumia quando ele chegava
+// Barra de preço (molde Human): some só no topo, onde o hero já tem o botão.
+// Começa escondida: o HTML é gerado no topo.
 const noTopo = ref(true)
-
-// no rodapé também: ele cobria o nome gigante e as tangerinas
-const noPe = ref(false)
-const semFlutuante = computed(() => noFecho.value || noTopo.value || noPe.value)
-
 onMounted(() => {
-  const alvos: Array<[string, Ref<boolean>]> = [['.ct-final', noFecho], ['#topo', noTopo], ['.pe', noPe]]
-  const ios = alvos.flatMap(([sel, flag]) => {
-    const el = document.querySelector(sel)
-    if (!el) return []
-    const io = new IntersectionObserver(([e]) => { flag.value = !!e?.isIntersecting }, { threshold: 0.35 })
-    io.observe(el)
-    return [io]
-  })
-  onBeforeUnmount(() => ios.forEach((io) => io.disconnect()))
+  const el = document.querySelector('#topo')
+  if (!el) { noTopo.value = false; return }
+  const io = new IntersectionObserver(([e]) => { noTopo.value = !!e?.isIntersecting }, { threshold: 0.35 })
+  io.observe(el)
+  onBeforeUnmount(() => io.disconnect())
 })
 
 // Movimento (07/12/2026): rolagem suave (Lenis) e GSAP, os mesmos da versão
@@ -224,25 +208,21 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="lab" :class="{ 'no-fecho': noFecho }">
+  <div class="lab">
     <!-- só aparece no foco do teclado: pula os 7 itens do cabeçalho -->
     <a href="#conteudo" class="lab-pular">Pular para o conteúdo</a>
     <LabHeader />
 
-    <a
-      :href="whatsapp"
-      target="_blank"
-      rel="noopener"
-      data-track="wa_fab"
-      class="lab-float"
-      :class="{ 'is-oculto': semFlutuante }"
-      :aria-hidden="semFlutuante"
-      :tabindex="semFlutuante ? -1 : undefined"
-    >
-      <span class="lf-status"><span class="pulso" aria-hidden="true" />agenda aberta</span>
-      <span class="lf-preco"><strong>R$&nbsp;600</strong><small>até o 5º cliente</small></span>
-      <span class="lf-botao">Ver minha prévia</span>
-    </a>
+    <div class="ins-barra" :class="{ 'is-oculto': noTopo }" :aria-hidden="noTopo" :inert="noTopo || undefined">
+      <span class="ib-selo"><i class="ib-pulso" aria-hidden="true" />Agenda aberta</span>
+      <span class="ib-oferta">
+        <span class="ib-off">Até o 5º cliente</span>
+        <s class="ib-ancora"><span class="sr-only">De </span>R$&nbsp;900</s>
+        <strong class="ib-valor"><span class="sr-only">por </span>R$&nbsp;600</strong>
+        <span class="ib-avista">prévia grátis</span>
+      </span>
+      <a class="ib-botao" :href="whatsapp" target="_blank" rel="noopener" data-track="wa_fab">Ver minha prévia</a>
+    </div>
 
     <main id="conteudo" tabindex="-1">
       <!-- Home B (07/12/2026, manual v2, ref. Human Academy): topo com a
@@ -267,6 +247,7 @@ onMounted(async () => {
       <CasaDuvidas />
       <CasaFim />
     </main>
+    <footer class="ib-creditos"><span>Kouichi Studio</span><span>Goiânia 2026</span></footer>
   </div>
 </template>
 
@@ -513,7 +494,7 @@ body:has(.lab) { background: #07080F; font-family: 'Mona Sans Variable', system-
   background: var(--lab-sinal);
 }
 @media (prefers-reduced-motion: reduce) {
-  .lab :is(.intro-cta, .hd-cta):hover, .lab-float:hover { transform: none; }
+  .lab :is(.intro-cta, .hd-cta):hover { transform: none; }
 }
 
 /* katakana do nome: fonte do sistema, miúdo, na cor apagada */
@@ -533,63 +514,50 @@ body:has(.lab) { background: #07080F; font-family: 'Mona Sans Variable', system-
 
 .lab ::selection { background: var(--lab-accent); color: var(--lab-bg); }
 
-/* Barra de preço (07/12/2026, ref. Human): uma pílula pérola → gelo no pé
-   da tela, com a oferta inteira. É a única superfície clara da página: o
-   contraste dela com o noite é o que a faz ser vista. A barra toda é o link. */
-.lab-float {
-  position: fixed;
-  z-index: 70;
-  left: 50%;
-  bottom: clamp(0.75rem, 2.5vw, 1.5rem);
-  translate: -50% 0;
-  display: flex;
-  align-items: center;
-  gap: 1.25rem;
-  padding: 0.45rem 0.45rem 0.45rem 1.4rem;
-  border-radius: 14px;
-  background: linear-gradient(100deg, #F3F0EE 0%, #E3EBF0 45%, #BCD3E0 100%);
-  color: #07080F;
-  white-space: nowrap;
-  /* o anel fino separa a barra do capítulo pérola por trás */
-  box-shadow: 0 18px 40px -12px rgb(0 0 0 / 0.65), 0 0 0 1px rgb(7 8 15 / 0.1), inset 0 1px 0 rgb(255 255 255 / 0.7);
-  transition: transform 0.35s var(--ease), opacity 0.35s var(--ease);
+/* Barra de preço (molde Human): pílula prata fixa no pé, a oferta inteira. */
+.ins-barra {
+  position: fixed; z-index: 40; left: 50%; bottom: max(0.75rem, env(safe-area-inset-bottom));
+  display: grid; grid-template-columns: auto auto auto; align-items: center; gap: 1.75rem;
+  width: max-content; max-width: calc(100% - 1.5rem); padding: 0.75rem 0.75rem 0.75rem 2rem;
+  border-radius: 999px; color: #030507;
+  background: linear-gradient(115deg, #F1F3F5 15%, #7895B0 58%, #CBD8E4 85%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.55), 0 1.5rem 3rem rgb(0 0 0 / 0.5);
+  transform: translateX(-50%);
+  transition: transform 0.4s var(--c-ease), opacity 0.4s var(--c-ease);
 }
-.lab-float:hover { transform: translateY(-3px); }
-.lab-float.is-oculto {
-  opacity: 0;
-  transform: translateY(1rem) scale(0.96);
-  pointer-events: none;
+.ins-barra.is-oculto { opacity: 0; transform: translate(-50%, 1.5rem); pointer-events: none; }
+.ib-selo { display: inline-flex; align-items: center; gap: 0.5rem; white-space: nowrap; font-size: 11px; font-weight: 500; line-height: 1; letter-spacing: 0.1em; text-transform: uppercase; }
+.ib-pulso { position: relative; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: #9ED9C3; }
+.ib-oferta { display: grid; grid-template-columns: auto auto; align-items: center; gap: 0.375rem 0.625rem; padding-left: 1.75rem; border-left: 1px solid rgb(3 5 7 / 0.16); white-space: nowrap; line-height: 1; }
+.ib-off { justify-self: start; padding: 0.3125rem 0.6875rem; border-radius: 999px; background: #030507; color: #fff; font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; }
+.ib-ancora { position: relative; font-size: 1rem; color: rgb(3 5 7 / 0.58); text-decoration: none; }
+.ib-ancora::after { content: ''; position: absolute; top: 52%; left: -0.12em; right: -0.12em; height: max(2px, 0.07em); border-radius: 999px; background: currentColor; }
+.ib-valor { font-size: 1.75rem; font-weight: 400; letter-spacing: -0.03em; }
+.ib-avista { align-self: end; padding-bottom: 0.3em; font-size: 0.875rem; color: rgb(3 5 7 / 0.72); }
+.ib-botao { display: inline-flex; align-items: center; height: 3rem; padding-inline: 1.5rem; border-radius: 999px; background: #030507; color: #fff; white-space: nowrap; font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; transition: background-color 0.2s var(--c-ease); }
+.ib-botao:hover { background: #1C2546; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ib-creditos { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.5rem; padding: 1.5rem calc((100% - min(100% - 2 * var(--c-folga), 72rem)) / 2) calc(1.5rem + 6.25rem); background: #06101A; color: #A0ACBB; font-size: 11px; line-height: 1.5; letter-spacing: 0.02em; text-transform: uppercase; }
+@media (prefers-reduced-motion: no-preference) {
+  .ib-pulso::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: #030507; background: #9ED9C3; animation: ib-pulso 1.6s var(--c-ease) infinite; }
 }
-.lf-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding-right: 1.25rem;
-  border-right: 1px solid rgb(7 8 15 / 0.14);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: #4F5260;
+@keyframes ib-pulso { from { opacity: 0.55; transform: scale(1); } to { opacity: 0; transform: scale(2.8); } }
+@media (min-width: 900px) and (max-width: 1023px) { .ib-ancora, .ib-avista { display: none; } }
+@media (max-width: 899px) {
+  .ins-barra { grid-template-columns: 1fr auto; grid-template-areas: 'selo selo' 'oferta botao'; gap: 0.5rem 0.75rem; width: calc(100% - 1rem); max-width: none; padding: 0.625rem 0.625rem 0.625rem 1rem; border-radius: var(--c-raio); }
+  .ib-selo { grid-area: selo; }
+  .ib-oferta { grid-area: oferta; display: flex; align-items: center; gap: 0.5rem; padding-left: 0; border-left: 0; }
+  .ib-off { padding: 0.25rem 0.5rem; font-size: 0.625rem; }
+  .ib-ancora, .ib-avista { display: none; }
+  .ib-valor { font-size: 1.25rem; }
+  .ib-botao { grid-area: botao; height: 2.5rem; padding-inline: 1rem; }
+  .ib-creditos { padding-bottom: calc(1.5rem + 6.5rem); }
 }
-.lf-preco { display: flex; align-items: baseline; gap: 0.55rem; }
-.lf-preco strong { font-size: 1.5rem; font-weight: 520; font-stretch: 118%; letter-spacing: -0.02em; line-height: 1; }
-.lf-preco small { font-size: 0.8125rem; color: #4F5260; }
-.lf-botao {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
-  padding: 0 1.2rem;
-  border-radius: 8px;
-  background: #07080F;
-  color: #F3F0EE;
-  font-weight: 500;
-  font-size: 0.9375rem;
-  transition: background-color 0.2s ease-out;
-}
-.lab-float:hover .lf-botao { background: #1C2546; }
-@media (max-width: 640px) {
-  .lab-float { left: 0.75rem; right: 0.75rem; translate: none; justify-content: space-between; padding-left: 1rem; }
-  .lf-status { display: none; }
-  .lf-preco { flex-direction: column; gap: 0.2rem; }
+@media (max-width: 379px) {
+  .ins-barra { column-gap: 0.5rem; padding-left: 0.75rem; }
+  .ib-off { padding-inline: 0.375rem; letter-spacing: 0.06em; }
+  .ib-valor { font-size: 1.125rem; }
+  .ib-botao { padding-inline: 0.75rem; letter-spacing: 0.04em; }
 }
 
 .lab-pular {
