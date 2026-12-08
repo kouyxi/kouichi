@@ -260,6 +260,7 @@ onMounted(async () => {
       <CasaNoite />
       <CasaTrabalhos />
       <CasaDepoimentos />
+      <CasaPreco />
     </main>
   </div>
 </template>
