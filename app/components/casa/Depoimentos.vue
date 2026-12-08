@@ -13,6 +13,8 @@ function medir() {
 function andar(dir: number) {
   trilho.value?.scrollBy({ left: dir * 120, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
 }
+// o snap pode rolar o trilho antes da hidratação, sem evento: mede ao montar
+onMounted(medir)
 </script>
 
 <template>
@@ -41,7 +43,7 @@ function andar(dir: number) {
 .dp-setas { display: none; }
 @media (max-width: 767px) {
   .dp-tit { margin-bottom: 1.5rem; }
-  .dp-trilho { justify-content: flex-start; gap: 0.625rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .dp-trilho { justify-content: flex-start; gap: 0.625rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 1.25rem; scrollbar-width: none; }
   .dp-trilho::-webkit-scrollbar { display: none; }
   .dp-capa { flex-basis: 110px; scroll-snap-align: start; }
   .dp-moldura { border-radius: 6px; font-size: 0.625rem; }
