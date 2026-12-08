@@ -13,7 +13,7 @@ const links = [
   { label: 'Trabalhos', href: '#trabalhos', alvo: 'trabalhos', so: 'desktop' },
   { label: 'Como funciona', href: '#previa', alvo: 'previa', so: 'desktop' },
   // 07/12/2026: o site invadido saiu do site; o preço é o link do celular
-  { label: 'Preço', href: '#servicos', alvo: 'servicos' },
+  { label: 'Preço', href: '#preco', alvo: 'preco' },
   { label: 'Dúvidas', href: '#faq', alvo: 'faq', so: 'desktop' }
 ]
 
