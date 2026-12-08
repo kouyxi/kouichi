@@ -251,6 +251,8 @@ onMounted(async () => {
       <LabIntro />
       <CasaTudo />
       <CasaPalavras />
+      <CasaPrevia />
+      <CasaVitrine />
     </main>
   </div>
 </template>
