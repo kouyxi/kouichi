@@ -15,9 +15,9 @@ const title = 'Kouichi | Criação de sites em Goiânia, com prévia grátis'
 const description =
   'Site pra clínica, pet shop, escritório e prestador de serviço em Goiânia. Você vê a prévia com o nome do seu negócio antes de pagar. Preço no site.'
 // JPEG: é foto, e o WhatsApp costuma descartar imagem acima de ~300 KB.
-// O nome muda a cada imagem nova (og.png → og.jpg → og-v2.jpg → og-v3.jpg, 07/12/2026):
+// O nome muda a cada imagem nova (og.png → og.jpg → og-v2.jpg → og-v3.jpg → og-v4.jpg, 08/12/2026: símbolo Órbita):
 // força WhatsApp e Facebook a buscarem a nova em vez do cache.
-const ogImage = `${siteUrl}/og-v3.jpg`
+const ogImage = `${siteUrl}/og-v4.jpg`
 
 useHead({
   title,
