@@ -1,11 +1,10 @@
 /* ---------- reset ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-/* Tela larga (28/11/2026): o site inteiro cresce com a tela, como um zoom.
-   Até 1440 px fica em 16 px (1,1111vw = 16 px em 1440); acima disso a letra
-   base sobe e leva junto tudo o que é medido em rem, até 22 px (137,5%) por
-   volta de 1980 px. Antes, em 2000 px, sobravam ~400 px de papel de cada lado. */
-html { font-size: clamp(100%, 1.1111vw, 137.5%); }
+/* Letra base fixa em 16 px (07/12/2026), como na Human. A versão de 28/11
+   crescia com a tela (clamp 1,1111vw) e, acima de 1440 px, aumentava tudo
+   em rem como um zoom: em 1920 px ficava 33% maior que a referência. */
+html { font-size: 100%; }
 
 /* ---------- lenis smooth scroll ---------- */
 html.lenis, html.lenis body { height: auto; }
