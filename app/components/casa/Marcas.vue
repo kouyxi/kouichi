@@ -41,7 +41,8 @@ const trilho = [...marcas, ...marcas]
 @media (prefers-reduced-motion: reduce) {
   .mc-trilho { animation: none; }
   .mc-janela.volta { display: none; }
-  .mc-trilho { flex-wrap: wrap; justify-content: center; width: auto; }
+  .mc-janela { -webkit-mask-image: none; mask-image: none; padding-inline: var(--c-folga); }
+  .mc-trilho { flex-wrap: wrap; justify-content: center; width: auto; row-gap: 0.25rem; }
   .mc-logo:nth-child(n + 7) { display: none; }
 }
 </style>
