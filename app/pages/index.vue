@@ -256,6 +256,7 @@ onMounted(async () => {
       <CasaPlataforma />
       <CasaBaralho />
       <CasaBento />
+      <CasaQuem />
     </main>
   </div>
 </template>
