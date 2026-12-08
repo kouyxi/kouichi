@@ -262,6 +262,7 @@ onMounted(async () => {
       <CasaDepoimentos />
       <CasaPreco />
       <CasaJaTem />
+      <CasaEtapas />
     </main>
   </div>
 </template>
