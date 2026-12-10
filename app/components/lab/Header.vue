@@ -35,8 +35,8 @@ onMounted(() => {
     if (el) io.observe(el)
   })
   // flutuante: some a borda do topo e a barra vira uma pílula quando o
-  // rótulo "agenda aberta" passa por baixo dela
-  const rot = document.querySelector('.intro-rot')
+  // título do hero passa por baixo dela
+  const rot = document.querySelector('.intro-title')
   const ioFlut = new IntersectionObserver(([e]) => {
     flut.value = !!e && !e.isIntersecting && e.boundingClientRect.top < 100
   }, { rootMargin: '-72px 0px 0px 0px' })
@@ -52,10 +52,13 @@ const whatsapp = waLink('Oi, Kouichi! Quero a prévia do meu site. Meu negócio 
 // com a pílula, na mesma curva (07/12/2026). Antes enchia só quando o botão
 // do topo saía da tela, bem depois da pílula, e parecia um atraso.
 const flut = ref(false)
+// no topo, segue a luz do hero (10/12/2026): escuro na noite, tinta escura
+// de manhã e à tarde; flutuando, é sempre a pílula escura
+const cena = useState<string>('lab-cena', () => 'noite')
 </script>
 
 <template>
-  <header class="hd noite" :class="{ 'e-flut': flut }">
+  <header class="hd" :class="[flut || cena === 'noite' ? 'noite' : 'papel', { 'e-flut': flut }]">
    <div class="hd-in">
     <a href="#topo" class="hd-logo" aria-label="Kouichi, início">
       <!-- Kouichi, o símbolo chapado e Studio: o par do "Academy+PLUS" -->
@@ -176,12 +179,13 @@ const flut = ref(false)
   transition: background-color 0.4s var(--ease), border-color 0.4s var(--ease), color 0.4s var(--ease), transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
 }
 .hd-cta:hover { background: var(--lab-fg); color: var(--lab-bg); }
-/* no topo, a chamada do cabeçalho é um vidro claro com luz azul embaixo:
-   destaca sem competir com o botão cheio do preço */
+/* no topo, a chamada do cabeçalho é um vidro discreto, sem luz atrás
+   (08/12/2026, opção A dele): a luz azul embaixo era cara de template e
+   competia com o botão do hero */
 .hd-cta:not(.e-cheio) {
-  border-color: rgb(255 255 255 / 0.34);
-  background: linear-gradient(180deg, rgb(255 255 255 / 0.18), rgb(255 255 255 / 0.06));
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), 0 10px 28px -10px rgb(63 119 238 / 0.7);
+  border-color: rgb(255 255 255 / 0.16);
+  background: rgb(255 255 255 / 0.07);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
 }
@@ -191,8 +195,12 @@ const flut = ref(false)
 .hd-cta.e-cheio:hover { background: var(--lab-act-hover); border-color: var(--lab-act-hover); color: var(--lab-act-ink); }
 
 .hd-acao { display: flex; align-items: center; gap: 1rem; }
-.hd-resp { display: none; font-size: 0.8rem; color: var(--lab-dim); white-space: nowrap; }
+/* legível sem chamar atenção (08/12/2026): o cinza apagado sumia */
+.hd-resp { display: none; font-size: 0.82rem; color: rgb(243 240 238 / 0.74); white-space: nowrap; }
 @media (min-width: 1180px) { .hd-resp { display: inline; } }
+/* de manhã e à tarde a parede é clara: tinta escura e vidro escuro */
+.hd.papel .hd-resp { color: rgb(7 8 15 / 0.74); }
+.hd.papel .hd-cta:not(.e-cheio) { border-color: rgb(7 8 15 / 0.18); background: rgb(255 255 255 / 0.22); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3); }
 
 /* Até 960px ficam a marca, os dois serviços e o ícone (cabe em 360px). A
    barra completa, com os cinco links e o botão escrito, precisa de ~900px:
