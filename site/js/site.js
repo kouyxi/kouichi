@@ -180,7 +180,7 @@ document.querySelectorAll("[data-logo-switch]").forEach(el=>{
 
 /* links do menu para seções da mesma página: desliza em vez de pular (12/12) */
 (()=>{const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
- const slide=(el,push)=>{const y0=scrollY,y1=el.getBoundingClientRect().top+scrollY,d=y1-y0;if(still||Math.abs(d)<2){scrollTo(0,y1);return}
+ const slide=(el,push)=>{const nav=document.querySelector(".nav"),y0=scrollY,y1=Math.max(0,el.getBoundingClientRect().top+scrollY-(nav?nav.offsetHeight+16:0)),d=y1-y0;if(still||Math.abs(d)<2){scrollTo(0,y1);return}
   const dur=Math.min(1400,Math.max(700,Math.abs(d)*.35)),t0=performance.now();
   const step=n=>{const k=Math.min(1,(n-t0)/dur);scrollTo(0,y0+d*ease(k));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step);
   if(push)history.pushState(null,"","#"+el.id)};
