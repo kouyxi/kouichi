@@ -19,7 +19,7 @@ npm run generate         # site/ + public/ -> .output/public
 python3 -m http.server -d .output/public 8000   # conferir
 ```
 
-Sempre commite `fonte/` e `site/` juntos. O Cloudflare só roda o `npm run generate`; ele não roda o Python.
+Sempre commite `fonte/` e `site/` juntos. O Cloudflare só roda o `npm run build` (igual ao `generate`); ele não roda o Python.
 
 ## O que o build acrescenta (em `build.py`, função `pos`)
 
@@ -30,7 +30,7 @@ Sempre commite `fonte/` e `site/` juntos. O Cloudflare só roda o `npm run gener
 
 ## Publicar
 
-Cloudflare Pages: build `npm run generate`, saída `.output/public`, `NODE_VERSION = 20`.
+Cloudflare Pages: build `npm run build` (configurado no painel), saída `.output/public`. O log de 12/12 mostra Node 22.
 Publicar = `git push origin main` (decisão do dono).
 
 ## Fora do ar desde o v10
