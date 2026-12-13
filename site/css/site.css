@@ -827,3 +827,5 @@ a:focus-visible,button:focus-visible,[role=button]:focus-visible{outline:2px sol
 .hero-video-wrapper video,.hero-video-wrapper img{mix-blend-mode:multiply}
 /* celular: o título do topo não fica mais por cima da mesa; desenho em cima, texto embaixo (12/12) */
 @media (max-width:767px){.hero-section .display-section{flex:0 0 auto;padding-top:4rem}.hero-section .text-section{position:relative;padding:1.25rem 0 0}}
+/* âncora: qualquer salto até uma seção para abaixo da barra fixa do menu (12/12) */
+section[id]{scroll-margin-top:5.5rem}

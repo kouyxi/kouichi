@@ -185,7 +185,7 @@ document.querySelectorAll("[data-logo-switch]").forEach(el=>{
   const step=n=>{const k=Math.min(1,(n-t0)/dur);scrollTo(0,y0+d*ease(k));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step);
   if(push)history.pushState(null,"","#"+el.id)};
  document.addEventListener("click",e=>{const a=e.target.closest("a[href*='#']");if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;
-  const u=new URL(a.href,location.href);if(u.pathname!==location.pathname||!u.hash)return;
+  const u=new URL(a.href,location.href);const norm=p=>p.replace(/\/index\.html$/,"/");if(norm(u.pathname)!==norm(location.pathname)||!u.hash)return;
   const el=document.getElementById(decodeURIComponent(u.hash.slice(1)));if(!el)return;e.preventDefault();slide(el,true)});
  if(location.hash){const el=document.getElementById(decodeURIComponent(location.hash.slice(1)));
   if(el){scrollTo(0,0);addEventListener("load",()=>setTimeout(()=>slide(el,false),250),{once:true})}}
