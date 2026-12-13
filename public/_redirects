@@ -1,0 +1,8 @@
+# Rotas do site anterior. Os links de prospecção (?nome=) mantêm a query.
+/lab /  301
+/dentista /  301
+/clinica /  301
+/site-invadido /  301
+/index.html /  301
+/favicon.ico /img/favicon.png  301
+/og-v5.jpg /img/mesa-poster.jpg  301

@@ -1,11 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Só a home entra. A /lab é experimento e está noindex: listar aqui seria
-     pedir pro Google indexar uma página que a própria página manda ignorar. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://kouichi.com.br/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-  </url>
+  <url><loc>https://kouichi.com.br/</loc><lastmod>2026-12-12</lastmod><priority>1.0</priority></url>
+  <url><loc>https://kouichi.com.br/about.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://kouichi.com.br/estudo-padaria.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://kouichi.com.br/estudo-clinica.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://kouichi.com.br/estudo-barbearia.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://kouichi.com.br/estudo-hortifruti.html</loc><lastmod>2026-12-12</lastmod></url>
 </urlset>
