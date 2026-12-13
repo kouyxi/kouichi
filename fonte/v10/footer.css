@@ -1,0 +1,7 @@
+/* rodapé: marcas dele (Órbi, peão, Goiânia), mesmo traço e altura */
+.summary-wrapper>div:first-child{display:flex;flex-direction:column;align-items:center;gap:.125rem}
+.summary-wrapper>div:first-child .p1:first-child{font-weight:600}
+.graph-figure{gap:var(--p16)}
+.graph-figure svg{height:2rem;width:2rem;fill:none;stroke:var(--black);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.graph-figure svg .f{fill:var(--black);stroke:none}
+.graph-figure svg .gap{fill:#fbfbfb}

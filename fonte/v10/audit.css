@@ -1,0 +1,25 @@
+/* auditoria 12/12: foco, alvos de toque, linha de risco, rodape, contraste */
+html{-webkit-tap-highlight-color:transparent}
+a:focus-visible,button:focus-visible,[role=button]:focus-visible{outline:2px solid #E4572E;outline-offset:3px;border-radius:6px}
+.cta-prev:focus-visible,.es-a:focus-visible,.case-btn:focus-visible{outline:2px solid #E4572E;outline-offset:4px;box-shadow:0 0 0 5px #fbfbfb}
+.hero-risk{margin:calc(var(--p4)*-1) 0 0;font-size:.875rem;line-height:1.3;color:#6b6b6b}
+/* rodape: largura da palavra que troca = a da palavra mais larga, centro fixo */
+.non-scramble-text{width:auto}
+.scramble-text{width:3.2em}
+@media (max-width:991px){.non-scramble-text,.scramble-text{width:auto}.scramble-text{width:3.2em}}
+/* contraste do texto pequeno */
+.cm-p s{color:#6b6b6b}
+.es-n{color:#C13F1A}
+.dark-gray,.pl-k{color:#6b6b6b}
+.cm-pin{background:#C13F1A}
+@media (max-width:479px){.hero-p,.p1,.cm-ps{font-size:.9375rem;line-height:1.5}.hero-risk{font-size:.8125rem}}
+/* alvos de toque no celular */
+@media (max-width:991px){
+ .logo-button{min-height:44px;display:flex;align-items:center}
+ .ai-btn,.ham,.cta-prev{min-height:44px}.ham{min-width:44px}
+ .slider-lines__button{width:44px;height:44px}
+ .btn-main{min-height:44px;display:inline-flex;align-items:center}
+ .icon-btn.medium,.icon-btn{min-width:44px;min-height:44px}
+}
+@media (max-width:479px){.ai-btn,.ham{height:2.75rem}.ham{width:2.75rem}}
+.hero-video-wrapper video,.hero-video-wrapper img{mix-blend-mode:multiply}

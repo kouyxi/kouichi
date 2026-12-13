@@ -1,0 +1,5 @@
+/* logo: halo claro só no texto, para ler quando algo escuro passa por trás (cabeçalho segue sem fundo; no fundo claro o halo some) */
+.logo-text{text-shadow:0 0 .12em var(--off-white),0 0 .12em var(--off-white),0 0 .3em var(--off-white),0 0 .3em var(--off-white),0 0 .6em var(--off-white)}
+
+/* a tecla recortada ficou menor que o quadrado antigo: compensa o tamanho */
+.logo-key{scale:1.22}

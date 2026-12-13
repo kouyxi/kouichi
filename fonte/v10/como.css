@@ -1,0 +1,64 @@
+/* como: caminho vertical, trilho que enche com o scroll */
+.cm{max-width:68rem;margin:0 auto;width:100%;display:flex;flex-direction:column;gap:3rem;--pr:1}
+.cm-h{margin:0;font-size:var(--t32);line-height:1.05;font-weight:var(--semi);letter-spacing:-.07rem;color:var(--black)}
+.cm-h span{color:#9a9a9a}
+.cm-seq{list-style:none;margin:0;padding:0 0 0 2.6rem;position:relative;display:flex;flex-direction:column;gap:3.2rem}
+.cm-seq:before,.cm-seq:after{content:"";position:absolute;left:.37rem;top:.9rem;bottom:.9rem;width:2px;margin-left:-1px;background:var(--light-gray);border-radius:2px}
+.cm-seq:after{background:var(--kaki);transform-origin:top;transform:scaleY(var(--pr))}
+.cm-seq>li{position:relative;display:flex;flex-direction:column;gap:.5rem}
+.cm-seq>li:before{content:"";position:absolute;left:-2.6rem;top:.55rem;width:.75rem;height:.75rem;border-radius:50%;background:var(--off-white);box-shadow:0 0 0 2px var(--medium-gray);z-index:1;transition:background .4s,box-shadow .4s}
+.cm-seq>li.on:before,.cm:not(.js) .cm-seq>li:before{background:var(--kaki);box-shadow:0 0 0 2px var(--kaki),0 0 0 .4rem var(--off-white)}
+.cm-n{font-size:clamp(3.5rem,13vw,4.5rem);line-height:.9;font-weight:300;letter-spacing:-.25rem;color:var(--light-gray);transition:color .5s;font-variant-numeric:tabular-nums}
+.cm-seq>li.on .cm-n,.cm:not(.js) .cm-n{color:var(--black)}
+.cm-t{margin:.4rem 0 0;font-size:1.6rem;line-height:1.1;font-weight:var(--semi);letter-spacing:-.07rem}
+.cm-p{margin:0;font-size:1.05rem;line-height:1.5;color:#6b6b6b;max-width:30rem}
+/* peça visual: primeira tela de uma padaria */
+.cm-mock{position:relative;margin:.9rem 0 .3rem;max-width:26rem;background:#fff;border-radius:1.1rem;padding:.7rem .7rem 1rem;box-shadow:0 0 0 1px var(--light-gray),0 1.2rem 2.5rem -1.2rem rgba(28,28,28,.22)}
+.cm-tag{position:absolute;right:.8rem;top:-.7rem;margin:0;padding:.15rem .55rem;border-radius:2rem;background:var(--black);color:#fff;font-size:.72rem;letter-spacing:.02rem}
+.cm-bar{display:flex;align-items:center;gap:.28rem;padding:.2rem .3rem .6rem}
+.cm-bar i{width:.45rem;height:.45rem;border-radius:50%;background:var(--medium-gray)}
+.cm-bar span{margin-left:.5rem;font-size:.7rem;color:#9a9a9a;background:var(--off-white);padding:.12rem .7rem;border-radius:1rem}
+.cm-scr{background:var(--off-white);border-radius:.7rem;padding:1.2rem 1rem;display:flex;flex-direction:column;gap:1.1rem}
+.cm-who{position:relative;display:flex;flex-direction:column;gap:.15rem;padding-left:1.7rem}
+.cm-who b{font-size:1.5rem;letter-spacing:-.06rem;line-height:1}
+.cm-who em{font-style:normal;font-size:.8rem;color:#6b6b6b}
+.cm-chips{position:relative;display:flex;gap:.4rem;padding-left:1.7rem;flex-wrap:wrap}
+.cm-chips u{text-decoration:none;font-size:.78rem;padding:.3rem .7rem;border-radius:2rem;background:#fff;box-shadow:0 0 0 1px var(--light-gray)}
+.cm-go{position:relative;align-self:flex-start;margin-left:1.7rem;background:var(--black);color:#fff;font-size:.85rem;padding:.55rem 1.1rem;border-radius:.6rem}
+.cm-go .cm-pin{left:-1.7rem}
+.cm-pin{position:absolute;left:0;top:50%;transform:translateY(-50%);width:1.15rem;height:1.15rem;border-radius:50%;background:var(--kaki);color:#fff;font-size:.65rem;font-weight:var(--semi);display:grid;place-items:center;font-style:normal;transition:transform .25s,box-shadow .25s}
+.cm-who .cm-pin{top:.7rem}
+.cm-ex{list-style:none;margin:1rem 0 0;padding:0;display:flex;flex-direction:column;gap:.4rem;max-width:30rem}
+.cm-ex li{display:flex;gap:.8rem;align-items:flex-start;font-size:1rem;line-height:1.5;color:#6b6b6b;padding:.55rem .7rem .55rem .5rem;margin-left:-.5rem;border-radius:.8rem;transition:background .25s}
+.cm-ex i{flex:none;margin-top:.2rem;width:1.15rem;height:1.15rem;border-radius:50%;background:var(--kaki);color:#fff;font-size:.65rem;font-weight:var(--semi);display:grid;place-items:center;font-style:normal}
+.cm-ex b{color:var(--black);font-weight:var(--semi)}
+.cm-ex li:hover{background:#f1f1ef}
+.cm-s2:has(.cm-ex li:nth-child(1):hover) .k1,.cm-s2:has(.cm-ex li:nth-child(2):hover) .k2,.cm-s2:has(.cm-ex li:nth-child(3):hover) .k3{transform:translateY(-50%) scale(1.35);box-shadow:0 0 0 .3rem rgba(228,87,46,.2)}
+/* preço e condições */
+.cm-fim{display:flex;flex-direction:column;gap:1.6rem;background:#f1f1ef;border-radius:1.5rem;padding:1.6rem 1.4rem}
+.cm-v{margin:0;font-size:clamp(4.5rem,22vw,6.5rem);line-height:.9;font-weight:300;letter-spacing:-.3rem}
+.cm-v small{font-size:.32em;letter-spacing:0;color:var(--kaki);font-weight:var(--semi);vertical-align:top;margin-right:.35rem;position:relative;top:.35em}
+.cm-vs{margin:.6rem 0 0;font-size:1rem;color:#6b6b6b}
+.cm-cond{display:flex;flex-direction:column;gap:1.4rem;align-items:flex-start}
+.cm-cond ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.7rem;font-size:1rem;line-height:1.45}
+.cm-cond li{padding-left:1.5rem;position:relative}
+.cm-cond li:before{content:"";position:absolute;left:.1rem;top:.35em;width:.35rem;height:.65rem;border:solid var(--kaki);border-width:0 2px 2px 0;transform:rotate(40deg)}
+@media (min-width:768px){
+.cm-h{font-size:clamp(2.4rem,3.8vw,3.4rem)}
+.cm{display:grid;grid-template-columns:5fr 6fr;column-gap:4rem;row-gap:4.5rem;align-items:start}
+.cm-intro{position:sticky;top:7rem}
+.cm-fim{grid-column:1/-1;flex-direction:row;justify-content:space-between;align-items:center;padding:3rem 3.5rem;gap:3rem}
+.cm-cond{flex-direction:row;align-items:center;gap:2.5rem;max-width:34rem}
+.cm-cond ul{flex:1}
+.cm-t{font-size:2rem}
+}
+@media (max-width:767px){.cm-cond .ai-btn,.cm-cond a{align-self:flex-start}}
+@media (prefers-reduced-motion:reduce){.cm *{transition:none!important}}
+/* preço fora do grid: o título fixo para no fim dos passos e não invade o painel (12/12) */
+.cm-fim{max-width:68rem;width:100%;margin:3rem auto 0;box-sizing:border-box}
+@media (min-width:768px){.cm-fim{margin-top:4.5rem}}
+/* preço dentro do passo 04, sem painel (12/12) */
+.cm-p b{color:var(--black);font-weight:var(--semi)}
+.cm-ps{margin:.6rem 0 0;font-size:var(--t13,.82rem);line-height:1.5;color:#6b6b6b;max-width:30rem}
+.cm-go4{margin-top:1.6rem}
+.cm-p s{color:#9a9a9a;text-decoration-thickness:1px}

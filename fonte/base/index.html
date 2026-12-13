@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kouichi Studio</title>
+<meta name="description" content="Sites para negócios de Goiânia. Prévia grátis antes de pagar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+/* ===== tokens: mesmos valores da astapable (rem fluido) ===== */
+html{font-size:calc(100vw / 1244 * 13)}
+@media (max-width:991px){html{font-size:calc(100vw / 375 * 11)}}
+@media (max-width:479px){html{font-size:calc(100vw / 375 * 16)}}
+:root{
+ --black:#1c1c1c;--dark-gray:#9b9b9b;--medium-gray:#cdcdcd;--light-gray:#eaeaea;--off-white:#fbfbfb;--white:#fff;--smoke:whitesmoke;--kaki:#E4572E;
+ --t11:.688rem;--t13:.813rem;--t15:.938rem;--t17:1.063rem;--t20:1.25rem;--t24:1.5rem;--t32:2rem;--t40:2.5rem;--t44:2.75rem;--t48:3rem;--t68:4.25rem;--t80:5rem;
+ --p4:.25rem;--p6:.375rem;--p8:.5rem;--p12:.75rem;--p16:1rem;--p20:1.25rem;--p28:1.75rem;--p40:2.5rem;
+ --r3:.188rem;--r4:.25rem;--r6:.375rem;--r20:1.25rem;--r24:1.5rem;--s1:.063rem;
+ --light:300;--semi:600;--ease:cubic-bezier(.65,.01,.05,.99)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--off-white);color:var(--black);font-family:"Geist",Arial,sans-serif;font-size:var(--t13);line-height:140%;font-weight:var(--light);letter-spacing:-.01rem;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,figure,ul{margin:0;padding:0}ul{list-style:none}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.p1{font-size:var(--t15);letter-spacing:-.01rem}
+.p2{font-size:var(--t13);letter-spacing:-.01rem}
+.h1{font-size:var(--t48);line-height:100%;font-weight:var(--semi);letter-spacing:-.1rem}
+.h2{font-size:var(--t40);line-height:110%;font-weight:var(--semi);letter-spacing:-.05rem}
+.h2.gray{color:var(--medium-gray)}
+.h3{font-size:var(--t24);line-height:110%;font-weight:var(--semi);letter-spacing:-.02rem}
+.tag{height:1.4rem;padding:var(--p4) var(--p6);border-radius:var(--r3);background:var(--light-gray);font-size:var(--t11);line-height:110%;display:flex;align-items:center;align-self:flex-start}
+.tag.large{height:2rem;padding:var(--p8);border-radius:var(--r4);font-size:var(--t13);letter-spacing:-.02rem}
+
+/* ===== nav ===== */
+.nav{position:fixed;inset:0 0 auto;z-index:11;padding:var(--p20);display:grid;grid-template-columns:1fr 1fr 1fr;gap:var(--p12);pointer-events:none}
+.nav>*{pointer-events:auto}
+.logo-button{display:flex;align-items:center;gap:var(--p12);align-self:center;justify-self:start}
+.logo-text{font-size:var(--t17);font-weight:var(--semi)}
+.nav-list{display:flex;justify-content:center;align-items:center;gap:var(--p16)}
+.nav-btn{height:2rem;display:flex;justify-content:center;align-items:center;white-space:nowrap}
+.nav-btn.a{width:4rem}.nav-btn.b{width:7rem}.nav-btn.c{width:4.5rem}
+.nav-misc{display:flex;justify-content:flex-end;align-items:center;gap:var(--p12)}
+.icon-btn{width:2rem;height:2rem;padding:var(--p6);border:var(--s1) solid var(--medium-gray);border-radius:var(--r4);background:var(--off-white);display:flex;justify-content:center;align-items:center;transition:background .3s}
+.icon-btn:hover{background:var(--light-gray)}
+.icon-btn svg{width:100%;height:100%}
+.divider-vrt{width:var(--s1);height:1.25rem;border-radius:var(--r6);background:var(--medium-gray)}
+.ai-btn{height:2rem;padding:var(--p8) var(--p12);border-radius:var(--r4);background:var(--black);color:var(--white);display:flex;align-items:center;gap:var(--p8);overflow:hidden}
+.ai-labels{height:1.2em;overflow:hidden;display:flex;flex-direction:column;font-size:var(--t13);line-height:1.2}
+.ai-labels span{display:block;text-align:center;white-space:nowrap}
+.ai-icon{width:1em;height:1em;display:flex;transition:transform .4s cubic-bezier(.65,.05,0,1)}
+.ai-btn:hover .ai-icon{transform:rotate(90deg)}
+.ham{display:none}
+
+/* ===== hero ===== */
+.main{display:flex;flex-direction:column;gap:10rem;background:var(--off-white)}
+.hero-section{min-height:100svh;padding:var(--p20);display:flex;flex-direction:column;position:relative}
+.display-section{flex:1;display:flex;justify-content:center;align-items:center}
+.hero-video-wrapper{width:22rem;position:relative}
+.hero-video-wrapper img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 55%;-webkit-mask:radial-gradient(70% 62% at 50% 52%,#000 70%,transparent);mask:radial-gradient(70% 62% at 50% 52%,#000 70%,transparent)}
+.text-section{position:absolute;left:0;bottom:0;width:100%;padding:var(--p20);z-index:1}
+.hero-header{width:22rem;display:flex;flex-direction:column;gap:var(--p16)}
+.hero-p{font-size:var(--t17);line-height:130%;letter-spacing:-.01rem}
+
+/* ===== trabalhos ===== */
+.section{padding:var(--p20);display:flex;flex-direction:column}
+.content-wrapper{display:flex;flex-direction:column;gap:4.25rem}
+.section-header{display:flex;justify-content:center}
+.work-list{display:grid;grid-template-columns:1fr 1fr;gap:var(--p12)}
+.work-item{padding-bottom:var(--p40);display:flex;flex-direction:column}
+.case-btn{display:flex;flex-direction:column;gap:var(--p12)}
+.case-figure{border-radius:var(--r6);overflow:hidden;aspect-ratio:16/9;position:relative;display:grid;place-items:center}
+.case-figure .site{width:64%;transition:transform .8s var(--ease)}
+.case-btn:hover .case-figure .site{transform:scale(1.03)}
+.case-text-wrapper{display:grid;grid-template-columns:1fr 1fr;gap:var(--p12)}
+.tag-wrapper{display:flex;gap:var(--p4);flex-wrap:wrap;align-content:flex-start}
+.case-header{display:flex;flex-direction:column;gap:var(--p12)}
+.case-header .p2{color:var(--black)}
+
+/* mini sites dentro das capas */
+.site{background:#fff;border-radius:.5rem;overflow:hidden;box-shadow:0 1.5rem 3rem -1.4rem rgb(0 0 0/.35),0 0 0 1px rgb(0 0 0/.04)}
+.site .bar{display:flex;justify-content:space-between;align-items:center;padding:.7rem .9rem;font-size:.55rem;color:#777}
+.site .bar b{font-weight:600;color:#111;font-size:.6rem}
+.site .bar i{font-style:normal;padding:.22rem .45rem;border-radius:.25rem;color:#fff}
+.site .hd{padding:1.2rem .9rem .9rem}
+.site .hd h4{margin:0;font-weight:600;font-size:1.55rem;line-height:1;letter-spacing:-.05rem;max-width:12ch}
+.site .hd p{margin:.45rem 0 0;font-size:.55rem;color:#777;max-width:30ch}
+.site .bl{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:.3rem;padding:0 .9rem .9rem}
+.site .bl span{height:3rem;border-radius:.3rem}
+
+/* cursor com texto embaralhado */
+.cursor{position:fixed;top:0;left:0;z-index:25;pointer-events:none;padding:1em 1em 0 .5em}
+.cursor-scramble{height:2em;padding:0 .6em 0 .75em;display:flex;align-items:center;gap:.5em;border-radius:var(--r4);background:#000;color:#fff;opacity:0;transition:transform .4s cubic-bezier(.625,.05,0,1),opacity .2s ease .1s;transform:translateX(0)}
+.cursor[data-cursor=active] .cursor-scramble{opacity:1;transition-delay:0s}
+.cursor[data-cursor=active-edge] .cursor-scramble{opacity:1;transform:translateX(-100%)}
+.cursor-scramble__text{font-size:.875em;font-weight:300;white-space:nowrap;letter-spacing:0}
+.cursor-scramble__chevron{width:.375em;color:var(--kaki)}
+@media (hover:none),(pointer:coarse){.cursor{display:none}}
+
+/* ===== como funciona (estante de apps) ===== */
+.content-wrapper._100{gap:6.25rem}
+.app-list{display:grid;grid-template-columns:repeat(3,1fr);gap:7.5rem var(--p12);padding:0 7rem}
+.app-item{padding-bottom:var(--p28);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative}
+.app-wrapper{width:100%;display:flex;justify-content:center;align-items:flex-end;position:relative}
+.app-btn{width:15rem;border-radius:var(--r24);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 16px #1c1c1c1a;background:#fff;will-change:transform}
+.cover-top{height:14rem;display:grid;place-items:center;overflow:hidden}
+.cover-bottom{padding:var(--p20) var(--p20) var(--p40);background:var(--white)}
+.app-header{display:flex;flex-direction:column;gap:var(--p12)}
+.app-header .p2{color:var(--black)}
+.shelf-wrapper{position:absolute;bottom:0;width:100%;display:flex;justify-content:center;z-index:1;pointer-events:none}
+.blurry-shelf{width:18.75rem;height:8rem;padding:var(--p16);border-radius:0 0 var(--r24) var(--r24);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);background:#fbfbfb33;box-shadow:0 2px 4px #1c1c1c33;display:flex;justify-content:flex-end;align-items:flex-end}
+.app-icon-btn{width:2.5rem;height:2.5rem;padding:var(--p6);border-radius:100%;background:var(--white);display:flex;justify-content:center;align-items:center;box-shadow:0 0 6px #1c1c1c1a}
+.app-icon-btn svg{width:1rem;height:1rem}
+.label{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);height:2.5rem;padding:var(--p6) var(--p16);border-radius:var(--r24);background:var(--white);display:flex;align-items:center}
+.big{font-weight:600;letter-spacing:-.15rem;line-height:1}
+
+/* ===== footer ===== */
+.footer{min-height:100svh;padding:var(--p20);display:flex;flex-direction:column;justify-content:flex-end;gap:var(--p12);position:relative}
+.area-top{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3rem}
+.footer-form{display:flex;flex-direction:column;align-items:center}
+.form-p{font-size:var(--t80);line-height:100%;font-weight:var(--semi);letter-spacing:-.15rem;display:flex}
+.form-p.first{text-align:center}
+.form-animation-wrapper{display:flex;align-items:center;gap:3rem}
+.non-scramble-text{width:20rem;display:flex;justify-content:flex-end}
+.arrow-icon{width:5.5rem;display:block}
+.scramble-text{width:20rem;height:5rem;display:inline-flex;align-items:center;font-size:var(--t80);line-height:100%;font-weight:var(--semi);letter-spacing:-.15rem;white-space:nowrap}
+.double-btn-wrapper{display:flex;justify-content:center;gap:var(--p12)}
+.icon-btn-main{height:2.5rem;padding:var(--p8) var(--p6);border:var(--s1) solid var(--medium-gray);border-radius:var(--r6);background:var(--off-white);display:flex;justify-content:center;align-items:center;transition:background .3s}
+.icon-btn-main:hover{background:var(--light-gray)}
+.btn-sizer{display:flex;justify-content:center;width:var(--w);white-space:nowrap}
+.area-bottom{position:absolute;left:0;bottom:0;width:100%;padding:var(--p20);display:grid;grid-template-columns:1fr 1fr 1fr;align-items:end;gap:var(--p12)}
+.footnote-wrapper{display:flex;align-items:center}
+.summary-wrapper{display:flex;flex-direction:column;align-items:center;gap:var(--p16)}
+.p1.center{text-align:center}
+.current-time{font-size:var(--t15);font-weight:var(--semi);font-variant-numeric:tabular-nums}
+
+/* ===== player ===== */
+.music{position:fixed;right:0;bottom:0;z-index:10;padding:0 var(--p20) var(--p20) 0;pointer-events:none}
+.howler-player{width:14rem;padding:var(--p8);border:var(--s1) solid var(--off-white);border-radius:var(--r6);background:var(--black);display:flex;pointer-events:auto}
+.howler-player__top{display:flex;align-items:center;gap:var(--p8);width:100%}
+.control{display:flex;align-items:center;gap:.637rem}
+.howler-player__btn{width:1.25rem;height:1.25rem;border-radius:50%;position:relative;flex-shrink:0}
+.howler-player__btn>span{position:absolute;inset:0;border-radius:50%;display:flex;justify-content:center;align-items:center}
+.btn-play{background:var(--dark-gray);padding:20% 25%}
+.btn-pause{background:var(--black);border:var(--s1) solid var(--dark-gray);display:none!important}
+[data-status=playing] .btn-play{display:none}
+[data-status=playing] .btn-pause{display:flex!important}
+.btn-play svg,.btn-pause svg{width:100%;height:100%;fill:var(--white)}
+.btn-pause svg{width:45%;fill:var(--kaki)}
+.status-wrapper{width:2.8rem}
+.howler-p{font-size:var(--t13);color:var(--dark-gray)}
+.howler-player__title{flex-grow:1;display:flex;align-items:center;overflow:hidden;position:relative;color:var(--white)}
+.shader-l,.shader-r{position:absolute;top:0;bottom:0;width:2rem;z-index:1}
+.shader-l{left:0;background:linear-gradient(90deg,var(--black) 6%,#1c1c1c00)}
+.shader-r{right:0;background:linear-gradient(270deg,var(--black) 6%,#1c1c1c00)}
+.title-h{font-size:var(--t13);line-height:1.2;font-weight:var(--light);white-space:nowrap}
+.marquee{display:inline-flex;width:max-content;animation:mq 10s linear infinite;animation-play-state:paused}
+.marquee span{padding:0 3rem 0 var(--p12)}
+[data-status=playing] .marquee{animation-play-state:running}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ===== painel "Pergunte ao K" ===== */
+.chat{position:fixed;inset:0;z-index:12;display:none}
+.chat-overlay{position:absolute;inset:0;background:#13131366;cursor:pointer}
+.chat-menu{position:relative;margin-left:auto;width:35em;max-width:100%;height:100%;padding:3.75rem var(--p8) var(--p8);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.chat-bg{position:absolute;inset:0;border-radius:var(--r20) 0 0 var(--r20);background:var(--smoke)}
+.chat-inner{position:relative;display:flex;flex-direction:column;height:100%;gap:var(--p16);padding:var(--p20)}
+.chat-log{flex:1;display:flex;flex-direction:column;gap:var(--p12);overflow:auto;font-size:var(--t15)}
+.msg{max-width:85%;padding:var(--p12) var(--p16);border-radius:var(--r6);line-height:1.4}
+.msg.k{background:var(--white);align-self:flex-start}
+.msg.u{background:var(--black);color:var(--white);align-self:flex-end}
+.chips{display:flex;flex-wrap:wrap;gap:var(--p6)}
+.chips button{height:2rem;padding:0 var(--p12);border:var(--s1) solid var(--medium-gray);border-radius:var(--r4);background:var(--off-white);font-size:var(--t13);transition:background .3s}
+.chips button:hover{background:var(--light-gray)}
+.chat-foot{color:var(--dark-gray);text-align:center;font-size:var(--t11);line-height:120%}
+
+/* ===== responsivo (mesmos pontos da astapable) ===== */
+@media (max-width:991px){
+ .nav{display:flex;justify-content:space-between;padding:var(--p16)}
+ .nav-list,.nav-misc .icon-btn,.nav-misc .divider-vrt{display:none}
+ .logo-text{font-size:var(--t24)}
+ .ai-btn{height:3rem}
+ .ham{display:flex;width:3rem;height:3rem;border:var(--s1) solid var(--medium-gray);border-radius:var(--r6);background:var(--off-white);flex-direction:column;justify-content:center;align-items:center;gap:.3em}
+ .ham i{display:block;width:1.1rem;height:var(--s1);background:var(--black);transition:transform .7s cubic-bezier(.5,.5,0,1)}
+ [data-nav=active] .ham i:first-child{transform:translateY(.17em) rotate(45deg)}
+ [data-nav=active] .ham i:last-child{transform:translateY(-.17em) rotate(-45deg)}
+ .hero-section,.section,.footer,.area-bottom{padding:var(--p16)}
+ .case-text-wrapper{grid-template-columns:1fr}
+ .app-list{grid-template-columns:1fr 1fr;padding:0 var(--p28);row-gap:5.25rem}
+ .form-p,.scramble-text{font-size:var(--t68)}
+ .area-bottom{grid-template-columns:1fr;justify-items:center;padding-bottom:6.5rem}
+ .app-btn{transform:translateY(-25%)}
+ .logo-button{white-space:nowrap}
+ .footnote-wrapper{justify-content:center}
+}
+@media (max-width:479px){
+ .hero-section,.section,.footer{padding:var(--p12)}
+ .h1{font-size:var(--t32);letter-spacing:-.05rem;line-height:102%}
+ .hero-p,.p1{font-size:var(--t13)}
+ .hero-header{width:17rem;gap:var(--p8)}
+ .hero-video-wrapper{width:14rem}
+ .h2.gray{font-size:var(--t32);letter-spacing:-.025rem}
+ .work-list{grid-template-columns:1fr}
+ .app-list{grid-template-columns:1fr;row-gap:4.25rem;padding:0}
+ .form-p,.scramble-text{font-size:var(--t44)}
+ .form-animation-wrapper{gap:1rem}.non-scramble-text,.scramble-text{width:auto}.arrow-icon{width:2.5rem}
+ .logo-text{font-size:var(--t20)}
+ .ai-btn,.ham{height:2.5rem}.ham{width:2.5rem}
+ .chat-menu{width:100%}
+ .logo-button .tag{display:none}
+ .case-figure .site{width:150%;zoom:.55}
+ .form-p,.scramble-text{font-size:2.2rem;letter-spacing:-.06rem}.scramble-text{height:3rem}
+}
+/* menu do celular */
+.mnav{position:fixed;inset:0;z-index:11;pointer-events:none}
+.mnav-bg{position:absolute;inset:0;background:#000;opacity:0;transition:opacity .7s cubic-bezier(.5,.5,0,1)}
+.mnav-group{position:absolute;top:var(--p16);right:var(--p16);left:var(--p16);padding:4.5rem var(--p20) var(--p20);border-radius:var(--r6);background:var(--white);transform-origin:top right;transform:scale(.15);opacity:0;visibility:hidden;transition:all .5s cubic-bezier(.5,.5,0,1),transform .7s cubic-bezier(.5,.5,0,1)}
+.mnav-group a{display:block;font-size:var(--t32);font-weight:var(--semi);letter-spacing:-.05rem;padding:.25rem 0}
+.mnav-group .p2{color:var(--dark-gray);margin-bottom:var(--p12)}
+[data-nav=active] .mnav{pointer-events:auto}
+[data-nav=active] .mnav-bg{opacity:.33}
+[data-nav=active] .mnav-group{transform:scale(1);opacity:1;visibility:visible}
+@media (min-width:992px){.mnav{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body data-nav="not-active">
+
+<nav class="nav">
+  <a class="logo-button" href="#" data-sound-click><p class="logo-text">Kouichi Studio</p><p class="tag large">Estúdio web</p></a>
+  <ul class="nav-list">
+    <li><a class="nav-btn a" href="#work" data-sound-click data-scramble-hover="link"><span class="p1" data-scramble-hover="target">Estudos</span></a></li>
+    <li><a class="nav-btn b" href="#como" data-sound-click data-scramble-hover="link"><span class="p1" data-scramble-hover="target">Como funciona</span></a></li>
+    <li><a class="nav-btn c" href="#footer" data-sound-click data-scramble-hover="link"><span class="p1" data-scramble-hover="target">Contato</span></a></li>
+  </ul>
+  <div class="nav-misc">
+    <a class="icon-btn" href="#" aria-label="Instagram" data-sound-click><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+    <a class="icon-btn" href="#" aria-label="WhatsApp" data-sound-click><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg></a>
+    <a class="icon-btn" href="#" aria-label="E-mail" data-sound-click><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6l8.5 7 8.5-7"/></svg></a>
+    <span class="divider-vrt"></span>
+    <button class="ai-btn" type="button" data-chat-toggle data-sound-click aria-expanded="false">
+      <span class="ai-labels"><span data-chat-label>Pergunte ao K</span><span data-chat-label>Fechar</span></span>
+      <span class="ai-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg></span>
+    </button>
+    <button class="ham" type="button" data-nav-toggle aria-label="Menu"><i></i><i></i></button>
+  </div>
+</nav>
+
+<div class="mnav"><div class="mnav-bg" data-nav-close></div>
+  <div class="mnav-group"><p class="p2">Páginas</p><a href="#work" data-nav-close>Estudos</a><a href="#como" data-nav-close>Como funciona</a><a href="#footer" data-nav-close>Contato</a></div>
+</div>
+
+<div class="chat" data-chat-wrap data-state="closed" role="dialog" aria-label="Pergunte ao K">
+  <div class="chat-overlay" data-chat-toggle></div>
+  <div class="chat-menu" data-chat-menu>
+    <div class="chat-bg" data-chat-panel></div>
+    <div class="chat-inner" data-chat-panel>
+      <div class="chat-log" id="log"><p class="msg k" data-chat-fade>Oi. Eu respondo as dúvidas mais comuns sobre a prévia, o preço e o relatório.</p></div>
+      <div class="chips" id="chips" data-chat-fade></div>
+      <p class="chat-foot" data-chat-fade>Respostas prontas sobre a oferta, não é uma IA.<br>Para o resto, chame no WhatsApp.</p>
+    </div>
+  </div>
+</div>
+
+<div class="music">
+  <div class="howler-player" id="player" data-status="not-playing">
+    <div class="howler-player__top">
+      <div class="control">
+        <button class="howler-player__btn" type="button" id="play" aria-label="Tocar" aria-pressed="false">
+          <span class="btn-play"><svg viewBox="0 0 10 10"><path d="M1.5 0.8l7.5 4.2-7.5 4.2z"/></svg></span>
+          <span class="btn-pause"><svg viewBox="0 0 10 10"><rect x="1" y="0" width="3" height="10"/><rect x="6" y="0" width="3" height="10"/></svg></span>
+        </button>
+        <div class="status-wrapper"><p class="howler-p" id="pst">Pausado</p></div>
+        <div class="divider-vrt"></div>
+      </div>
+      <div class="howler-player__title"><span class="shader-l"></span><span class="shader-r"></span>
+        <p class="title-h"><span class="marquee"><span>Vibing com K</span><span aria-hidden="true">Vibing com K</span></span></p></div>
+    </div>
+  </div>
+</div>
+
+<main class="main">
+  <section class="hero-section" id="hero">
+    <section class="display-section"><div class="hero-video-wrapper"><img src="img/mesa.webp" alt="Mesa do estúdio em 3D" width="1024" height="1024"></div></section>
+    <section class="text-section"><header class="hero-header">
+      <h1 class="h1">Kouichi Studio</h1>
+      <p class="hero-p">Faço sites para negócios de Goiânia, e cada um vem com um número para melhorar</p>
+    </header></section>
+  </section>
+
+  <section class="section" id="work">
+    <div class="content-wrapper">
+      <div class="cursor" data-cursor=""><div class="cursor-scramble"><span class="cursor-scramble__text" data-cursor-text-target>Olá</span><svg class="cursor-scramble__chevron" viewBox="0 0 22 39" fill="none"><path d="M1.875 36.875L19.375 19.375L1.875 1.875" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+      <header class="section-header"><h2 class="h2 gray">/* Estudos */</h2></header>
+      <ul class="work-list">
+        <li class="work-item"><a class="case-btn" href="#" data-sound-click data-cursor-hover data-cursor-text="Ver estudo da padaria">
+          <figure class="case-figure" style="background:linear-gradient(160deg,#5A2F1B,#A0522D)">
+            <div class="site"><div class="bar"><b>Padaria</b><i style="background:#8A4B2A">Encomendar</i></div><div class="hd"><h4>Pão quente saindo agora.</h4><p>Encomende pelo WhatsApp e retire sem fila.</p></div><div class="bl"><span style="background:#EFE4DA"></span><span style="background:#F5EFE9"></span><span style="background:#F5EFE9"></span></div></div>
+          </figure>
+          <div class="case-text-wrapper">
+            <div class="tag-wrapper"><p class="tag">Estudo</p><p class="tag">Site</p><p class="tag">WhatsApp</p></div>
+            <header class="case-header"><h3 class="h3">Padaria de bairro</h3><p class="p2">A encomenda chega por ligação e se perde. O site manda o pedido escrito direto para o WhatsApp</p></header>
+          </div></a></li>
+        <li class="work-item"><a class="case-btn" href="#" data-sound-click data-cursor-hover data-cursor-text="Ver estudo da clínica">
+          <figure class="case-figure" style="background:linear-gradient(160deg,#E9EEF2,#D5DFE6 60%,#E8E3EE)">
+            <div class="site"><div class="bar"><b>Clínica</b><i style="background:#2E5E63">Marcar consulta</i></div><div class="hd"><h4>Sua consulta em dois toques.</h4><p>Horários livres da semana, confirmados pelo WhatsApp.</p></div><div class="bl"><span style="background:#E3EDEE"></span><span style="background:#F0F5F5"></span><span style="background:#F0F5F5"></span></div></div>
+          </figure>
+          <div class="case-text-wrapper">
+            <div class="tag-wrapper"><p class="tag">Estudo</p><p class="tag">Agendamento</p></div>
+            <header class="case-header"><h3 class="h3">Clínica odontológica</h3><p class="p2">Quem procura no Google não acha o horário. O site mostra a semana e marca sem ligar</p></header>
+          </div></a></li>
+        <li class="work-item"><a class="case-btn" href="#" data-sound-click data-cursor-hover data-cursor-text="Ver estudo da barbearia">
+          <figure class="case-figure" style="background:linear-gradient(160deg,#ECECEA,#DADAD6)">
+            <div class="site"><div class="bar"><b>Barbearia</b><i style="background:#1F3A2E">Marcar horário</i></div><div class="hd"><h4>Corte marcado, sem espera.</h4><p>Escolha o barbeiro e o horário em um toque.</p></div><div class="bl"><span style="background:#E2E8E4"></span><span style="background:#EFF2F0"></span><span style="background:#EFF2F0"></span></div></div>
+          </figure>
+          <div class="case-text-wrapper">
+            <div class="tag-wrapper"><p class="tag">Estudo</p><p class="tag">Site</p><p class="tag">Agenda</p></div>
+            <header class="case-header"><h3 class="h3">Barbearia</h3><p class="p2">A agenda vive no caderno e no direct. Um link só resolve marcar, remarcar e lembrar</p></header>
+          </div></a></li>
+        <li class="work-item"><a class="case-btn" href="#" data-sound-click data-cursor-hover data-cursor-text="Ver estudo do hortifruti">
+          <figure class="case-figure" style="background:linear-gradient(160deg,#E4572E,#F08A5D)">
+            <div class="site"><div class="bar"><b>Hortifruti</b><i style="background:#2F6B2F">Pedir entrega</i></div><div class="hd"><h4>Feira fresca na sua porta.</h4><p>Monte a cesta e receba no mesmo dia no bairro.</p></div><div class="bl"><span style="background:#E7F0E2"></span><span style="background:#F2F6EF"></span><span style="background:#F2F6EF"></span></div></div>
+          </figure>
+          <div class="case-text-wrapper">
+            <div class="tag-wrapper"><p class="tag">Estudo</p><p class="tag">Redesenho</p></div>
+            <header class="case-header"><h3 class="h3">Hortifruti</h3><p class="p2">Um site antigo que ninguém achava no celular, refeito para um pedido só: a entrega</p></header>
+          </div></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="como">
+    <div class="content-wrapper _100">
+      <header class="section-header"><h2 class="h2 gray">/* Como funciona */</h2></header>
+      <ul class="app-list">
+        <li class="app-item"><div class="app-wrapper">
+          <div class="shelf-wrapper"><div class="blurry-shelf"><div class="app-icon-btn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2v12M2 8h12"/></svg></div></div></div>
+          <a class="app-btn" href="#footer" data-sound-click>
+            <div class="cover-top" style="background:linear-gradient(160deg,#F1EEEA,#E2DCD5)"><div class="site" style="width:78%"><div class="bar"><b>Seu negócio</b><i style="background:#1c1c1c">Prévia</i></div><div class="hd"><h4 style="font-size:1.1rem">Pronto para você ver.</h4></div><div class="bl"><span style="background:#EEE;height:1.6rem"></span><span style="background:#F5F5F5;height:1.6rem"></span><span style="background:#F5F5F5;height:1.6rem"></span></div></div></div>
+            <div class="cover-bottom"><header class="app-header"><h3 class="h3">Prévia grátis</h3><p class="p2">Você vê o seu site pronto antes de pagar. Se não gostar, não paga nada</p></header></div>
+          </a></div></li>
+        <li class="app-item"><div class="app-wrapper">
+          <div class="shelf-wrapper"><div class="blurry-shelf"><div class="app-icon-btn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2v12M2 8h12"/></svg></div></div></div>
+          <a class="app-btn" href="#footer" data-sound-click>
+            <div class="cover-top" style="background:var(--kaki);color:var(--black)"><span class="big" style="font-size:3.4rem">R$ 600</span></div>
+            <div class="cover-bottom"><header class="app-header"><h3 class="h3">Até 5 páginas</h3><p class="p2">Preço até o 5º cliente. Metade no começo e metade na entrega, por Pix. Duas rodadas de ajuste</p></header></div>
+          </a></div></li>
+        <li class="app-item"><div class="app-wrapper">
+          <div class="shelf-wrapper"><div class="blurry-shelf"><div class="app-icon-btn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2v12M2 8h12"/></svg></div></div></div>
+          <a class="app-btn" href="#footer" data-sound-click>
+            <div class="cover-top" style="background:#1c1c1c"><svg viewBox="0 0 160 100" style="width:70%"><g fill="#3a3a3a"><rect x="6" y="60" width="18" height="34" rx="2"/><rect x="32" y="52" width="18" height="42" rx="2"/><rect x="58" y="56" width="18" height="38" rx="2"/><rect x="84" y="42" width="18" height="52" rx="2"/><rect x="110" y="34" width="18" height="60" rx="2"/></g><rect x="136" y="18" width="18" height="76" rx="2" fill="#E4572E"/></svg></div>
+            <div class="cover-bottom"><header class="app-header"><h3 class="h3">Relatório todo mês</h3><p class="p2">Dois ou três números que importam para o seu negócio, e o que mudar no site</p></header></div>
+          </a></div></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="footer" id="footer">
+  <section class="area-top">
+    <header class="footer-form">
+      <p class="form-p first">Vamos falar do seu</p>
+      <div class="form-animation-wrapper">
+        <div class="non-scramble-text"><p class="form-p">próximo</p></div>
+        <svg class="arrow-icon" viewBox="0 0 88 40" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="square"><path d="M2 20h80M64 3l18 17-18 17"/></svg>
+        <div class="scramble-text" data-scramble="loop" data-scramble-words="site | cardápio | pedido | horário" data-scramble-chars="/!<>-_\[]{}=+*^?#" data-scramble-speed="0.8" data-scramble-hold="1.5">site</div>
+      </div>
+    </header>
+    <div class="double-btn-wrapper">
+      <a class="icon-btn-main" href="#" data-sound-click data-scramble-hover="link"><span class="btn-sizer" style="--w:10.5rem"><span class="p1" data-scramble-hover="target">Chamar no WhatsApp</span></span></a>
+      <a class="icon-btn-main" href="#" data-sound-click data-scramble-hover="link"><span class="btn-sizer" style="--w:6.5rem"><span class="p1" data-scramble-hover="target">Pedir prévia</span></span></a>
+    </div>
+  </section>
+  <section class="area-bottom">
+    <div class="footnote-wrapper"><p class="p2">v.9. Atualizado 12/12/2026</p></div>
+    <div class="summary-wrapper">
+      <div><p class="p1 center">Kouichi Studio</p><p class="p1 center">Estúdio web de uma pessoa</p><p class="p1 center">Laravel e Nuxt</p><p class="p1 center">Goiânia, GO</p></div>
+      <p class="current-time" data-current-time="America/Sao_Paulo"><span data-h>00</span>:<span data-m>00</span>:<span data-s>00</span> BRT</p>
+    </div>
+    <div></div>
+  </section>
+</footer>
+
+<script src="js/gsap.min.js"></script>
+<script src="js/CustomEase.min.js"></script>
+<script src="js/ScrambleTextPlugin.min.js"></script>
+<script src="js/SplitText.min.js"></script>
+<script>
+gsap.registerPlugin(ScrambleTextPlugin,SplitText,CustomEase);
+CustomEase.create("main","0.65, 0.01, 0.05, 0.99");
+gsap.defaults({ease:"main",duration:.7});
+const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const CH="/!<>-_\\[]{}=+*^?#";
+
+/* hora de Goiânia */
+(()=>{const f=new Intl.DateTimeFormat("en-GB",{timeZone:"America/Sao_Paulo",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false});
+ const el=document.querySelector("[data-current-time]");
+ const up=()=>{const [h,m,s]=f.format(new Date()).split(":");el.querySelector("[data-h]").textContent=h;el.querySelector("[data-m]").textContent=m;el.querySelector("[data-s]").textContent=s};up();setInterval(up,1000)})();
+
+/* scramble no hover: símbolos, não letras */
+document.querySelectorAll('[data-scramble-hover="link"]').forEach(link=>{
+  const t=link.querySelector('[data-scramble-hover="target"]'),orig=t.textContent;
+  link.addEventListener("mouseenter",()=>{if(!still)gsap.to(t,{duration:1,ease:"none",scrambleText:{text:orig,chars:CH}})});
+  link.addEventListener("mouseleave",()=>{gsap.killTweensOf(t);t.textContent=orig});
+});
+
+/* palavra em loop no fechamento */
+document.querySelectorAll('[data-scramble="loop"]').forEach(el=>{
+  if(still)return;
+  const ph=el.dataset.scrambleWords.split("|").map(s=>s.trim()).filter(Boolean);
+  const chars=el.dataset.scrambleChars||CH,speed=+el.dataset.scrambleSpeed||.8,hold=+el.dataset.scrambleHold||1.5;
+  let i=Math.max(0,ph.indexOf(el.textContent.trim()));
+  const tl=gsap.timeline({repeat:-1,delay:hold});
+  ph.forEach((_,k)=>tl.to(el,{duration:1.2,ease:"none",scrambleText:{text:ph[(i+k+1)%ph.length],chars,speed}}).to({},{duration:hold}));
+});
+
+/* cursor com texto embaralhado sobre os estudos */
+(()=>{const cur=document.querySelector("[data-cursor]"),txt=document.querySelector("[data-cursor-text-target]");
+ if(!cur||!matchMedia("(hover:hover) and (pointer:fine)").matches)return;
+ let x=0,y=0,moved=false,act=null;
+ const xTo=gsap.quickTo(cur,"x",{duration:.4,ease:"power3.out"}),yTo=gsap.quickTo(cur,"y",{duration:.4,ease:"power3.out"});
+ const upd=()=>{const item=document.elementFromPoint(x,y)?.closest("[data-cursor-hover]"),r=cur.getBoundingClientRect();
+  cur.setAttribute("data-cursor",item?(r.right>=innerWidth?"active-edge":"active"):"");
+  if(item!==act){gsap.to(txt,{duration:.6,overwrite:"auto",ease:"none",scrambleText:{text:item?.dataset.cursorText||"",chars:"XYZxy#&@0$€£",speed:1.2}});act=item}};
+ addEventListener("mousemove",e=>{x=e.clientX;y=e.clientY;moved=true;xTo(x);yTo(y);requestAnimationFrame(upd)});
+ addEventListener("scroll",()=>{if(moved)requestAnimationFrame(upd)},{passive:true});
+})();
+
+/* estante: card sobe 25% e o + gira */
+gsap.matchMedia().add("(min-width:992px)",()=>{
+  document.querySelectorAll(".app-btn").forEach(card=>{const ic=card.closest(".app-wrapper").querySelector(".app-icon-btn");
+    card.addEventListener("mouseenter",()=>{gsap.to(card,{yPercent:-25,duration:.4,ease:"power2.out",overwrite:"auto"});gsap.to(ic,{rotate:45,duration:.4,ease:"power2.out",overwrite:"auto"});sfx("in")});
+    card.addEventListener("mouseleave",()=>{gsap.to(card,{yPercent:0,duration:.2,ease:"none",overwrite:"auto"});gsap.to(ic,{rotate:0,duration:.2,ease:"none",overwrite:"auto"});sfx("out")});
+  });
+});
+
+/* sons de interface, gerados no navegador (sem arquivos) */
+let AC=null;
+function ac(){if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();return AC}
+addEventListener("pointerdown",()=>ac(),{once:true});
+function sfx(kind){
+  if(!AC||AC.state!=="running")return;
+  const t=AC.currentTime,v=1+(Math.random()*2-1)*(kind==="click"?.04:.08),g=AC.createGain();g.connect(AC.destination);
+  if(kind==="click"){const n=AC.createBufferSource(),b=AC.createBuffer(1,AC.sampleRate*.04,AC.sampleRate),d=b.getChannelData(0);
+    for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,4);
+    const f=AC.createBiquadFilter();f.type="bandpass";f.frequency.value=2400*v;f.Q.value=1.2;n.buffer=b;n.connect(f).connect(g);g.gain.value=.25;n.start(t);return}
+  const o=AC.createOscillator();o.type="sine";
+  const f0=kind==="out"?900:1300;o.frequency.setValueAtTime(f0*v,t);o.frequency.exponentialRampToValueAtTime(f0*v*(kind==="out"?.8:1.25),t+.06);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.035,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+.09);o.connect(g);o.start(t);o.stop(t+.1);
+}
+document.querySelectorAll("[data-sound-click]").forEach(el=>el.addEventListener("click",()=>{ac();setTimeout(()=>sfx("click"),0)}));
+document.querySelectorAll("[data-scramble-hover=link],.case-btn").forEach(el=>el.addEventListener("mouseenter",()=>sfx("in")));
+
+/* player: acorde lento gerado no navegador */
+(()=>{const pl=document.getElementById("player"),b=document.getElementById("play"),st=document.getElementById("pst");let g=null,on=false;
+ b.addEventListener("click",()=>{const C=ac();
+  if(!g){g=C.createGain();g.gain.value=0;const lp=C.createBiquadFilter();lp.type="lowpass";lp.frequency.value=1100;lp.connect(g).connect(C.destination);
+   const notes=[[220,277.18,329.63,415.3],[196,246.94,293.66,369.99]];let step=0;
+   const os=notes[0].map((f,i)=>{const o=C.createOscillator();o.type=i?"sine":"triangle";o.frequency.value=f;o.connect(lp);o.start();return o});
+   setInterval(()=>{step^=1;os.forEach((o,i)=>o.frequency.setTargetAtTime(notes[step][i],C.currentTime,.8))},6000)}
+  on=!on;g.gain.setTargetAtTime(on?.03:0,C.currentTime,.5);
+  pl.dataset.status=on?"playing":"not-playing";st.textContent=on?"Tocando":"Pausado";b.setAttribute("aria-pressed",on)});
+})();
+
+/* Pergunte ao K: painel com cortina (mesma linha do tempo da astapable) */
+(()=>{const wrap=document.querySelector("[data-chat-wrap]"),ov=wrap.querySelector(".chat-overlay"),menu=wrap.querySelector("[data-chat-menu]"),
+ panels=wrap.querySelectorAll("[data-chat-panel]"),fades=wrap.querySelectorAll("[data-chat-fade]"),btn=document.querySelector(".ai-btn"),labels=btn.querySelectorAll("[data-chat-label]");
+ const tl=gsap.timeline();
+ const open=()=>{wrap.dataset.state="open";btn.setAttribute("aria-expanded","true");
+  tl.clear().set(wrap,{display:"block"}).set(menu,{xPercent:0},"<")
+   .fromTo(labels,{yPercent:0},{yPercent:-100,stagger:.2})
+   .fromTo(ov,{autoAlpha:0},{autoAlpha:1},"<")
+   .fromTo(panels,{xPercent:101},{xPercent:0,duration:.575},"<")
+   .fromTo(fades,{autoAlpha:0,yPercent:50},{autoAlpha:1,yPercent:0,stagger:.04},"<+=0.35")};
+ const close=()=>{wrap.dataset.state="closed";btn.setAttribute("aria-expanded","false");
+  tl.clear().to(ov,{autoAlpha:0}).to(menu,{xPercent:120},"<").to(labels,{yPercent:0},"<").set(wrap,{display:"none"})};
+ document.querySelectorAll("[data-chat-toggle]").forEach(t=>t.addEventListener("click",()=>wrap.dataset.state==="open"?close():open()));
+ addEventListener("keydown",e=>{if(e.key==="Escape"&&wrap.dataset.state==="open")close()});
+ const QA=[["Quanto custa?","R$ 600 para até 5 páginas, enquanto o estúdio não passa do 5º cliente. Metade no começo, metade na entrega, por Pix."],
+  ["Pago antes de ver?","Não. Você recebe uma prévia do seu site antes de pagar qualquer coisa."],
+  ["E se eu quiser mudar algo?","Estão incluídas duas rodadas de ajuste."],
+  ["Que número é esse?","Cada site mede uma coisa do seu negócio: encomendas, horários, pedidos. Todo mês você recebe um relatório curto com 2 ou 3 números."]];
+ const chips=document.getElementById("chips"),log=document.getElementById("log");
+ chips.innerHTML=QA.map((q,i)=>`<button type="button" data-i="${i}">${q[0]}</button>`).join("");
+ chips.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const [q,a]=QA[b.dataset.i];
+  log.insertAdjacentHTML("beforeend",`<p class="msg u">${q}</p><p class="msg k"></p>`);const m=log.lastElementChild;
+  if(still)m.textContent=a;else gsap.to(m,{duration:Math.min(2,a.length/45),ease:"none",scrambleText:{text:a,chars:"lowerCase",speed:1.4}});
+  log.scrollTop=log.scrollHeight;sfx("in")});
+})();
+
+/* menu do celular */
+document.querySelectorAll("[data-nav-toggle]").forEach(b=>b.addEventListener("click",()=>{document.body.dataset.nav=document.body.dataset.nav==="active"?"not-active":"active"}));
+document.querySelectorAll("[data-nav-close]").forEach(b=>b.addEventListener("click",()=>document.body.dataset.nav="not-active"));
+addEventListener("keydown",e=>{if(e.key==="Escape")document.body.dataset.nav="not-active"});
+</script>
+</body>
+</html>

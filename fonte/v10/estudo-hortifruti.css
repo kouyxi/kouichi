@@ -1,0 +1,49 @@
+/* hortifruti: feira, etiqueta de preço, cesta, rota de entrega */
+.eh-hero .eh-placas{position:absolute;left:7%;bottom:10%;display:flex;gap:1rem;align-items:flex-end}
+.eh-pl{display:flex;flex-direction:column;gap:.3rem;background:#FFF6EF;color:#1F5A2B;padding:.8rem 1rem .9rem;border-radius:.4rem;font-size:.9rem;font-weight:600;rotate:-4deg;box-shadow:0 .8rem 1.4rem -.6rem rgb(0 0 0/.35);position:relative}
+.eh-pl::before{content:"";position:absolute;left:50%;top:-.35rem;width:.6rem;height:.6rem;border-radius:50%;background:#1F5A2B;translate:-50% 0}
+.eh-pl b{font-size:1.5rem;letter-spacing:-.04em;color:#D8412A;line-height:1}.eh-pl small{font-size:.8rem;font-weight:500;color:#1F5A2B}
+.eh-pl2{rotate:3deg;translate:0 -.6rem}.eh-pl3{rotate:-2deg}
+.eh-sol{--bg:#1F5A2B;--fg:#FFF6EF}
+.eh-tag{margin:0;font:400 var(--t13)/1 ui-monospace,SFMono-Regular,Menlo,monospace;text-transform:uppercase;letter-spacing:.06em}
+.eh-ad{display:grid;grid-template-columns:1fr auto 1.15fr;gap:1.4rem;align-items:stretch;padding:3rem;aspect-ratio:auto!important;--bg:#1F5A2B;--fg:#FFF6EF;position:relative}
+.eh-antes{background:#E9E6DD;color:#444;border-radius:1.1rem;padding:1.3rem;display:flex;flex-direction:column;gap:1rem;filter:saturate(.3)}
+.eh-tiny{display:flex;flex-direction:column;gap:.35rem}.eh-tiny span{height:.28rem;background:#9a978f;border-radius:2px}
+.eh-leg{margin:0;font-size:.95rem}
+.eh-depois{display:flex;flex-direction:column;gap:1rem;justify-content:center}
+.eh-depois .ep-peca{box-shadow:0 1.8rem 3.2rem -1.4rem rgb(0 0 0/.5)}
+.eh-cesta{aspect-ratio:auto!important;display:grid;grid-template-columns:.8fr 1.5fr;gap:3rem;align-items:center;padding:3.4rem;--bg:#DCE9C8;--fg:#1F5A2B;color:#1F5A2B}
+.eh-cesta .ep-k{color:#1F5A2B;opacity:.75}
+.eh-h{margin:1.2rem 0 1rem;font-size:clamp(2rem,3.6vw,3.4rem);line-height:1;font-weight:var(--semi);letter-spacing:-.06em}
+.eh-p{margin:0;font-size:1.05rem;line-height:1.4;max-width:24rem}
+.eh-pecas{display:grid;grid-template-columns:1.35fr 1fr;gap:1.2rem;align-items:start}
+.eh-it{list-style:none;margin:0;padding:0}
+.eh-it li{display:grid;grid-template-columns:auto 1fr auto;gap:.8rem;align-items:center;padding:.65rem 0;border-top:1px solid #eee}
+.eh-dot{width:1.5rem;height:1.5rem;border-radius:50%;background:var(--c)}
+.eh-n{display:flex;flex-direction:column;font-weight:600;font-size:1rem;line-height:1.2}.eh-n small{font-weight:400;color:#6b6b6b;font-size:.8rem}
+.eh-st{display:flex;align-items:center;gap:.5rem;font-size:.9rem}.eh-st u{text-decoration:none;display:grid;place-items:center;width:1.5rem;height:1.5rem;border-radius:50%;background:#f1f1ee}.eh-st b{min-width:2.4rem;text-align:center}
+.eh-r{display:flex;justify-content:space-between;gap:.6rem;font-size:.92rem;padding:.4rem 0;border-top:1px solid #eee}.eh-r b{font-weight:600}
+.eh-r2{font-size:1.15rem;font-weight:600;border-top:2px solid #1c1c1c}.eh-r2 b{color:#D8412A}
+.eh-tot .pc-b{background:#1F5A2B}
+.eh-rota{aspect-ratio:auto!important;display:grid;grid-template-columns:1.8fr 1fr;gap:2.4rem;align-items:center;padding:3.2rem;--bg:#FFE9D6;--fg:#1F5A2B;color:#1F5A2B}
+.eh-via{display:grid;grid-template-columns:repeat(4,1fr);position:relative}
+.eh-via::before{content:"";position:absolute;left:1.3rem;right:12%;top:1.3rem;border-top:3px dashed #E4572E}
+.eh-pt{position:relative;display:flex;flex-direction:column;gap:.3rem;padding-top:3.6rem}
+.eh-pt i{position:absolute;left:.5rem;top:.5rem;width:1.7rem;height:1.7rem;border-radius:50%;background:#fff;border:.4rem solid #E4572E}
+.eh-pt i.eh-loja{background:#1F5A2B;border-color:#1F5A2B;box-shadow:0 0 0 .4rem #FFE9D6,0 0 0 .55rem #1F5A2B}
+.eh-pt p{margin:0;font-weight:600;font-size:1.1rem;letter-spacing:-.02em}.eh-pt small{font-size:.9rem;opacity:.8}
+.eh-ok{margin:0;display:flex;gap:.5rem;align-items:center;font-size:.92rem;color:#2f7a45;font-weight:600}.eh-ok i{width:.8rem;height:.8rem;border-radius:50%;background:#2f7a45}
+.eh-zap{aspect-ratio:auto!important;display:grid;grid-template-columns:1.3fr 1fr;gap:2.4rem;align-items:center;padding:3.2rem;--bg:#E7DFD3;--fg:#1c1c1c;color:#1c1c1c}
+.eh-chat{background:#EFE7DA;border-radius:1.3rem;padding:1.3rem;display:flex;flex-direction:column;gap:.6rem;border:1px solid #d6ccb9}
+.eh-chat-t{margin:0 0 .4rem;font-size:.8rem;font-weight:600;color:#1F5A2B}
+.eh-b{margin:0;padding:.7rem .9rem;font-size:.98rem;line-height:1.4;max-width:80%;border-radius:.9rem}
+.eh-b1{background:#d8f3c7;border-top-right-radius:.2rem;align-self:flex-end}.eh-b2{background:#fff;border-top-left-radius:.2rem}
+.pc-b.ep-wa{background:#1a7f37}
+@media (max-width:991px){.eh-ad,.eh-cesta,.eh-rota,.eh-zap{grid-template-columns:1fr;padding:1.6rem;gap:1.4rem}.eh-pecas{grid-template-columns:1fr}.eh-via{grid-template-columns:1fr;gap:.2rem}.eh-via::before{left:1.3rem;right:auto;top:1.3rem;bottom:2rem;border-top:0;border-left:3px dashed #E4572E}.eh-pt{padding:.2rem 0 1rem 3.4rem}.eh-pt i{top:.2rem}.eh-b{max-width:92%}}
+@media (max-width:479px){.eh-hero .eh-placas{position:static;flex-wrap:wrap;gap:.8rem;padding:.4rem .2rem}.eh-pl{font-size:.8rem}.eh-pl b{font-size:1.2rem}.eh-h{font-size:2.2rem}}
+.eh-b2{align-self:flex-start}
+.eh-ad .ep-ar{align-self:center}
+.eh-depois{justify-content:flex-start}.eh-ad{align-items:start}.eh-antes{min-height:100%}
+.eh-hero .es-hl{max-width:11ch}
+/* texto pequeno sobre o laranja da marca: escuro, sem opacidade */
+.eh-sol .ep-k,.eh-sol .p1,.ep-fim .p1,.ep-sel{color:#1c1c1c;opacity:1}
