@@ -1,27 +1,9 @@
-# Nuxt dev/build outputs
 .output
-.data
-.nuxt
-.nitro
-.cache
-dist
-
-# Node dependencies
 node_modules
-
-# Logs
-logs
-*.log
-
-# Misc
+dist
 .DS_Store
-.fleet
-.idea
-
-# Local env files
 .env
 .env.*
 !.env.example
-
-# mockup local (não vai pro deploy)
-public/logo-lab.html
+*.log
+__pycache__
