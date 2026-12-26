@@ -46,4 +46,4 @@
 .eh-depois{justify-content:flex-start}.eh-ad{align-items:start}.eh-antes{min-height:100%}
 .eh-hero .es-hl{max-width:11ch}
 /* texto pequeno sobre o laranja da marca: escuro, sem opacidade */
-.eh-sol .ep-k,.eh-sol .p1,.ep-fim .p1,.ep-sel{color:#1c1c1c;opacity:1}
+.eh-fim .p1{color:#1c1c1c;opacity:1}

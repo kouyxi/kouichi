@@ -1,4 +1,4 @@
-// Metricas e link de prospecção. Roda depois do load, e as metricas só em kouichi.com.br
+// Metricas e link de prospecção. As metricas só carregam depois do "Pode medir" e só em kouichi.com.br
 // (preview do Cloudflare, localhost e testes não contam como visita).
 (function () {
   var GA = 'G-FSXL9WXYXS', CL = 'xoelmjczir';
@@ -14,7 +14,11 @@
     });
   }
 
-  if (prod) {
+  // licença para medir: 'sim' ou 'nao' guardado no aparelho; sem resposta, nada carrega
+  var CH = 'medir';
+  function ler() { try { return localStorage.getItem(CH); } catch (e) { return null; } }
+  function ligar() {
+    if (!prod || window.gtag) return;
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
     window.gtag('js', new Date());
@@ -24,6 +28,23 @@
     var carregar = function () { inj('https://www.clarity.ms/tag/' + CL); inj('https://www.googletagmanager.com/gtag/js?id=' + GA); };
     var depois = function () { 'requestIdleCallback' in window ? requestIdleCallback(carregar, { timeout: 3000 }) : setTimeout(carregar, 1500); };
     document.readyState === 'complete' ? depois() : addEventListener('load', depois, { once: true });
+  }
+  function perguntar() {
+    var c = document.createElement('section');
+    c.className = 'licenca'; c.setAttribute('aria-label', 'Licença para medir as visitas');
+    c.innerHTML = '<p>Posso medir como você usa o site? Uso Google Analytics e Clarity, com cookies. <a href="/privacidade">Saiba mais</a></p><div><button type="button" data-r="nao">Não medir</button><button type="button" data-r="sim">Pode medir</button></div>';
+    c.addEventListener('click', function (e) {
+      var r = e.target.getAttribute('data-r'); if (!r) return;
+      try { localStorage.setItem(CH, r); } catch (x) {}
+      c.remove(); if (r === 'sim') ligar();
+    });
+    document.body.appendChild(c);
+  }
+  if (ler() === 'sim') ligar();
+  else if (ler() !== 'nao') {
+    // só depois de rolar, para não cobrir o botão do topo
+    var pedir = function () { if (scrollY > 300) { removeEventListener('scroll', pedir); perguntar(); } };
+    addEventListener('scroll', pedir, { passive: true });
   }
 
   function track(ev, p) {

@@ -4,10 +4,24 @@
 <style>body{font:16px/1.6 system-ui,sans-serif;max-width:40rem;margin:3rem auto;padding:0 1.25rem;color:#111}a{color:inherit}</style></head><body>
 <p><a href="/">← Voltar ao site</a></p>
 <h1>Privacidade</h1>
-<p>Atualizado em 12 de dezembro de 2026.</p>
+<p>Atualizado em 26 de dezembro de 2026.</p>
+<h2>Quem é o responsável</h2>
+<p>Victor Kouichi Ramos Kodama (Kouichi Studio), CNPJ 70.297.838/0001-74, Goiânia, GO.</p>
 <h2>O que este site coleta</h2>
-<p>Para saber quais partes da página ajudam e quais atrapalham, uso o <strong>Microsoft Clarity</strong> (cliques, rolagem e gravações anônimas da navegação) e o <strong>Google Analytics</strong>, com o IP anonimizado (visitas e cliques nos botões). Eles usam cookies e só funcionam em kouichi.com.br. Não vendo nem repasso esses dados.</p>
+<p>Nada é medido sem a sua licença. Se você tocar em "Pode medir", para saber quais partes da página ajudam e quais atrapalham, uso o <strong>Microsoft Clarity</strong> (cliques, rolagem e gravações anônimas da navegação) e o <strong>Google Analytics</strong>, com o IP anonimizado (visitas e cliques nos botões). Eles usam cookies e só funcionam em kouichi.com.br. Não vendo nem repasso esses dados.</p>
 <p>O site não tem cadastro nem formulário. O WhatsApp e o e-mail abrem no seu aparelho, e o que você enviar chega só para mim e serve para responder.</p>
+<h2>Mudar de ideia</h2>
+<p><button type="button" id="parar" style="min-height:44px;padding:0 1rem;font:inherit;cursor:pointer">Parar de medir neste aparelho</button> <span id="ok" role="status"></span></p>
+<script>
+document.getElementById('parar').addEventListener('click', function () {
+  try { localStorage.setItem('medir', 'nao'); } catch (e) {}
+  document.cookie.split(';').forEach(function (c) {
+    var n = c.split('=')[0].trim();
+    if (/^(_ga|_cl)/.test(n)) ['', '; domain=.kouichi.com.br'].forEach(function (d) { document.cookie = n + '=; Max-Age=0; path=/' + d; });
+  });
+  document.getElementById('ok').textContent = 'Pronto. A medição está desligada.';
+});
+</script>
 <h2>Apagar seus dados</h2>
 <p>Escreva para <a href="mailto:victorkouichi40@gmail.com">victorkouichi40@gmail.com</a> ou pelo <a href="https://wa.me/5562981277721">WhatsApp</a> e eu apago o que tiver.</p>
 </body></html>

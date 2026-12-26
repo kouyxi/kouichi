@@ -115,3 +115,6 @@ document.querySelectorAll("[data-logo-switch]").forEach(el=>{
  const lock=()=>els.forEach(e=>{e.style.width="";const w=Math.max(e.offsetWidth,e.scrollWidth);if(w){e.style.boxSizing="border-box";e.style.whiteSpace="nowrap";e.style.width=w+1+"px"}});
  (document.fonts?document.fonts.ready:Promise.resolve()).then(lock);let t;addEventListener("resize",()=>{clearTimeout(t);t=setTimeout(lock,150)});
 })();
+
+/* menu ganha fundo depois de rolar (26/12) */
+{const r=()=>document.body.classList.toggle("rolou",scrollY>8);addEventListener("scroll",r,{passive:true});r()}

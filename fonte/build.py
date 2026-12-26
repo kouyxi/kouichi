@@ -74,6 +74,9 @@ mk = lambda n, t: f'<svg viewBox="0 0 24 24" role="img" aria-label="{t}"><path d
 fig = '<div class="graph-figure">' + mk('laravel', 'Laravel') + mk('nuxt', 'Nuxt') + mk('pix', 'Pix') + mk('whatsapp', 'WhatsApp') + '</div>\n      '
 footer = sub(footer, '<p class="current-time"', fig + '<p class="current-time"')
 footer = sub(footer, 'v.9. Atualizado', 'Atualizado')
+# 26/12: identificação de quem vende e link de privacidade (Decreto 7.962); o texto da data muda aqui
+footer = re.sub(r'<div class="footnote-wrapper"><p class="p2">Atualizado [^<]*</p></div>', '<div class="footnote-wrapper legal"><p class="p2">Victor Kouichi Ramos Kodama</p><p class="p2">CNPJ 70.297.838/0001-74</p><p class="p2"><a href="/privacidade">Privacidade</a></p><p class="p2">Atualizado 26/12/2026</p></div>', footer, count=1)
+assert 'legal' in footer
 # topo: código na tela + fachadas voando até ela
 main_idx = sub(main_idx, '<div class="hero-video-wrapper"><img src="img/mesa.webp" alt="Mesa do estúdio em 3D" width="1024" height="1024">', '<div class="hero-video-wrapper" data-desk><img src="img/mesa.webp" alt="Mesa do estúdio em 3D" width="1024" height="1024">' + rd(f'{V}/desk.html'))
 main_idx = sub(main_idx, '<div class="hero-video-wrapper" data-desk><img src="img/mesa.webp" alt="Mesa do estúdio em 3D" width="1024" height="1024">', '<div class="hero-video-wrapper" data-desk><video src="img/mesa-loop.mp4" poster="img/mesa-poster.jpg" width="720" height="720" muted loop playsinline preload="metadata" aria-label="Kouichi trabalhando na mesa do estúdio" data-desk-video></video>')  # loop do Google Flow (Veo), recortado 1:1
@@ -177,6 +180,8 @@ def page(fn, title, desc, main, cur, mc='main'):
     page = page.replace('WA_LINK', WA_PREVIA).replace('img/mesa.webp', 'img/mesa-pessoa.jpg').replace('alt="Mesa do estúdio em 3D"', 'alt="Kouichi trabalhando na mesa do estúdio"')  # jpg: fundo bate exato com #fbfbfb
     for lab, url in CONTATO.items():
         page = page.replace(f'href="#" aria-label="{lab}"', f'href="{url}"' + (' target="_blank" rel="noopener"' if url.startswith('http') else '') + f' aria-label="{lab}"')
+    page = page.replace(f'<main class="{mc}">', f'<main class="{mc}" id="conteudo" tabindex="-1">', 1)
+    page = re.sub(r'(<body[^>]*>)', r'\1\n<a class="pular" href="#conteudo">Ir para o conteúdo</a>', page, count=1)
     page = pos(page, fn)
     open(f'{OUT}/{fn}', 'w').write(page)
 
