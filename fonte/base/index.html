@@ -410,9 +410,8 @@ document.querySelectorAll('[data-scramble="loop"]').forEach(el=>{
   if(still)return;
   const ph=el.dataset.scrambleWords.split("|").map(s=>s.trim()).filter(Boolean);
   const chars=el.dataset.scrambleChars||CH,speed=+el.dataset.scrambleSpeed||.8,hold=+el.dataset.scrambleHold||1.5;
-  let i=Math.max(0,ph.indexOf(el.textContent.trim()));
-  const tl=gsap.timeline({repeat:-1,delay:hold});
-  ph.forEach((_,k)=>tl.to(el,{duration:1.2,ease:"none",scrambleText:{text:ph[(i+k+1)%ph.length],chars,speed}}).to({},{duration:hold}));
+  const fim=el.textContent.trim();
+  new IntersectionObserver((es,ob)=>{if(!es[0].isIntersecting)return;ob.disconnect();gsap.to(el,{duration:1.2,ease:"none",scrambleText:{text:fim,chars,speed}})},{threshold:.6}).observe(el);
 });
 
 /* cursor com texto embaralhado sobre os estudos */

@@ -106,6 +106,7 @@ CTA = re.sub(r'href="[^"]*"', f'href="{WA_CONTAR}"', CTA, count=1).replace('Pedi
 main_idx = re.sub(r'<a class="cta-prev hero-cta".*?</a>', lambda m: CTA, main_idx, count=1, flags=re.S)
 main_idx = sub(main_idx, 'Primeiro você vê<br> o site pronto.<br> Depois decide se paga.', 'Primeiro eu entendo<br> o seu negócio.<br> Depois desenho o site.')
 main_idx = sub(main_idx, 'Se gostar, cada site sai com um número para acompanhar.', 'Ela nasce de como o seu negócio funciona. Você vê pronta e decide se paga.')
+main_idx = re.sub(r'<p class="hero-p[^"]*"[^>]*>.*?</p>', lambda m: re.sub(r'>.*<', '>Sites para negócios de bairro em Goiânia. Você vê a prévia pronta, de graça, e só então decide se paga.<', m.group(0), flags=re.S), main_idx, count=1, flags=re.S)
 _c = main_idx.index('<ul class="app-list">'); _d = main_idx.index('</ul>', _c) + 5
 main_idx = main_idx[:_c] + rd(f'{V}/como-b.html').replace('{CTA}', CTA.replace('hero-cta', 'hero-cta foot-cta')) + main_idx[_d:]
 main_idx = sub(main_idx, '/* Como funciona */', '/* Como eu começo */')

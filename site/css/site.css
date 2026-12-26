@@ -850,8 +850,6 @@ body[data-nav=active] .nav{background:transparent;border-color:transparent}
 .cm-preco{margin:.5rem 0 0;font-size:clamp(2.6rem,6vw,3.5rem);line-height:1;font-weight:600;letter-spacing:-.06em;color:var(--black)}
 .cm-cond1{font-size:1rem;color:var(--black)}
 /* sobre */
-.intro-lead{margin:-1.75rem 0 0;font-size:var(--t17);line-height:1.4;max-width:34rem}
-@media (max-width:991px){.intro-lead{margin-top:-1.5rem}}
 /* rodapé: dados de quem vende; no celular nada fica por cima do botão */
 .footnote-wrapper.legal{flex-direction:column;align-items:flex-start;gap:.125rem}
 .legal .p2{color:#6b6b6b}
@@ -873,3 +871,6 @@ body[data-nav=active] .nav{background:transparent;border-color:transparent}
 @media (max-width:767px){.ep .es-vis.ep-hero{padding-top:4.25rem}}
 .ep-sol .ep-k{opacity:1}
 .foot-prazo{margin:-2rem 0 0;font-size:1rem;line-height:1.5;color:var(--black);text-align:center}
+.cm-ps{font-size:1rem;color:#444;max-width:34rem}
+.ep-next li{grid-template-columns:1fr 1.2fr}.ec-next{grid-template-columns:1fr}
+@media (max-width:767px){.ep-next li{grid-template-columns:1fr;gap:.5rem}.ep-next li .p1{grid-column:1}}
