@@ -70,3 +70,4 @@ body[data-nav=active] .nav{background:transparent;border-color:transparent}
 .es-vis .ep-sel,.ep-sel{background:#fff;color:#1c1c1c;opacity:1}
 @media (max-width:767px){.ep .es-vis.ep-hero{padding-top:4.25rem}}
 .ep-sol .ep-k{opacity:1}
+.foot-prazo{margin:-2rem 0 0;font-size:1rem;line-height:1.5;color:var(--black);text-align:center}

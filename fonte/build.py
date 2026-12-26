@@ -114,7 +114,7 @@ footer = sub(footer, '<p class="form-p">próximo</p>', '<p class="form-p">negóc
 footer = sub(footer, 'data-scramble-words="site | cardápio | pedido | horário"', 'data-scramble-words="cliente | pedido | horário | balcão"')
 footer = sub(footer, 'data-scramble-hold="1.5">site</div>', 'data-scramble-hold="1.5">cliente</div>')
 footer = sub(footer, '<p class="p1 center">Estúdio web de uma pessoa</p><p class="p1 center">Laravel e Nuxt</p>', '<p class="p1 center">Um estúdio, uma pessoa</p><p class="p1 center">Primeiro escuto, depois desenho</p>')
-footer = re.sub(r'<div class="double-btn-wrapper">.*?</div>', '<div class="double-btn-wrapper">' + CTA.replace('hero-cta', 'hero-cta foot-cta') + '</div>', footer, count=1, flags=re.S)
+footer = re.sub(r'<div class="double-btn-wrapper">.*?</div>', '<div class="double-btn-wrapper">' + CTA.replace('hero-cta', 'hero-cta foot-cta') + '</div><p class="foot-prazo">Respondo em até 1 dia útil</p>', footer, count=1, flags=re.S)
 # ganchos por frente (um agente por arquivo): footer-fix.py mexe na variável footer
 if os.path.exists(f'{V}/footer-fix.py'):
     exec(rd(f'{V}/footer-fix.py'))
