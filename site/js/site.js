@@ -131,17 +131,6 @@ history.scrollRestoration="manual";
 (()=>{const nav=performance.getEntriesByType("navigation")[0],fromLink=nav&&nav.type==="navigate"&&location.hash&&document.referrer;
   if(!fromLink){if(location.hash)history.replaceState(null,"",location.pathname+location.search);scrollTo(0,0)}})();
 
-/* logo: a palavra depois do traço se digita; "Studio" fica mais tempo; no hover para em "Studio" */
-(()=>{const el=document.querySelector("[data-logo-word]");if(!el||still)return;
-  const WORDS=["Studio","Sites","Código","Design","Goiânia"],SYM="/!<>-_\\[]{}=+*^?#",HOLD={Studio:5200},link=el.closest("a"),key=document.querySelector("[data-logo-key]");
-  let i=0,t,stop=false;const wait=ms=>new Promise(r=>t=setTimeout(r,ms));
-  async function type(w){for(let n=el.textContent.length;n>0;n--){el.textContent=el.textContent.slice(0,-1);await wait(38)}
-    for(const c of w){el.textContent+=SYM[Math.random()*SYM.length|0];await wait(40);el.textContent=el.textContent.slice(0,-1)+c;key&&key.animate([{transform:"translateY(0)"},{transform:"translateY(.08rem) scale(.97)"},{transform:"translateY(0)"}],{duration:110});await wait(62)}}
-  async function loop(){while(!stop){await wait(HOLD[WORDS[i]]||1900);if(stop)break;i=(i+1)%WORDS.length;await type(WORDS[i])}}
-  link.addEventListener("mouseenter",()=>{stop=true;clearTimeout(t);i=0;el.textContent="Studio"});
-  link.addEventListener("mouseleave",()=>{if(stop){stop=false;loop()}});
-  loop();})();
-
 /* som de switch mecânico na tecla do logo: desce no hover, sobe ao sair, clique = desce e sobe */
 function switchSfx(down){
   if(!AC||AC.state!=="running")return;

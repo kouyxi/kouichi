@@ -69,6 +69,11 @@ top = top[:_a] + '''<a class="icon-btn" href="#" aria-label="Instagram" data-sou
     <a class="ai-btn cta-prev" href="https://wa.me/5562981277721?text=Oi%2C%20Kouichi%21%20Quero%20te%20contar%20do%20meu%20neg%C3%B3cio." target="_blank" rel="noopener" data-cta-prev data-sound-click data-scramble-hover="link"><span class="ai-labels"><span><span data-scramble-hover="target">Contar</span><span class="cta-x"> do meu negócio</span></span></span><span class="cta-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
     ''' + top[_b:]
 
+# tocador no rodapé (26/12): só volta a ficar fixo enquanto toca, para dar para pausar de qualquer lugar
+_i = top.index('<div class="music">'); _f = top.index('</div>\n</div>', _i) + 13
+musica = top[_i:_f]; top = top[:_i] + top[_f:]
+footer = sub(footer, '    <div></div>\n  </section>', '    ' + musica + '\n  </section>')
+
 # rodapé: marcas entre os créditos e a hora (graph-figure da astapable)
 mk = lambda n, t: f'<svg viewBox="0 0 24 24" role="img" aria-label="{t}"><path d="{d(n)}"/></svg>'
 fig = '<div class="graph-figure">' + mk('laravel', 'Laravel') + mk('nuxt', 'Nuxt') + mk('pix', 'Pix') + mk('whatsapp', 'WhatsApp') + '</div>\n      '
