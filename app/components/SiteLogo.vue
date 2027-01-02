@@ -1,0 +1,1 @@
+<template><a class="logo" href="/" aria-label="kouichi, início"><img class="face" src="/img/face/mark.svg" width="36" height="36" alt=""><svg aria-hidden="true"><use href="#logo" /></svg></a></template>

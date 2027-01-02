@@ -1,0 +1,133 @@
+/* PÁGINAS INTERNAS: Trabalhos, casos, Processo, Contato e Privacidade. Só usa o que está em tokens.css e as peças de page.css */
+.intro{padding:var(--gap) var(--margin) var(--stack);display:flex;flex-direction:column;align-items:center;gap:var(--s20);text-align:center}
+.intro h1{font-size:var(--text-poster);font-weight:var(--strong);line-height:var(--leading-poster);letter-spacing:var(--tracking);text-wrap:balance}
+.intro .lead{max-width:var(--measure);text-wrap:balance}
+.note{color:var(--gray);font-size:var(--text-small)}
+.keep{white-space:nowrap}
+.link{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em}.link:hover{color:var(--accent)}
+
+/* TRABALHOS */
+.works.index{padding-top:0;padding-bottom:0}
+@media(hover:hover){.index .work a:hover:not(:active)>.shot img{scale:1.04}}
+.index strong,.why{font-size:max(var(--text-button),var(--text-copy));line-height:var(--leading-lead)}.why{display:block;margin-bottom:var(--s8);max-width:var(--measure);letter-spacing:var(--tracking-body);text-wrap:pretty}
+
+/* CASO */
+.cover{margin:0 var(--margin)}.cover.shot img{aspect-ratio:1440/900}
+.reading{display:grid;grid-template-columns:1fr 1fr;gap:var(--s24) var(--s40);max-width:calc(var(--page) + 2*var(--margin));margin:0 auto;padding:var(--section) var(--margin)}
+.reading h2{text-align:left}.reading div{display:grid;gap:var(--s16);font-size:var(--text-lead);line-height:var(--leading);letter-spacing:var(--tracking-lead)}.reading p{text-wrap:pretty}
+.screens{padding:0 var(--margin);display:grid;gap:var(--stack)}
+/* o próximo caso já aparece embaixo, cortado; clicou, ele sobe e vira a capa */
+.next{padding:var(--section) var(--margin)}.next a{display:grid;justify-items:center;text-align:center}
+.next strong{margin:var(--s8) 0 var(--s24);font-size:var(--text-poster);font-weight:var(--strong);line-height:var(--leading-poster);letter-spacing:var(--tracking)}
+.next .shot{width:100%;margin:0}.next .shot img{aspect-ratio:1440/420}
+@media(width<700px){.case .wide .shot img{aspect-ratio:1440/900}.case .work:not(.wide) .shot img{aspect-ratio:416/900}.case .pair .work:not(.wide){width:72%;margin-inline:auto}}
+@media(width<1000px){.reading{grid-template-columns:1fr;max-width:var(--measure)}}
+
+/* PROCESSO: numa tela só. Cada trecho tem a linha de medida do título em cima, com o que já foi pago, e as suas cenas embaixo */
+.process{padding:0 var(--margin);display:grid;gap:var(--s40)}
+.phase{display:grid;gap:var(--s16)}
+.span{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 var(--s16);padding-bottom:var(--s12);line-height:1.3}.span strong{font-weight:var(--strong)}.span span{color:var(--gray)}
+.span::before{content:"";position:absolute;inset:auto 0 0;height:var(--s8);border:solid var(--ink);border-width:0 1px;background:linear-gradient(var(--ink),var(--ink)) center/100% 1px no-repeat}
+.step{display:grid;grid-template-columns:min(38%,calc(4*var(--control))) 1fr;gap:var(--s16);align-items:center}
+.step img{display:block;width:100%;height:auto;mix-blend-mode:darken} /* o fundo da figura é um ponto mais azul que o papel; assim o quadro some */
+.step h2{font-size:var(--text-lead);line-height:1.2;letter-spacing:var(--tracking-lead);text-align:left}.step div p{margin-top:var(--s8);text-wrap:pretty}
+.process .note{text-wrap:balance}
+@media(width>=1000px){.intro:has(+.process){padding-bottom:var(--gap)}
+  .process{grid-template-columns:repeat(5,1fr);gap:var(--s24)}.phase{grid-column:span var(--steps);grid-template-columns:repeat(var(--steps),1fr);gap:var(--s20) var(--s24);align-content:start}.span,.process .note{grid-column:1/-1}
+  .step{display:block}.step h2{margin-top:var(--s12)}.process .note{text-align:center}}
+.questions{padding:var(--section) var(--margin) 0;max-width:calc(var(--page) + 2*var(--margin));margin:auto}
+.questions dl{display:grid;grid-template-columns:1fr 1fr;gap:var(--s40);margin-top:var(--stack)}.questions dl div{border-top:1px solid var(--hairline);padding-top:var(--s20)}.questions dt{font-size:var(--text-button);letter-spacing:var(--tracking-body);font-weight:var(--strong);margin-bottom:var(--s8)}
+@media(width<700px){.questions dl{grid-template-columns:1fr;gap:var(--s24)}}
+
+/* A CONVERSA, no fim de Trabalhos e de Processo: azul é o que a pessoa manda, branco é a resposta, e o fundo claro e liso junta as duas no meio da tinta. Entra uma vez, quando chega na tela, e fica. As conversas ocupam o mesmo lugar, então nada pula na troca; ritmo em js/talk.js */
+/* a conversa tem a largura dos dois botões que ficam embaixo dela */
+.talking{display:flex;flex-wrap:wrap;align-items:center;width:100%;max-width:calc(2*var(--button) + var(--s12))}.thread{display:grid;width:100%;padding:var(--s24);border-radius:calc(var(--radius-large) + var(--s8));background:var(--block)}
+.exchange{grid-area:1/1;visibility:hidden;display:grid;align-content:center;gap:var(--s12);font-size:clamp(var(--text-button),.76*var(--text-lead),.0175*var(--page));font-weight:var(--medium);line-height:var(--leading-lead);letter-spacing:var(--tracking-lead);text-align:left}.exchange.on{visibility:visible}
+.mine{justify-self:end;max-width:92%;padding:var(--s16) var(--s20);border-radius:var(--radius-large) var(--radius-large) var(--s4);background:var(--accent);color:var(--white);text-wrap:pretty}
+.reply{display:flex;align-items:end;gap:var(--s12)}.reply img{flex:none;border-radius:calc(var(--radius) - var(--s4));background:var(--ink)}
+.reply p{position:relative;padding:var(--s16) var(--s20);border-radius:var(--radius-large) var(--radius-large) var(--radius-large) var(--s4);background:var(--white);box-shadow:var(--raise);color:var(--ink);text-wrap:pretty}
+.js .exchange:not(.answered) .reply p{background:none;box-shadow:none}.js .exchange:not(.answered) .reply span{visibility:hidden}
+.js :is(.thread:not(.here),.exchange:not(.sent) .mine,.exchange:not(.thinking,.answered) .reply){opacity:0;transform:translateY(var(--s16))}
+.here,.sent .mine,:is(.thinking,.answered) .reply{transition:opacity var(--duration-move) var(--ease),transform var(--duration-move) var(--ease)}
+.dots{position:absolute;left:0;bottom:0;display:none;align-items:center;gap:var(--s4);height:var(--control-small);padding:0 var(--s16);border-radius:var(--radius-large) var(--radius-large) var(--radius-large) var(--s4);background:var(--white);box-shadow:var(--raise)}.thinking .dots{display:flex}.dots b{width:var(--s8);height:var(--s8);border-radius:50%;background:var(--gray)}
+@media(width<700px){.thread{padding:var(--s16) var(--s12)}.talking .actions{margin-inline:auto}}
+
+/* em Processo, o convite de um lado e a conversa do outro */
+.first{padding:calc(1.25*var(--section)) var(--margin)}
+.split{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:var(--s40) var(--gutter);max-width:var(--page);margin:auto}
+.ask h2{font-size:min(var(--text-poster),.07*var(--page));line-height:var(--leading-poster);text-align:left}.ask .lead{margin-top:var(--s24)}.ask .note{margin-top:var(--s8);color:var(--ash);font-size:var(--text-body)}
+/* o pombo anda na borda de cima da conversa. O corpo fica à direita do quadro, por causa do bico do passo, e vira em volta dele. js/pigeon.js */
+.first{--tall:min(3*var(--control),18svh)}.first .talking{position:relative}@media(width>=1000px){.first .talking{margin-top:calc(.5*var(--tall))}}.pigeon{position:absolute;left:36%;bottom:calc(100% - 2px);height:var(--tall);aspect-ratio:486/444;overflow:hidden;transform-origin:62% 100%}.pigeon img{display:block;width:400%;max-width:none;height:100%}.pigeon[data-pose="1"] img{translate:-25%}.pigeon[data-pose="2"] img{translate:-50%}.pigeon[data-pose="3"] img{translate:-75%}
+.js .pigeon:not(.here){opacity:0}
+@media(width<1000px){.split{grid-template-columns:1fr;max-width:calc(.64*var(--page));row-gap:calc(var(--tall) + var(--s24))}}
+
+/* em Trabalhos, tudo numa coluna estreita: escolhe o print, ele entra na mensagem, e manda */
+.yours{display:flex;flex-direction:column;align-items:center;padding:var(--stack) var(--margin) var(--section);text-align:center}.yours h2{font-size:min(var(--text-closing),11svh);line-height:1.08}.yours>.lead{margin-top:var(--s8);color:var(--ash)}
+/* as miniaturas: anel cinza no mouse, branco na escolhida, e um fio em todas, para a tela preta não sumir no preto */
+.picks{--around:0 0 0 2px var(--ink),0 0 0 var(--s4);display:grid;grid-template-columns:repeat(6,1fr);gap:var(--s12);width:100%;max-width:calc(2*var(--button) + var(--s12));margin-top:var(--s20)}.picks button{position:relative;aspect-ratio:8/5;padding:0;border-radius:var(--radius);background:none}.picks button::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:var(--rim)}.picks img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit;opacity:.6}
+@media(prefers-reduced-motion:no-preference){.picks button{transition:scale var(--duration) var(--ease),box-shadow var(--duration)}.picks img{transition:opacity var(--duration)}}@media(hover:hover){.picks button:hover{box-shadow:var(--around) var(--gray)}.picks button:hover img{opacity:1}}.picks [aria-pressed=true],.picks [aria-pressed=true]:hover{box-shadow:var(--around) var(--white)}.picks [aria-pressed=true] img{opacity:1}.picks button:active{scale:.94}.picks button:focus-visible{outline-offset:var(--s8)}.picks [aria-pressed=true]:focus-visible{outline-width:var(--s4);outline-offset:2px;box-shadow:none}html:not(.js) .picks{display:none}
+/* o fantoche surge de trás da conversa: a moldura corta só embaixo, na borda dela. --tall é a altura dele inteiro, e 4/5 aparecem. Pupilas em js/puppet.js */
+.yours{--tall:min(4*var(--control),18svh)}.yours .talking{position:relative;margin-top:calc(.8*var(--tall) + var(--s12))}.puppet{position:absolute;bottom:100%;left:var(--s24);height:calc(.8*var(--tall));clip-path:inset(-100% -100% 0)}.sock{display:block;position:relative;height:var(--tall);aspect-ratio:280/486;overflow:hidden}.sock img{display:block;width:300%;max-width:none;height:100%}.sock[data-mouth="1"] img{translate:-33.333%}.sock[data-mouth="2"] img{translate:-66.667%}
+.eye{position:absolute;left:29.8%;top:28%;width:33%;aspect-ratio:1;translate:-50% -50%}.eye+.eye{left:68.8%;top:21.9%;width:37.5%}.eye i{position:absolute;inset:27%;background:var(--ink);clip-path:polygon(50% 0,79% 10%,98% 35%,98% 65%,79% 90%,50% 100%,21% 90%,2% 65%,2% 35%,21% 10%)}
+.js .puppet:not(.here) .sock{translate:0 100%}@media(prefers-reduced-motion:no-preference){.sock{transition:translate var(--duration-move) cubic-bezier(.3,1.5,.6,1)}}@media(width>=1000px){.yours{--tall:min(4*var(--control),14svh)}}
+.yours .mine{width:66%;max-width:none;padding:var(--s8)}.yours .mine p{padding:var(--s8) var(--s8) var(--s4);text-wrap:balance}.yours .reply{max-width:86%}.reply p{text-wrap:balance}
+.print{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top;border-radius:calc(var(--radius-large) - var(--s8))}
+@media(width<700px){.picks{grid-template-columns:repeat(3,1fr)}.yours .mine{width:88%}.yours .reply{max-width:none}}
+/* tela larga e baixa, como a do laptop: o convite e os prints de um lado, a conversa e os botões do outro, tudo à vista de uma vez */
+@media(width>=1000px) and (height<880px){.yours{display:grid;grid-template:calc(.8*var(--tall) + var(--s12)) auto auto 1fr/minmax(0,1fr) minmax(min-content,1fr);justify-items:start;column-gap:var(--gutter);padding-block:var(--section);padding-inline:max(var(--margin),(100% - var(--page))/2);text-align:left}
+  .yours{--tall:min(5*var(--control),25svh)}.yours h2{grid-row:2;font-size:min(1.45*var(--text-poster),.095*var(--page));text-align:left;line-height:var(--leading-poster)}.yours>.lead{grid-row:3;margin-top:var(--s16);text-wrap:balance}.picks{grid-row:4;align-self:end;grid-template-columns:repeat(3,1fr);max-width:none;margin-top:var(--s24)}.yours .talking{grid-area:2/2/-1/2;margin:0}}
+
+/* CONTATO: uma peça só. Em cima escolhe o que é; embaixo a mensagem já vem começada, com os dois jeitos de mandar na mesma caixa */
+.intro:has(+.contact){padding-bottom:var(--s40)}
+.contact{max-width:calc(.8*var(--page) + 2*var(--margin));margin:auto;padding:0 var(--margin)}
+.panel{display:grid;gap:var(--s24);padding:var(--s24);border-radius:var(--radius-large);background:var(--white);box-shadow:0 0 0 1px var(--hairline),var(--lift)}
+fieldset{border:0;padding:0;min-width:0}
+/* atalho para os contatos diretos: no laptop a tela acaba no pé da caixa, e nada avisava que eles existem */
+.panel{position:relative}.skip-form{position:absolute;top:calc(var(--s24) + .5lh - .5*var(--control));right:var(--s24);display:flex;align-items:center;gap:var(--s8);min-height:var(--control);font-weight:var(--medium);color:var(--gray)}.skip-form .icon{width:var(--icon-small);height:var(--icon-small)}
+@media(hover:hover){.skip-form:hover{color:var(--accent)}}@media(width<700px){.skip-form{display:none}}
+legend{padding:0;margin-bottom:var(--s8);font-weight:var(--strong)}
+.choices{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--s12)}
+.choice{position:relative;display:grid;justify-items:center;align-content:end;gap:var(--s12);padding:var(--s20) var(--s8) var(--s16);border-radius:var(--radius);background:var(--paper);box-shadow:var(--ring);font-weight:var(--medium);text-align:center;line-height:1.2;cursor:pointer}
+.choice{transition:scale var(--duration) var(--ease)}.choice:active{scale:.96}.choice img{width:auto;height:var(--object-small);transition:transform var(--duration) var(--ease)}
+.choice input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+@media(hover:hover){.choice:hover:not(:has(:checked)){background:var(--white);box-shadow:inset 0 0 0 1px var(--ink)}.choice:hover img{transform:translateY(calc(-1*var(--s4)))}}
+.choice:has(:checked){background:var(--white);box-shadow:inset 0 0 0 2px var(--ink);font-weight:var(--strong)}
+@media(prefers-reduced-motion:no-preference){.choice:has(:checked) img{animation:hop var(--duration-move) var(--ease)}}@keyframes hop{50%{transform:translateY(calc(-1*var(--s12))) rotate(-6deg)}} /* o objeto escolhido dá um pulinho */
+.choice:has(:focus-visible){outline:2px solid var(--accent);outline-offset:var(--s8)}
+.letter{padding:var(--s16);border:1px solid var(--field);border-radius:var(--radius);font-size:var(--text-copy);line-height:var(--leading);letter-spacing:var(--tracking-body);transition:box-shadow var(--duration)}
+.letter input,textarea{padding:0;border:0;border-radius:0;background:none;color:var(--ink);resize:none}.letter :is(input,textarea):focus-visible{outline:0}::placeholder{color:var(--gray);opacity:1}
+/* campo do tamanho do texto: uma cópia invisível, no ::after, dá a medida, e o campo ocupa o mesmo lugar */
+.grow{display:grid;min-width:0}.grow::after{content:attr(data-value) " ";visibility:hidden;white-space:pre-wrap}.grow>*,.grow::after{grid-area:1/1;min-width:0;width:100%;font:inherit;letter-spacing:inherit;overflow-wrap:anywhere}
+.hello{display:flex;flex-wrap:wrap;cursor:text}.hello::after{content:"."}.hello .grow{margin-left:.3em;max-width:calc(100% - .6em);border-bottom:1px solid var(--field)}.hello .grow::after{content:attr(data-value);padding-right:1px;overflow:hidden;white-space:pre}.hello .grow:has(:focus){border-color:var(--accent);box-shadow:0 1px 0 var(--accent)}
+.hello+.grow{margin-top:var(--s4)}textarea{min-height:3lh;overflow:hidden}
+@media(hover:hover){.letter:hover{border-color:var(--ink)}}
+.letter:has(:is(input,textarea):focus){border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent),var(--halo)}
+.letter .actions{align-items:center;justify-content:flex-start;margin-top:var(--s12)}.letter .note{margin-left:auto;text-align:right}
+@media(width>=700px) and (width<1000px){.letter .actions{flex-wrap:wrap}.letter .note{width:100%;text-align:left}} /* no tablet, a nota desce */
+/* quem prefere falar direto: o outro banco da cena da conversa está vago */
+.direct{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:var(--s40);max-width:calc(var(--page) + 2*var(--margin));margin:auto;padding:var(--section) var(--margin)}
+.figure{display:block;width:100%;height:auto;mix-blend-mode:darken}
+.direct h2{text-align:left}.direct .lead{margin-top:var(--s12)}
+.channels{margin-top:var(--s24)}.channels li{display:flex;align-items:center;gap:var(--s12);min-height:var(--control-large);border-top:1px solid var(--hairline)}.channels li:last-child{border-bottom:1px solid var(--hairline)}
+.channels .note{flex:none;width:5.6em}.channels a{display:flex;flex:1;min-width:0;align-items:center;justify-content:space-between;gap:var(--s8);min-height:var(--control);font-weight:var(--medium)}.channels a>span:first-child{min-width:0;overflow-wrap:break-word}.channels a .icon{color:var(--gray)}
+@media(hover:hover){.channels a:hover,.channels a:hover .icon{color:var(--accent)}}
+.copy{flex:none;min-height:var(--control-small);padding:0 var(--s12);border-radius:var(--radius);background:none;box-shadow:var(--ring);color:var(--ink);font-size:var(--text-small);font-weight:var(--medium)}@media(hover:hover){.copy:hover{box-shadow:inset 0 0 0 1px var(--accent);color:var(--accent)}}@media(pointer:coarse){.copy{min-height:var(--control)}}
+@media(width<1000px){.direct{grid-template-columns:1fr;gap:var(--s24);max-width:calc(var(--measure) + 2*var(--margin))}}
+@media(width<700px){.contact{padding:0 var(--s12)}.panel{padding:var(--s16);gap:var(--s16)}
+  .choices{grid-template-columns:1fr 1fr;gap:var(--s8)}.choice{grid-template-columns:var(--control) 1fr;align-items:center;justify-items:start;gap:var(--s8);padding:var(--s8);font-size:var(--text-small);text-align:left}.choice img{justify-self:center;height:var(--control-small)}.choice:last-child{grid-column:1/-1}
+  .hello .grow{margin-left:0}.letter .note{margin:auto;text-align:center}}
+
+/* PRIVACIDADE */
+.policy{max-width:calc(var(--page) + 2*var(--margin));margin:auto;padding:0 var(--margin) var(--section);display:grid;gap:var(--s40)}
+.policy section{padding-top:var(--s20);border-top:1px solid var(--hairline);display:grid;grid-template-columns:1fr 2fr;gap:var(--s12) var(--s40)}.policy h2{font-size:var(--text-body);line-height:var(--leading);letter-spacing:0;text-align:left}
+.policy div{display:grid;gap:var(--s12);justify-items:start;max-width:var(--measure)}
+@media(width<700px){.policy section{grid-template-columns:1fr}}
+
+.yours.bare{margin-top:0} /* sem trabalhos: a conversa sobe para a primeira tela */
+
+/* NÃO ENCONTRADA */
+.missing{display:flex;flex-direction:column;align-items:center;gap:var(--s24);padding:0 var(--margin) var(--section)}.missing img{width:auto;height:var(--object)}
+
+/* LICENÇA PARA MEDIR: public/js/consent.js põe depois de rolar e tira no alto e no pé da página. Os dois botões pesam igual, de propósito */
+.consent{position:fixed;z-index:5;right:var(--s16);bottom:var(--s16);display:grid;gap:var(--s12);max-width:calc(100% - 2*var(--s16));width:var(--button-max);padding:var(--s16);border-radius:var(--radius-large);background:var(--white);color:var(--ink);box-shadow:0 0 0 1px var(--hairline),var(--lift);font-size:var(--text-small)}
+.consent[hidden]{display:none}.consent div{display:grid;grid-template-columns:1fr 1fr;gap:var(--s8)}.consent .button{width:auto;min-width:0;min-height:var(--control);padding:0 var(--s12);font-size:var(--text-small)}

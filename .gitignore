@@ -1,9 +1,15 @@
+.nuxt
 .output
-node_modules
 dist
+node_modules
+.claude
 .DS_Store
 .env
 .env.*
 !.env.example
 *.log
 __pycache__
+
+# só neste computador: rascunhos, referências de terceiros e notas de trabalho. O repositório é público
+/identidade/
+/ESTADO.md
